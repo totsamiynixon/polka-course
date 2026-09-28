@@ -1,0 +1,787 @@
+# Урок 07. Spring Security: вход и роли
+
+> **Зачем для собеседования:** «чем аутентификация отличается от авторизации», «как хранить пароли», «чем 401 отличается от 403», «что такое JWT и сессия» — стандартные вопросы. Spring Security встречается почти во всех вакансиях на Spring.
+> **Время:** около 4 часов.
+> **Готовый код урока:** [code/](code/)
+> **Обозначения:** ⌨️ — набери руками (тренируем память) · 📋 — можно скопировать (служебный код)
+
+## Что сделаем
+
+- Закроем дыру с заголовком `X-User-Id`: теперь API будет пускать только по логину и паролю.
+- Разберёмся, как правильно хранить пароли, и сохраним их в базе в виде BCrypt-хэшей.
+- Настроим Spring Security: кому что можно (роли `USER` и `ADMIN`).
+- Добавим регистрацию читателей.
+- Научим Swagger отправлять логин и пароль.
+- Обновим тесты: проверим, что без входа — 401, а без прав — 403.
+
+---
+
+## Часть 1. Теория
+
+> Около 50 минут чтения.
+
+### 1. Где дыра в нашем API
+
+В уроке 05 клиент сам сообщал, кто он, в заголовке `X-User-Id`. Проверь, насколько это плохо:
+
+```bash
+curl -s http://localhost:8080/api/loans/overdue -H "X-User-Id: 1"
+```
+
+Любой человек, знающий, что администратор — это id 1, получает список всех должников. А может вернуть чужую книгу, удалить каталог... Сервер **верит клиенту на слово**, а проверить, что это правда, не может.
+
+Нужно, чтобы клиент **доказал**, кто он. Проще всего — паролем, который знает только он.
+
+### 2. Аутентификация и авторизация
+
+Два похожих слова, которые постоянно путают. На собеседовании спрашивают почти всегда.
+
+- **Аутентификация** (authentication) — «**кто ты?**». Проверка, что пользователь — действительно тот, за кого себя выдаёт. Вход по логину и паролю — это аутентификация.
+- **Авторизация** (authorization) — «**что тебе можно?**». Проверка прав уже известного пользователя: читатель может брать книги, администратор ещё и менять каталог.
+
+Аналогия с офисом: на входе охранник смотрит паспорт и сверяет с фото — это аутентификация. Дальше твой пропуск открывает двери только твоего этажа — это авторизация.
+
+Отсюда два разных кода ответа:
+
+| Код | Что значит | Пример |
+|---|---|---|
+| **401 Unauthorized** | Не прошёл **аутентификацию**: не представился или неверный пароль | Запрос без логина и пароля |
+| **403 Forbidden** | Аутентификацию прошёл, но **прав нет** | Анна (USER) просит список должников |
+
+Название `401 Unauthorized` историческое и сбивает с толку: по смыслу это «не аутентифицирован».
+
+### 3. Как хранить пароли
+
+Пароли нужно сохранить в таблице `users`, чтобы при входе сравнить с введённым. Как их хранить?
+
+**Вариант 1: как есть** (`password = 'password'`). Самый плохой вариант. Базу украли — злоумышленник получил все пароли. А люди используют один пароль везде: к почте, к банку.
+
+**Вариант 2: хэш.** **Хэш-функция** превращает любую строку в «отпечаток» фиксированной длины. Главное свойство: по отпечатку нельзя восстановить исходную строку, а одна и та же строка всегда даёт один и тот же отпечаток. Храним отпечаток, а при входе считаем отпечаток введённого пароля и сравниваем. Пароля в базе нет.
+
+Но есть две проблемы:
+
+- **Одинаковые пароли дают одинаковые хэши.** Злоумышленник заранее считает хэши миллионов популярных паролей (такие таблицы называются радужными), ищет совпадения в украденной базе — и находит пароли.
+- **Быстрые хэш-функции** (MD5, SHA-256) считаются за наносекунды. Видеокарта перебирает миллиарды вариантов в секунду.
+
+**Вариант 3: медленный хэш с солью — правильный.** Используют специальные функции для паролей: **BCrypt**, Argon2, scrypt.
+
+- **Соль** — случайная строка, которую добавляют к паролю перед хэшированием. У каждого пользователя своя соль, поэтому одинаковые пароли дают разные хэши, и заранее посчитанные таблицы бесполезны. Соль хранится прямо в строке хэша.
+- **Медленность** — BCrypt специально сделан «тяжёлым»: один хэш считается десятки миллисекунд. Пользователь при входе этого не заметит, а перебор миллиардов вариантов станет невозможным.
+
+Так выглядит BCrypt-хэш пароля `password`:
+
+```
+$2a$10$m9mQy7/JNWNlvBtDJk7egulqFSlmp4kUEjxXqFH0D2ZERb7vZQ4X6
+ │   │  └── 22 символа соли, затем 31 символ самого хэша
+ │   └───── «стоимость» 10: 2^10 = 1024 раунда хэширования
+ └───────── версия алгоритма BCrypt
+```
+
+Если захэшировать тот же `password` ещё раз, получится **другая** строка, потому что будет другая соль. Как же тогда проверить пароль при входе? BCrypt достаёт соль из сохранённого хэша, хэширует введённый пароль с этой же солью и сравнивает результаты. В практике ты увидишь это своими глазами.
+
+И ещё: **хэширование — не шифрование.** Зашифрованное можно расшифровать, если знать ключ. Хэш «расшифровать» нельзя в принципе. Для паролей нужно именно хэширование.
+
+### 4. Как устроен Spring Security
+
+Spring Security встаёт **перед** нашими контроллерами в виде цепочки **фильтров**. Фильтр — объект, который получает запрос раньше контроллера и может его пропустить дальше, изменить или сразу ответить сам.
+
+```
+запрос ─▶ [фильтр: достать логин и пароль] ─▶ [фильтр: кто ты? проверить пароль]
+       ─▶ [фильтр: можно ли тебе сюда?] ─▶ DispatcherServlet ─▶ наш контроллер
+                         │
+                         └─ нельзя → сразу ответ 401 или 403, до контроллера запрос не дойдёт
+```
+
+Поэтому в контроллерах нет ни одной проверки прав: запрос без пароля до них просто не доходит.
+
+Что происходит при запросе с логином и паролем, по шагам:
+
+1. Фильтр достаёт из запроса email и пароль.
+2. Spring Security вызывает наш **`UserDetailsService`**: «дай пользователя с таким логином». Мы ищем его в таблице `users`.
+3. Мы возвращаем объект **`UserDetails`**: логин, хэш пароля и список прав (ролей).
+4. **`PasswordEncoder`** (у нас BCrypt) сравнивает введённый пароль с хэшем.
+5. Совпало — пользователь считается аутентифицированным. Spring кладёт его в **`SecurityContext`** — «карман», откуда его можно достать до конца обработки запроса.
+6. Следующий фильтр проверяет права: пускать ли этого пользователя на этот адрес.
+7. Если всё можно — запрос доходит до контроллера. Контроллер получает пользователя параметром с аннотацией **`@AuthenticationPrincipal`**.
+
+Нам нужно написать только три вещи: как найти пользователя (`UserDetailsService`), как хэшировать пароли (`PasswordEncoder`) и правила доступа (`SecurityFilterChain`). Всё остальное Spring Security делает сам.
+
+### 5. HTTP Basic: логин и пароль в каждом запросе
+
+Как клиенту передать логин и пароль? Для API самый простой способ — **HTTP Basic**. Клиент добавляет к **каждому** запросу заголовок:
+
+```
+Authorization: Basic YW5uYUBwb2xrYS5kZXY6cGFzc3dvcmQ=
+```
+
+Непонятная строка — это `anna@polka.dev:password`, закодированная в **Base64**. Base64 — не шифрование, а просто способ записать текст «безопасными» символами: раскодировать его может кто угодно. Поэтому HTTP Basic допустим **только поверх HTTPS**: там весь трафик шифруется. У нас локальная разработка, поэтому пока работаем по HTTP.
+
+Сервер при каждом запросе заново проверяет пароль. Никакой «сессии» он не хранит — это **stateless**, как и положено REST.
+
+`curl` умеет HTTP Basic сам: `curl -u anna@polka.dev:password ...` добавит нужный заголовок.
+
+### 6. Сессии и токены: какие ещё бывают способы входа
+
+HTTP Basic отправляет пароль в каждом запросе и каждый раз его проверяет. Это просто, но не всегда удобно. Есть ещё два популярных способа, их надо знать хотя бы на словах:
+
+- **Сессия.** Пользователь один раз вводит логин и пароль на странице входа. Сервер запоминает его у себя и выдаёт браузеру **cookie** с номером сессии (`JSESSIONID`). Дальше браузер сам отправляет эту cookie с каждым запросом, а сервер по номеру понимает, кто пришёл. Так работают сайты с формой входа — в уроке 08 мы сделаем так для веб-страниц.
+- **Токен (JWT).** После входа сервер выдаёт клиенту **подписанный токен** — строку, внутри которой записано «это Анна, роль USER, действует до 12:00». Клиент отправляет токен в заголовке `Authorization: Bearer ...`. Сервер ничего не хранит: он только проверяет подпись токена. Популярно для мобильных приложений и микросервисов.
+
+| | Сессия | JWT |
+|---|---|---|
+| Где хранится состояние | На сервере | Внутри токена у клиента |
+| Как передаётся | Cookie, браузер отправляет сам | Заголовок `Authorization: Bearer` |
+| Выйти (отозвать доступ) | Легко: удалить сессию на сервере | Сложно: токен действует до конца срока |
+
+В «Полке» для API используем HTTP Basic (просто и понятно), а переход на JWT — отличный следующий шаг для развития проекта.
+
+### 7. CSRF — атака, о которой спросят
+
+**CSRF** (Cross-Site Request Forgery, подделка межсайтового запроса) — атака на сайты с сессиями в cookie. Сценарий:
+
+1. Анна вошла в «Полку», у неё в браузере cookie сессии.
+2. Анна заходит на чужой сайт злоумышленника. На нём спрятана форма, которая сама отправляется на `http://polka.dev/api/books/1` с методом DELETE.
+3. Браузер **сам прикладывает cookie** «Полки» к этому запросу — так браузеры работают со всеми запросами на сайт.
+4. Сервер видит правильную сессию и думает, что запрос отправила сама Анна.
+
+**Защита** — CSRF-токен: секретная случайная строка, которую сервер вставляет в каждую свою форму. Запрос без правильного токена отклоняется. Чужой сайт токен не знает, поэтому подделать запрос не может.
+
+**Почему в нашем API защита от CSRF выключена?** Атака работает только потому, что браузер сам прикладывает cookie. У нашего API нет сессий и cookie: логин и пароль клиент передаёт в каждом запросе явно, и браузер сам их к чужому запросу не добавит. Для stateless API CSRF-защиту обычно отключают. А вот для веб-страниц с сессией в уроке 08 она будет **включена**.
+
+### 8. Роли и правила доступа
+
+У каждого пользователя «Полки» есть роль — `USER` или `ADMIN`. В Spring Security права называются **authorities**, а **роль** — это право с приставкой `ROLE_`: роль `ADMIN` = право `ROLE_ADMIN`. Когда в правилах доступа пишешь `hasRole("ADMIN")`, Spring ищет у пользователя право `ROLE_ADMIN`. Если вернёшь из `UserDetails` право без приставки, правило не сработает. Это частая ошибка.
+
+Правила доступа описываются так:
+
+```java
+.authorizeHttpRequests(auth -> auth
+        .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()     // регистрация — всем
+        .requestMatchers(HttpMethod.GET, "/api/books/**").permitAll()           // смотреть каталог — всем
+        .requestMatchers("/api/books/**", "/api/loans/overdue").hasRole("ADMIN") // менять каталог — только админу
+        .anyRequest().authenticated())                                         // остальное — любому вошедшему
+```
+
+**Правила проверяются сверху вниз, и срабатывает первое подходящее.** Поэтому порядок важен: сначала частные правила, в конце — общее `anyRequest()`. Если поставить `hasRole("ADMIN")` для `/api/books/**` выше строки про `GET`, то смотреть каталог тоже сможет только администратор.
+
+`/**` означает «этот адрес и всё, что глубже»: `/api/books/**` подходит и к `/api/books`, и к `/api/books/5`.
+
+Кроме адресов, права можно проверять прямо на методах: `@PreAuthorize("hasRole('ADMIN')")`. Но некоторые правила зависят от данных: «вернуть выдачу может её владелец или админ». Такое правило удобнее проверять в сервисе. Оно у нас уже есть с урока 05: `ForbiddenException`.
+
+### 9. @AuthenticationPrincipal: кто сейчас работает с API
+
+После успешной аутентификации контроллер может получить текущего пользователя параметром:
+
+```java
+@PostMapping
+public ResponseEntity<LoanResponse> borrow(@AuthenticationPrincipal CurrentUser me, ...) {
+    Loan loan = loanService.borrow(me.getId(), request.bookId());
+```
+
+`me` — это тот самый объект `UserDetails`, который наш `UserDetailsService` вернул при проверке пароля. Подделать его, как заголовок `X-User-Id`, невозможно: он появляется только после проверки пароля.
+
+---
+
+## Часть 2. Практика
+
+### Шаг 0. Ветка под урок
+
+```bash
+git switch main && git pull
+git switch -c lesson-07-security
+```
+
+### Шаг 1. Подключаем Spring Security и смотрим, что будет
+
+📋 **Можно скопировать** в `pom.xml` ([готовый pom](code/pom.xml)):
+
+```xml
+<!-- Spring Security: вход, роли, хэширование паролей -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security</artifactId>
+</dependency>
+```
+
+И в тестовые зависимости:
+
+```xml
+<!-- Тестовые помощники Spring Security: запрос «от имени» пользователя -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security-test</artifactId>
+    <scope>test</scope>
+</dependency>
+```
+
+Перезагрузи Maven и **запусти приложение, ничего больше не меняя.** В логе появится:
+
+```
+Using generated security password: c5b7e9eb-6614-4951-88a2-1b21eb69a3c8
+
+This generated password is for development use only. Your security configuration must be updated
+before running your application in production.
+```
+
+Попробуй получить каталог:
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/api/books                    # 401
+curl -s -o /dev/null -w "%{http_code}\n" -u user:ПАРОЛЬ-ИЗ-ЛОГА "http://localhost:8080/api/books"   # 200
+```
+
+А если открыть http://localhost:8080/api/books в браузере, он перебросит на стандартную страницу входа Spring Security.
+
+Это принцип **«безопасно по умолчанию»** (secure by default): стоит подключить Spring Security, и он сразу закрывает **всё** приложение. Пускает только временного пользователя `user` с паролем из лога. Дальше мы объясним ему, откуда брать настоящих пользователей и кого куда пускать.
+
+### Шаг 2. Пароли для тестовых пользователей
+
+Сейчас у пользователей в базе в поле `password` лежит заглушка `not-set`. Нужно положить туда BCrypt-хэши.
+
+Сначала посмотрим, как хэш получается. Создай в `src/test/java/dev/polka` временный класс:
+
+```java
+public class HashGenerator {
+    public static void main(String[] args) {
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+        System.out.println(encoder.encode("password"));
+        System.out.println(encoder.encode("password"));   // тот же пароль ещё раз
+    }
+}
+```
+
+Запусти его (▶ у метода `main`). Получится что-то вроде:
+
+```
+$2a$10$m9mQy7/JNWNlvBtDJk7egulqFSlmp4kUEjxXqFH0D2ZERb7vZQ4X6
+$2a$10$4lG9BmCEm1qG1JQkBxWo6uFVpkzmkQkHpD1ul6wg6CDP.bfth/Rj6
+```
+
+Один и тот же пароль — два **разных** хэша: у каждого своя соль. Удали этот класс, он больше не нужен.
+
+Теперь миграция. Помнишь правило Flyway? `V2__seed.sql` уже применён, менять его нельзя. Поэтому создаём **новую** миграцию `src/main/resources/db/migration/V3__set_passwords.sql`. 📋 **Можно скопировать** ([готовый файл](code/src/main/resources/db/migration/V3__set_passwords.sql)):
+
+```sql
+-- У всех тестовых пользователей пароль: password
+UPDATE users
+SET password = '$2a$10$m9mQy7/JNWNlvBtDJk7egulqFSlmp4kUEjxXqFH0D2ZERb7vZQ4X6';
+```
+
+Подойдёт любой из двух хэшей — оба проверяются паролем `password`.
+
+### Шаг 3. Пользователь для Spring Security
+
+Spring Security ничего не знает про нашу сущность `User`. Он работает с интерфейсом `UserDetails`: логин, хэш пароля и список прав. Сделаем класс-«переходник».
+
+Создай пакет `dev.polka.security` и класс `CurrentUser` ([готовый файл](code/src/main/java/dev/polka/security/CurrentUser.java)). ⌨️ **Набери руками:**
+
+```java
+public class CurrentUser implements UserDetails {
+
+    private final Long id;
+    private final String email;
+    private final String name;
+    private final String passwordHash;
+    private final Role role;
+
+    public CurrentUser(User user) {
+        this.id = user.getId();
+        this.email = user.getEmail();
+        this.name = user.getName();
+        this.passwordHash = user.getPassword();
+        this.role = user.getRole();
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public boolean isAdmin() {
+        return role == Role.ADMIN;
+    }
+
+    // Логином у нас служит email
+    @Override
+    public String getUsername() {
+        return email;
+    }
+
+    @Override
+    public String getPassword() {
+        return passwordHash;
+    }
+
+    // Права пользователя. hasRole("ADMIN") ищет право с приставкой ROLE_: роль ADMIN → ROLE_ADMIN
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
+    }
+}
+```
+
+Три метода с `@Override` — обязательная часть интерфейса `UserDetails`: логин, пароль, права. Остальные методы интерфейса (не заблокирован ли аккаунт и т. п.) уже реализованы по умолчанию. Наши собственные `getId()`, `getName()`, `isAdmin()` пригодятся контроллерам.
+
+Теперь откуда брать пользователей. Класс `DbUserDetailsService` ([готовый файл](code/src/main/java/dev/polka/security/DbUserDetailsService.java)). ⌨️ **Набери руками:**
+
+```java
+@Service
+public class DbUserDetailsService implements UserDetailsService {
+
+    private final UserRepository users;
+
+    public DbUserDetailsService(UserRepository users) {
+        this.users = users;
+    }
+
+    // Spring Security вызовет этот метод при входе с введённым email,
+    // а пароль сам сравнит с хэшем через PasswordEncoder
+    @Override
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        return users.findByEmail(email.trim().toLowerCase())
+                .map(CurrentUser::new)
+                .orElseThrow(() -> new UsernameNotFoundException("Пользователь не найден: " + email));
+    }
+}
+```
+
+Сравнивать пароли вручную не нужно — это сделает Spring Security. `email.trim().toLowerCase()` позволяет войти и как `ANNA@polka.dev`: email храним в нижнем регистре. `.map(CurrentUser::new)` превращает найденную сущность `User` в `CurrentUser`.
+
+### Шаг 4. Правила безопасности
+
+Создай в пакете `dev.polka.config` класс `SecurityConfig` ([готовый файл](code/src/main/java/dev/polka/config/SecurityConfig.java)). ⌨️ **Набери руками** — это главный код урока:
+
+```java
+@Configuration
+public class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+                .authorizeHttpRequests(auth -> auth
+                        // без входа: регистрация, просмотр каталога, документация и страница ошибки
+                        .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/books/**").permitAll()
+                        .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        .requestMatchers("/error").permitAll()
+                        // только администратор: изменять каталог и смотреть просрочки
+                        .requestMatchers("/api/books/**", "/api/loans/overdue").hasRole("ADMIN")
+                        // всё остальное — любой вошедший пользователь
+                        .anyRequest().authenticated())
+                // HTTP Basic: логин и пароль приходят в заголовке Authorization в КАЖДОМ запросе
+                .httpBasic(Customizer.withDefaults())
+                // сервер не создаёт сессий: каждый запрос проверяется заново
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                // CSRF опасен, когда браузер сам прикладывает cookie сессии. Сессий у нас нет —
+                // логин и пароль клиент передаёт явно, поэтому эта защита здесь не нужна
+                .csrf(csrf -> csrf.disable());
+        return http.build();
+    }
+
+    // Как хэшировать пароли: BCrypt — медленный алгоритм с солью
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}
+```
+
+Что здесь происходит:
+
+- **`SecurityFilterChain`** — «цепочка фильтров» из теории. Мы объявляем её бином, а Spring Security её использует.
+- **`authorizeHttpRequests`** — правила доступа сверху вниз (теория, раздел 8). `/error` открыт, чтобы Spring мог показать ошибку (например, тот же 401) и сам не упёрся в запрет.
+- **`httpBasic`** — способ входа: логин и пароль в заголовке.
+- **`STATELESS`** — никаких сессий.
+- **`PasswordEncoder`** — бин с BCrypt. Spring Security найдёт его сам и будет им проверять пароли. Им же мы будем хэшировать пароли при регистрации.
+
+Откуда Spring Security знает про наш `DbUserDetailsService`? Он бин с интерфейсом `UserDetailsService`, и автоконфигурация подхватывает его сама. Заодно пропадёт временный пользователь `user` из шага 1.
+
+### Шаг 5. Регистрация
+
+Добавь в `UserRepository` метод по имени. ⌨️ **Набери руками:**
+
+```java
+boolean existsByEmail(String email);
+```
+
+Создай `UserService` в пакете `dev.polka.service` ([готовый файл](code/src/main/java/dev/polka/service/UserService.java)). ⌨️ **Набери руками:**
+
+```java
+@Service
+public class UserService {
+
+    private final UserRepository users;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserService(UserRepository users, PasswordEncoder passwordEncoder) {
+        this.users = users;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Transactional
+    public User register(String email, String name, String rawPassword) {
+        String normalizedEmail = email.trim().toLowerCase();
+        if (users.existsByEmail(normalizedEmail)) {
+            throw new BusinessRuleException("Пользователь с email " + normalizedEmail + " уже зарегистрирован");
+        }
+        // Храним не пароль, а его хэш: даже если базу украдут, паролей в ней не будет
+        String passwordHash = passwordEncoder.encode(rawPassword);
+        return users.save(new User(normalizedEmail, name.trim(), passwordHash, Role.USER));
+    }
+}
+```
+
+DTO для API — в пакете `dev.polka.api.dto`. ⌨️ **`RegisterRequest` набери руками** (снова тренируем валидацию), 📋 `UserResponse` можно скопировать:
+
+```java
+public record RegisterRequest(
+
+        @NotBlank(message = "Укажите email")
+        @Email(message = "Это не похоже на email")
+        @Size(max = 255, message = "Email не длиннее 255 символов")
+        String email,
+
+        @NotBlank(message = "Укажите имя")
+        @Size(max = 100, message = "Имя не длиннее 100 символов")
+        String name,
+
+        // BCrypt учитывает не больше 72 байт пароля, поэтому ограничиваем длину сверху
+        @NotBlank(message = "Придумайте пароль")
+        @Size(min = 8, max = 72, message = "Пароль — от 8 до 72 символов")
+        String password) {
+}
+```
+
+```java
+// Пользователь в ответе API. Хэша пароля здесь нет — наружу он не уходит никогда
+public record UserResponse(Long id, String email, String name, Role role) {
+
+    public static UserResponse from(User user) {
+        return new UserResponse(user.getId(), user.getEmail(), user.getName(), user.getRole());
+    }
+}
+```
+
+И контроллер `AuthApiController` ([готовый файл](code/src/main/java/dev/polka/api/AuthApiController.java)). ⌨️ **Набери руками:**
+
+```java
+@RestController
+@RequestMapping("/api/auth")
+public class AuthApiController {
+
+    private final UserService userService;
+
+    public AuthApiController(UserService userService) {
+        this.userService = userService;
+    }
+
+    // POST /api/auth/register — доступен без входа (см. SecurityConfig)
+    @PostMapping("/register")
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserResponse register(@Valid @RequestBody RegisterRequest request) {
+        return UserResponse.from(userService.register(request.email(), request.name(), request.password()));
+    }
+
+    // GET /api/auth/me — удобно проверить, что логин и пароль приняты
+    @GetMapping("/me")
+    public UserResponse me(@AuthenticationPrincipal CurrentUser me) {
+        return new UserResponse(me.getId(), me.getUsername(), me.getName(), me.getRole());
+    }
+}
+```
+
+### Шаг 6. Убираем заглушку X-User-Id
+
+В `LoanApiController` замени во всех методах `@RequestHeader(USER_HEADER) Long userId` на `@AuthenticationPrincipal CurrentUser me`, а `userId` — на `me.getId()`. Удали константу `USER_HEADER`. ⌨️ **Набери руками** ([готовый файл](code/src/main/java/dev/polka/api/LoanApiController.java)):
+
+```java
+// POST /api/loans  {"bookId": 5}  →  201 Created
+@PostMapping
+public ResponseEntity<LoanResponse> borrow(@AuthenticationPrincipal CurrentUser me,
+                                           @Valid @RequestBody BorrowRequest request) {
+    Loan loan = loanService.borrow(me.getId(), request.bookId());
+    return ResponseEntity
+            .created(URI.create("/api/loans/" + loan.getId()))
+            .body(toResponse(loan));
+}
+
+// GET /api/loans/my  →  мои книги на руках
+@GetMapping("/my")
+public List<LoanResponse> myLoans(@AuthenticationPrincipal CurrentUser me) {
+    return loanService.activeLoansOf(me.getId()).stream()
+            .map(this::toResponse)
+            .toList();
+}
+```
+
+Остальные методы — `get` и `returnBook` — по тому же образцу. Сервисы менять не нужно: они и так принимали `userId`. Поменялось только то, откуда контроллер его берёт.
+
+### Шаг 7. Кнопка Authorize в Swagger
+
+Чтобы Swagger умел отправлять логин и пароль, опиши в `OpenApiConfig` схему безопасности. 📋 **Можно скопировать** ([готовый файл](code/src/main/java/dev/polka/config/OpenApiConfig.java)):
+
+```java
+@Configuration
+@OpenAPIDefinition(
+        info = @Info(
+                title = "Полка API",
+                version = "1.0",
+                description = "Сервис общей библиотеки: каталог книг, выдача и возврат"),
+        security = @SecurityRequirement(name = "basicAuth"))
+@SecurityScheme(name = "basicAuth", type = SecuritySchemeType.HTTP, scheme = "basic")
+public class OpenApiConfig {
+}
+```
+
+Запусти приложение, открой http://localhost:8080/swagger-ui.html. Справа вверху появилась кнопка **Authorize**: введи `anna@polka.dev` и `password`, нажми **Authorize**. Теперь Swagger добавляет заголовок `Authorization` ко всем запросам.
+
+### Шаг 8. Проверяем через curl
+
+Запусти приложение. Flyway применит новую миграцию: в логе появится `Migrating schema "public" to version "3 - set passwords"`.
+
+```bash
+# Без логина: каталог можно, свои книги — нельзя
+curl -s -o /dev/null -w "%{http_code}\n" "http://localhost:8080/api/books?size=1"     # 200
+curl -s -i http://localhost:8080/api/loans/my | head -3
+```
+
+```
+HTTP/1.1 401
+WWW-Authenticate: Basic realm="Realm", charset="UTF-8"
+```
+
+Заголовок `WWW-Authenticate` — это сервер подсказывает клиенту: «представься через HTTP Basic». Браузер в ответ на такой заголовок сам показывает окошко логина.
+
+```bash
+# Кто я?
+curl -s -u anna@polka.dev:password http://localhost:8080/api/auth/me
+# {"id":2,"email":"anna@polka.dev","name":"Анна","role":"USER"}
+
+# Неверный пароль → 401
+curl -s -o /dev/null -w "%{http_code}\n" -u anna@polka.dev:nope http://localhost:8080/api/auth/me
+
+# Анна берёт книгу — теперь без всяких X-User-Id
+curl -s -u anna@polka.dev:password -H "Content-Type: application/json" \
+     -d '{"bookId":5}' http://localhost:8080/api/loans
+```
+
+Проверь права — **401 и 403 это разные вещи**:
+
+| Запрос | Кто | Ответ | Почему |
+|---|---|---|---|
+| `GET /api/loans/overdue` | без логина | 401 | Не представилась |
+| `GET /api/loans/overdue` | Анна | **403** | Представилась, но она не ADMIN |
+| `GET /api/loans/overdue` | admin@polka.dev | 200 | Администратору можно |
+| `POST /api/books` | Анна | 403 | Менять каталог может только ADMIN |
+| `POST /api/loans/1/return` | Борис | 403, `Это чужая выдача` | Проверка в сервисе, `ForbiddenException` |
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" -u anna@polka.dev:password http://localhost:8080/api/loans/overdue    # 403
+curl -s -o /dev/null -w "%{http_code}\n" -u admin@polka.dev:password http://localhost:8080/api/loans/overdue   # 200
+```
+
+Регистрация:
+
+```bash
+curl -s -H "Content-Type: application/json" \
+     -d '{"email":"Dasha@Polka.dev","name":"Даша","password":"secret123"}' \
+     http://localhost:8080/api/auth/register
+# {"id":6,"email":"dasha@polka.dev","name":"Даша","role":"USER"}      ← email в нижнем регистре, роль USER
+
+curl -s -u dasha@polka.dev:secret123 http://localhost:8080/api/auth/me   # вход с новым паролем работает
+```
+
+Повторная регистрация с тем же email → 409 «уже зарегистрирован». Слишком короткий пароль → 400 с ошибкой у поля `password`.
+
+Загляни в DBeaver в таблицу `users`: у всех пользователей в `password` лежат хэши, начинающиеся с `$2a$10$`. Хэш Даши отличается от остальных, хотя это тоже просто BCrypt.
+
+### Шаг 9. Обновляем тесты
+
+После подключения безопасности часть тестов из урока 06 упадёт: они не представляются. Исправим.
+
+**`LoanApiControllerTest`** ([готовый файл](code/src/test/java/dev/polka/api/LoanApiControllerTest.java)). ⌨️ **Набери руками** изменения:
+
+```java
+@WebMvcTest(LoanApiController.class)
+@Import({SecurityConfig.class, ClockConfig.class}) // наши настройки безопасности и часы
+class LoanApiControllerTest {
+
+    @Autowired
+    MockMvc mvc;
+
+    @MockitoBean
+    LoanService loanService;
+
+    final CurrentUser anna = currentUser(2L, "Анна", Role.USER);
+    final CurrentUser admin = currentUser(1L, "Администратор", Role.ADMIN);
+
+    @Test
+    void borrowReturns201AndLocation() throws Exception {
+        when(loanService.borrow(2L, 6L)).thenReturn(loan(100L, 2L, "Анна", 6L, "Рефакторинг"));
+
+        mvc.perform(post("/api/loans")
+                        .with(user(anna))          // запрос от имени вошедшей Анны
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"bookId": 6}
+                                """))
+                .andExpect(status().isCreated())
+                .andExpect(header().string("Location", "/api/loans/100"));
+    }
+
+    @Test
+    void borrowWithoutLoginReturns401() throws Exception {
+        mvc.perform(post("/api/loans")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"bookId": 6}
+                                """))
+                .andExpect(status().isUnauthorized());
+
+        verifyNoInteractions(loanService); // до сервиса запрос даже не дошёл
+    }
+
+    @Test
+    void overdueForReaderReturns403() throws Exception {
+        mvc.perform(get("/api/loans/overdue").with(user(anna)))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void overdueForAdminReturns200() throws Exception {
+        when(loanService.overdue()).thenReturn(List.of());
+
+        mvc.perform(get("/api/loans/overdue").with(user(admin)))
+                .andExpect(status().isOk())
+                .andExpect(content().json("[]"));
+    }
+
+    static CurrentUser currentUser(Long id, String name, Role role) {
+        User user = new User(name + "@polka.dev", name, "hash", role);
+        ReflectionTestUtils.setField(user, "id", id);
+        return new CurrentUser(user);
+    }
+}
+```
+
+- `@Import(SecurityConfig.class)` — срез `@WebMvcTest` не подключает наши `@Configuration`-классы. Без этой строки в тесте работали бы настройки безопасности по умолчанию, а не наши правила.
+- `.with(user(anna))` — помощник из `spring-security-test`: «выполни запрос так, будто Анна уже вошла». Пароль проверять не нужно, мы тестируем правила доступа и контроллер.
+
+📋 **`LibraryFlowTest`** ([готовый файл](code/src/test/java/dev/polka/LibraryFlowTest.java)) можно скопировать. Теперь сквозной сценарий начинается с регистрации нового читателя, а дальше все запросы идут с его логином и паролем:
+
+```java
+Consumer<HttpHeaders> asNewReader = headers -> headers.setBasicAuth("flow@polka.dev", "secret123");
+```
+
+Запусти все тесты:
+
+```bash
+./mvnw test
+# Tests run: 29, Failures: 0, Errors: 0, Skipped: 0
+```
+
+---
+
+## Проверь себя
+
+- [ ] Без логина API отвечает 401, с чужой ролью — 403.
+- [ ] В таблице `users` лежат BCrypt-хэши, а не пароли.
+- [ ] Регистрация работает, и новый пользователь может войти.
+- [ ] Заголовок `X-User-Id` больше нигде не используется.
+- [ ] Все 29 тестов зелёные.
+
+## Сверься с готовым кодом
+
+[code/](code/) — полностью рабочий проект урока. Сравнить со своим в IDEA: **Compare Directories** (`Ctrl+D`).
+
+## Частые ошибки
+
+| Симптом | Причина | Что делать |
+|---|---|---|
+| Все запросы — 401, даже с правильным паролем | В базе нет хэшей (не применилась V3) или пароль хэширован не BCrypt | Проверь `flyway_schema_history` и поле `password` в DBeaver |
+| Администратор получает 403 | Роль возвращается без приставки `ROLE_` | `new SimpleGrantedAuthority("ROLE_" + role.name())` |
+| Каталог без логина — 401 | Правило `hasRole("ADMIN")` для `/api/books/**` стоит выше правила для `GET` | Порядок: сначала частные правила, потом общие |
+| `@AuthenticationPrincipal` приходит `null` | В тесте используется `@WithMockUser` (там другой тип пользователя) | Используй `.with(user(currentUser))` с нашим `CurrentUser` |
+| `Migration checksum mismatch for migration version 2` | Хэши вписали в `V2__seed.sql` | Верни V2 как было, хэши — только в новой миграции V3 |
+| Swagger просит пароль окошком браузера | Не описана схема `basicAuth` в `OpenApiConfig` | Шаг 7, затем кнопка **Authorize** |
+
+## Сохрани работу
+
+```bash
+git add .
+git commit -m "Spring Security: вход по HTTP Basic, роли USER/ADMIN, BCrypt-пароли, регистрация"
+git push -u origin lesson-07-security
+```
+
+Открой pull request и слей его в `main`. Запиши в `NOTES.md` про Spring Security и BCrypt.
+
+## Как рассказать на собеседовании
+
+> «API защищено Spring Security. Пользователи хранятся в базе, пароли — только в виде BCrypt-хэшей с солью. Пользователя для Spring Security загружает мой `UserDetailsService`, а сравнение паролей делает `PasswordEncoder`. API работает без сессий: логин и пароль приходят в каждом запросе по HTTP Basic, поэтому CSRF-защита для него не нужна. Роли две — `USER` и `ADMIN`: правила доступа к адресам описаны в `SecurityFilterChain`, а правило „вернуть книгу может только владелец или админ“ проверяется в сервисе. В тестах проверяю и 401 без логина, и 403 без прав.»
+
+**В резюме:** Spring Security (аутентификация, авторизация, роли), BCrypt, HTTP Basic.
+
+---
+
+## Топ-10 вопросов с собеседований
+
+<details><summary>1. Чем аутентификация отличается от авторизации?</summary>
+
+Аутентификация — проверка, кто ты (логин и пароль, токен). Авторизация — проверка, что тебе можно (роли и права). Сначала аутентификация, потом авторизация.
+</details>
+
+<details><summary>2. Чем 401 отличается от 403?</summary>
+
+401 Unauthorized — пользователь не аутентифицирован: не передал учётные данные или они неверные. 403 Forbidden — аутентифицирован, но прав на это действие нет.
+</details>
+
+<details><summary>3. Как правильно хранить пароли?</summary>
+
+Никогда не в открытом виде и не через быстрые хэши (MD5, SHA-256). Только медленной хэш-функцией с солью: BCrypt, Argon2, scrypt. Соль делает хэши одинаковых паролей разными, медленность делает перебор слишком дорогим. Хэширование — не шифрование: хэш невозможно «расшифровать».
+</details>
+
+<details><summary>4. Как устроен Spring Security?</summary>
+
+Это цепочка сервлетных фильтров перед DispatcherServlet. Фильтры достают учётные данные из запроса, через `UserDetailsService` загружают пользователя, через `PasswordEncoder` проверяют пароль, кладут пользователя в `SecurityContext` и проверяют права доступа. Настраивается бином `SecurityFilterChain`.
+</details>
+
+<details><summary>5. Что такое UserDetailsService и PasswordEncoder?</summary>
+
+`UserDetailsService` — интерфейс с методом `loadUserByUsername`: по логину возвращает `UserDetails` (логин, хэш пароля, права). Его реализуют, чтобы Spring Security брал пользователей из своей базы. `PasswordEncoder` хэширует пароли (`encode`) и сравнивает введённый пароль с хэшем (`matches`); обычно `BCryptPasswordEncoder`.
+</details>
+
+<details><summary>6. Что такое HTTP Basic? Безопасно ли это?</summary>
+
+Способ передать логин и пароль в заголовке `Authorization: Basic base64(логин:пароль)` в каждом запросе. Base64 — не шифрование, поэтому HTTP Basic допустим только поверх HTTPS. Простой, stateless, подходит для API и внутренних сервисов.
+</details>
+
+<details><summary>7. Чем сессия отличается от JWT?</summary>
+
+Сессия: состояние хранится на сервере, браузер носит идентификатор сессии в cookie (`JSESSIONID`); выйти легко — удалить сессию. JWT: подписанный токен с данными пользователя хранится у клиента и передаётся в заголовке `Authorization: Bearer`; сервер только проверяет подпись и ничего не хранит, но отозвать токен до истечения срока сложно.
+</details>
+
+<details><summary>8. Что такое CSRF и когда защиту от него отключают?</summary>
+
+Атака, при которой чужой сайт заставляет браузер отправить запрос на наш сайт, а браузер сам прикладывает cookie сессии. Защита — CSRF-токен в формах. Для stateless API без сессионных cookie (HTTP Basic, JWT в заголовке) защиту обычно отключают: браузер не приложит учётные данные к чужому запросу сам.
+</details>
+
+<details><summary>9. Чем hasRole отличается от hasAuthority?</summary>
+
+Роль — это право с приставкой `ROLE_`. `hasRole("ADMIN")` проверяет право `ROLE_ADMIN`, а `hasAuthority("ROLE_ADMIN")` — то же самое, но имя пишется полностью. `hasAuthority` используют и для прав без приставки (например, `book:write`).
+</details>
+
+<details><summary>10. Как получить текущего пользователя в контроллере?</summary>
+
+Параметром с аннотацией `@AuthenticationPrincipal` — придёт объект `UserDetails` того, кто прошёл аутентификацию. Вне контроллера — через `SecurityContextHolder.getContext().getAuthentication()`.
+</details>
+
+---
+
+Дальше: [Урок 08. Веб-страницы](../08-web-pages/LESSON.md)
