@@ -1,0 +1,54 @@
+/* Немного своих стилей поверх Pico CSS. Файлы из static/ Spring отдаёт как есть: /css/polka.css */
+
+.brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.narrow {
+    max-width: 640px;
+}
+
+.flash {
+    padding: 0.75rem 1rem;
+    border-radius: var(--pico-border-radius);
+}
+
+.flash-success {
+    background: #e7f6ec;
+    color: #1e6b3a;
+}
+
+.flash-error {
+    background: #fdecec;
+    color: #9b1c1c;
+}
+
+tr.overdue td {
+    background: #fff4e5;
+}
+
+/* Кнопки в строке таблицы: в ряд и без лишних отступов */
+.actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin: 0;
+}
+
+.actions form,
+.actions button {
+    margin: 0;
+}
+
+.actions button {
+    padding: 0.3rem 0.9rem;
+    white-space: nowrap;
+}
+
+.pager {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+}

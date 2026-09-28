@@ -1,0 +1,9 @@
+# Все текстовые файлы — с переводом строки LF (как в Linux), чтобы скрипты вроде mvnw
+# и сборка в Docker работали одинаково на Windows, macOS и Linux.
+* text=auto eol=lf
+
+# Windows-скрипты — с CRLF
+*.cmd text eol=crlf
+
+# Картинки — не текст
+*.png binary

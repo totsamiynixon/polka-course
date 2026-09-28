@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Просрочки')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+
+<main class="container">
+    <h1>Просроченные выдачи</h1>
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <p th:if="${loans.empty}">Просрочек нет — все читатели молодцы.</p>
+
+    <table th:unless="${loans.empty}">
+        <thead>
+        <tr>
+            <th>Читатель</th>
+            <th>Книга</th>
+            <th>Вернуть до</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="loan : ${loans}" class="overdue">
+            <td>
+                <span th:text="${loan.user.name}">Вера</span><br>
+                <small th:text="${loan.user.email}">vera@polka.dev</small>
+            </td>
+            <td th:text="${loan.book.title}">Рефакторинг</td>
+            <td th:text="${#temporals.format(loan.dueAt, 'dd.MM.yyyy')}">12.09.2026</td>
+            <td>
+                <form th:action="@{/admin/loans/{id}/return(id=${loan.id})}" method="post" class="actions">
+                    <button type="submit" class="secondary">Отметить возврат</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

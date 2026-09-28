@@ -1,0 +1,25 @@
+# CI: на каждый push и pull request GitHub сам собирает проект и прогоняет все тесты.
+# В своём репозитории этот файл должен лежать в корне: .github/workflows/build.yml
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest   # на машинах GitHub уже есть Docker, поэтому Testcontainers работает сам
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven       # кэшировать скачанные зависимости между запусками
+
+      - name: Build and run tests
+        # chmod: если репозиторий создавался на Windows, у mvnw мог потеряться флаг «исполняемый»
+        run: chmod +x mvnw && ./mvnw -B verify

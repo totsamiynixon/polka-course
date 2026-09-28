@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<!--
+  Общие куски страниц. Подключаются в других шаблонах так:
+  <header th:replace="~{fragments :: nav}"></header>
+-->
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${title} · Полка|">Полка</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    <!-- Pico CSS делает обычный HTML аккуратным почти без классов -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <link rel="stylesheet" th:href="@{/css/polka.css}">
+</head>
+
+<body>
+
+<!--
+  sec:authorize показывает элемент, только если условие выполняется для текущего пользователя.
+  Это только внешний вид! Настоящая защита адресов — в SecurityConfig.
+-->
+<header th:fragment="nav" class="container">
+    <nav>
+        <ul>
+            <li><a th:href="@{/}" class="brand">Полка</a></li>
+        </ul>
+        <ul>
+            <li sec:authorize="isAuthenticated()"><a th:href="@{/}">Каталог</a></li>
+            <li sec:authorize="isAuthenticated()"><a th:href="@{/my}">Мои книги</a></li>
+            <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/admin/books/new}">Добавить книгу</a></li>
+            <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/admin/overdue}">Просрочки</a></li>
+            <li sec:authorize="isAuthenticated()">
+                <!-- Выход — только POST-запросом с CSRF-токеном, который th:action добавит сам -->
+                <form th:action="@{/logout}" method="post" class="actions">
+                    <button type="submit" class="secondary outline">
+                        Выйти (<span sec:authentication="principal.name">Анна</span>)
+                    </button>
+                </form>
+            </li>
+            <li sec:authorize="isAnonymous()"><a th:href="@{/login}">Войти</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Сообщения после действий: «Книга ваша», «Нельзя больше 3 книг» и т. п. -->
+<div th:fragment="flash">
+    <p th:if="${success}" class="flash flash-success" th:text="${success}">Готово</p>
+    <p th:if="${error}" class="flash flash-error" th:text="${error}">Ошибка</p>
+</div>
+
+</body>
+</html>

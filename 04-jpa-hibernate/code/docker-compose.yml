@@ -1,0 +1,19 @@
+# PostgreSQL для курса «Полка».
+# Запуск:     docker compose up -d
+# Остановка:  docker compose down        (данные сохранятся)
+# Сброс:      docker compose down -v     (удалит и данные — база станет пустой)
+services:
+  db:
+    image: postgres:17
+    container_name: polka-db
+    environment:
+      POSTGRES_DB: polka          # имя базы данных
+      POSTGRES_USER: polka        # имя пользователя
+      POSTGRES_PASSWORD: polka    # пароль (такой простой — только для локальной разработки!)
+    ports:
+      - "5432:5432"               # порт_на_твоём_компьютере:порт_внутри_контейнера
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # данные хранятся в томе и переживают перезапуск
+
+volumes:
+  pgdata:

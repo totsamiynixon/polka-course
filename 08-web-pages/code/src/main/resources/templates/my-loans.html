@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Мои книги')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+
+<main class="container">
+    <h1>Мои книги</h1>
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <p th:if="${loans.empty}">
+        У вас нет книг на руках. <a th:href="@{/}">Выберите что-нибудь в каталоге</a>.
+    </p>
+
+    <table th:unless="${loans.empty}">
+        <thead>
+        <tr>
+            <th>Книга</th>
+            <th>Взята</th>
+            <th>Вернуть до</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- th:classappend добавит класс overdue просроченным строкам -->
+        <tr th:each="loan : ${loans}" th:classappend="${loan.isOverdue(now)} ? 'overdue'">
+            <td>
+                <span th:text="${loan.book.title}">Чистый код</span>
+                <mark th:if="${loan.isOverdue(now)}">просрочена</mark>
+            </td>
+            <td th:text="${#temporals.format(loan.borrowedAt, 'dd.MM.yyyy')}">01.09.2026</td>
+            <td th:text="${#temporals.format(loan.dueAt, 'dd.MM.yyyy')}">15.09.2026</td>
+            <td>
+                <form th:action="@{/loans/{id}/return(id=${loan.id})}" method="post" class="actions">
+                    <button type="submit" class="secondary">Вернуть</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

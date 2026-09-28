@@ -1,0 +1,7 @@
+# Что НЕ отправлять в Docker при сборке образа
+target/
+.git/
+.github/
+.idea/
+*.iml
+docs/

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Книга')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+
+<main class="container narrow">
+    <h1 th:text="${bookId == null} ? 'Новая книга' : 'Изменить книгу'">Новая книга</h1>
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <!--
+      th:object — объект формы из модели (BookForm).
+      th:field="*{title}" заполнит name, id и value поля из form.title.
+      novalidate отключает проверки браузера, чтобы ты увидела проверки сервера.
+    -->
+    <form th:action="${bookId == null} ? @{/admin/books} : @{/admin/books/{id}(id=${bookId})}"
+          th:object="${form}" method="post" novalidate>
+
+        <!-- Ошибки всей формы (например, нарушено бизнес-правило) -->
+        <p th:each="err : ${#fields.globalErrors()}" class="flash flash-error" th:text="${err}">Ошибка</p>
+
+        <label>
+            Название
+            <input type="text" th:field="*{title}"
+                   th:attr="aria-invalid=${#fields.hasErrors('title')} ? 'true'">
+            <small th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Укажите название</small>
+        </label>
+
+        <label>
+            Автор
+            <input type="text" th:field="*{author}"
+                   th:attr="aria-invalid=${#fields.hasErrors('author')} ? 'true'">
+            <small th:if="${#fields.hasErrors('author')}" th:errors="*{author}">Укажите автора</small>
+        </label>
+
+        <div class="grid">
+            <label>
+                Год издания
+                <input type="number" th:field="*{publishedYear}"
+                       th:attr="aria-invalid=${#fields.hasErrors('publishedYear')} ? 'true'">
+                <small th:if="${#fields.hasErrors('publishedYear')}" th:errors="*{publishedYear}">Ошибка</small>
+            </label>
+
+            <label>
+                Экземпляров
+                <input type="number" th:field="*{totalCopies}"
+                       th:attr="aria-invalid=${#fields.hasErrors('totalCopies')} ? 'true'">
+                <small th:if="${#fields.hasErrors('totalCopies')}" th:errors="*{totalCopies}">Ошибка</small>
+            </label>
+        </div>
+
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <!-- Отдельная форма для удаления: у HTML-форм есть только GET и POST, поэтому POST .../delete -->
+    <form th:if="${bookId != null}" th:action="@{/admin/books/{id}/delete(id=${bookId})}" method="post"
+          onsubmit="return confirm('Удалить книгу вместе с историей выдач?')">
+        <button type="submit" class="secondary outline">Удалить книгу</button>
+    </form>
+</main>
+</body>
+</html>

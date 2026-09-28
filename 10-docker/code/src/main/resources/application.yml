@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: polka
+
+  # Куда подключаться. Эти же значения записаны в docker-compose.yml
+  datasource:
+    url: jdbc:postgresql://localhost:5432/polka
+    username: polka
+    password: polka
+
+  jpa:
+    # Не держать соединение с БД открытым, пока формируется ответ клиенту.
+    # Всё нужное загружаем заранее, в сервисе, а не «лениво» по дороге в браузер.
+    open-in-view: false
+    hibernate:
+      # Hibernate НЕ меняет схему, а только сверяет её с сущностями при старте.
+      # Схемой управляет Flyway (файлы в src/main/resources/db/migration).
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true   # печатать SQL красиво, с переносами строк
+
+logging:
+  level:
+    org.hibernate.SQL: debug   # показывать в логе каждый SQL-запрос Hibernate
+
+server:
+  port: 8080   # порт по умолчанию; поменяй на 8081, если 8080 занят
+  servlet:
+    session:
+      # Номер сессии — только в cookie. Без этого после первого редиректа
+      # Tomcat допишет его прямо в адрес: /;jsessionid=E7BE1C9F...
+      tracking-modes: cookie
+
+# Actuator: какие служебные адреса открыть наружу. health — «живо ли приложение и база».
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

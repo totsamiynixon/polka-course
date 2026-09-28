@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Страница ошибки. Spring Boot сам показывает templates/error.html при любой ошибке
+  (404 на несуществующий адрес, 403 от Spring Security), а наш WebErrorHandler —
+  при своих исключениях.
+-->
+<head th:replace="~{fragments :: head('Ошибка')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+
+<main class="container narrow">
+    <h1 th:text="${status} ?: 'Ошибка'">404</h1>
+
+    <!-- Есть своё сообщение (например, от NotFoundException) — показываем его -->
+    <p th:if="${message}" th:text="${message}">Книга с id 999 не найдена</p>
+
+    <!-- Иначе подбираем текст по коду ошибки -->
+    <div th:unless="${message}" th:switch="${status}">
+        <p th:case="403">Доступ запрещён: эта страница только для администратора.</p>
+        <p th:case="404">Такой страницы нет.</p>
+        <p th:case="*">Что-то пошло не так. Попробуйте ещё раз.</p>
+    </div>
+
+    <p><a th:href="@{/}">Вернуться в каталог</a></p>
+</main>
+</body>
+</html>

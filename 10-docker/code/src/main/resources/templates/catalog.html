@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Каталог')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+
+<main class="container">
+    <h1>Каталог</h1>
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <!-- GET-форма: текст поиска попадёт в адрес страницы — /?query=код -->
+    <form th:action="@{/}" method="get" role="search">
+        <input type="search" name="query" th:value="${query}" placeholder="Название или автор">
+        <button type="submit">Найти</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Год</th>
+            <th>Свободно</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- th:each — цикл: строка таблицы для каждой книги на странице -->
+        <tr th:each="book : ${books.content}">
+            <td th:text="${book.title}">Чистый код</td>
+            <td th:text="${book.author}">Роберт Мартин</td>
+            <td th:text="${book.publishedYear} ?: '—'">2008</td>
+            <td th:text="|${book.available} из ${book.totalCopies}|">1 из 2</td>
+            <td>
+                <div class="actions">
+                    <form th:action="@{/books/{id}/borrow(id=${book.id})}" method="post">
+                        <button type="submit" th:disabled="${book.available == 0}">Взять</button>
+                    </form>
+                    <a sec:authorize="hasRole('ADMIN')"
+                       th:href="@{/admin/books/{id}/edit(id=${book.id})}">Изменить</a>
+                </div>
+            </td>
+        </tr>
+        <tr th:if="${books.empty}">
+            <td colspan="5">Ничего не нашлось</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Постраничная навигация. books — это Page: у него есть number, totalPages, hasNext()... -->
+    <div th:if="${books.totalPages > 1}" class="pager">
+        <a th:if="${books.hasPrevious()}"
+           th:href="@{/(query=${query}, page=${books.number - 1})}">← Назад</a>
+        <span th:text="|Страница ${books.number + 1} из ${books.totalPages}|">Страница 1 из 2</span>
+        <a th:if="${books.hasNext()}"
+           th:href="@{/(query=${query}, page=${books.number + 1})}">Вперёд →</a>
+    </div>
+</main>
+</body>
+</html>

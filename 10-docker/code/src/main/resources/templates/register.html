@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Регистрация')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+
+<main class="container narrow">
+    <h1>Регистрация</h1>
+
+    <form th:action="@{/register}" th:object="${form}" method="post" novalidate>
+        <label>
+            Email
+            <input type="email" th:field="*{email}" autocomplete="username"
+                   th:attr="aria-invalid=${#fields.hasErrors('email')} ? 'true'">
+            <small th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Укажите email</small>
+        </label>
+
+        <label>
+            Имя
+            <input type="text" th:field="*{name}"
+                   th:attr="aria-invalid=${#fields.hasErrors('name')} ? 'true'">
+            <small th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Укажите имя</small>
+        </label>
+
+        <label>
+            Пароль
+            <input type="password" th:field="*{password}" autocomplete="new-password"
+                   th:attr="aria-invalid=${#fields.hasErrors('password')} ? 'true'">
+            <small th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Слишком короткий</small>
+        </label>
+
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+
+    <p>Уже есть аккаунт? <a th:href="@{/login}">Войдите</a></p>
+</main>
+</body>
+</html>

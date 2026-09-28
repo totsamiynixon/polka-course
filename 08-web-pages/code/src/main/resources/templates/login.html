@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Вход')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+
+<main class="container narrow">
+    <h1>Вход</h1>
+
+    <!-- Spring Security после неудачного входа вернёт на /login?error, после выхода — на /login?logout -->
+    <p th:if="${param.error}" class="flash flash-error">Неверный email или пароль</p>
+    <p th:if="${param.logout}" class="flash flash-success">Вы вышли из аккаунта</p>
+    <p th:if="${param.registered}" class="flash flash-success">Готово! Теперь войдите со своим паролем</p>
+
+    <!--
+      POST /login обрабатывает сам Spring Security.
+      Поля должны называться username и password — так он их ищет по умолчанию.
+      Скрытое поле с CSRF-токеном th:action добавит сам.
+    -->
+    <form th:action="@{/login}" method="post">
+        <label>
+            Email
+            <input type="email" name="username" autocomplete="username" required autofocus>
+        </label>
+        <label>
+            Пароль
+            <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">Войти</button>
+    </form>
+
+    <p>Нет аккаунта? <a th:href="@{/register}">Зарегистрируйтесь</a></p>
+
+    <details>
+        <summary>Тестовые пользователи</summary>
+        <p>
+            <code>admin@polka.dev</code> — администратор,<br>
+            <code>anna@polka.dev</code>, <code>boris@polka.dev</code>, <code>vera@polka.dev</code>,
+            <code>gleb@polka.dev</code> — читатели.<br>
+            Пароль у всех: <code>password</code>
+        </p>
+    </details>
+</main>
+</body>
+</html>
