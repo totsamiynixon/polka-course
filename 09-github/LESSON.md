@@ -156,6 +156,8 @@ git switch -c lesson-09-github
 
 Если в корне остался `NOTES.md`, можно оставить его — это твой конспект. А папку `sql/` из урока 02 упомяни в README одной строкой: «учебные SQL-запросы — в папке `sql/`».
 
+**Коллекция Postman — по желанию, 5 минут.** Положи в репозиторий коллекцию запросов: тогда любой, кто откроет проект, сможет сразу проверить API, а тебе будет что показать на вопрос «как вы тестировали API руками?». 📋 Скопируй файл [code/postman/polka.postman_collection.json](code/postman/polka.postman_collection.json) в папку `postman/` своего репозитория. Это коллекция урока 07, только с названием «Полка API». Если ты собирала в Postman свою коллекцию, можешь выгрузить её: правый клик по коллекции → **Export** → **Export** (если Postman спросит формат — *Collection v2.1*) и сохрани в ту же папку. Абзац про коллекцию в README образца уже есть — в разделе «REST API».
+
 ### Шаг 3. Workflow для CI
 
 Создай файл `.github/workflows/build.yml` — папка `.github` лежит в **корне** репозитория.
@@ -238,10 +240,11 @@ git push -u origin lesson-09-github
 - [ ] Команды из раздела «Как запустить» работают, если выполнить их по порядку.
 - [ ] На PR видна зелёная проверка `build`, а в README — значок **passing**.
 - [ ] У репозитория есть описание и темы, он закреплён в профиле.
+- [ ] (По желанию) В папке `postman/` лежит коллекция запросов, и README на неё ссылается.
 
 ## Сверься с готовым кодом
 
-Образец README — [code/README.md](code/README.md), workflow — [code/.github/workflows/build.yml](code/.github/workflows/build.yml). Код приложения в этом уроке не меняется.
+Образец README — [code/README.md](code/README.md), workflow — [code/.github/workflows/build.yml](code/.github/workflows/build.yml), коллекция Postman — [code/postman/](code/postman/polka.postman_collection.json). Код приложения в этом уроке не меняется.
 
 ## Частые ошибки
 

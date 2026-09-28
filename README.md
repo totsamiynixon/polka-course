@@ -22,6 +22,9 @@
 |---|---|
 | `LESSON.md` | Сам урок: теория простыми словами на примерах «Полки», пошаговая практика, частые ошибки, рассказ для собеседования и **топ-10 вопросов с собеседований** с ответами |
 | `code/` | **Готовый код** — полностью рабочий проект в том виде, каким он должен стать к концу урока |
+| `postman/` | В уроках 05 и 07 — **готовая коллекция запросов** для Postman с автоматическими проверками ответов |
+
+Запросы к API во всех уроках даны в двух вариантах — **Postman или curl**, выбирай, что удобнее.
 
 Порядок работы с уроком: читаешь теорию → делаешь шаги практики в **своём** репозитории → сверяешься с `code/` → коммитишь → отвечаешь вслух на топ-10 вопросов.
 
@@ -36,12 +39,12 @@
 
 | # | Урок | Что освоишь | Время |
 |---|---|---|---|
-| 00 | [Подготовка компьютера](00-setup/LESSON.md) | Git, Java 21, IntelliJ IDEA, Docker, DBeaver | 1–2 ч |
+| 00 | [Подготовка компьютера](00-setup/LESSON.md) | Git, Java 21, IntelliJ IDEA, Docker, DBeaver, Postman и curl | 1–2 ч |
 | 01 | [Git и GitHub](01-git/LESSON.md) | Коммиты, ветки, merge и rebase, конфликты, pull request, откат изменений | 2 ч |
 | 02 | [SQL и PostgreSQL](02-sql/LESSON.md) | Таблицы и ключи, JOIN, GROUP BY, транзакции, индексы, VIEW и PL/pgSQL | 4–5 ч |
 | 03 | [Первое приложение на Spring Boot](03-spring-boot/LESSON.md) | HTTP, Maven, IoC и DI, бины, контроллер, настройки, J2EE | 2–3 ч |
 | 04 | [JDBC, JPA, Hibernate и Flyway](04-jpa-hibernate/LESSON.md) | JDBC и SQL-инъекции, сущности, репозитории, N+1, LAZY/EAGER, миграции | 3–4 ч |
-| 05 | [Сервисы и REST API](05-rest-api/LESSON.md) | Слои, `@Transactional`, REST и коды ответов, DTO, валидация, ошибки, Swagger, JdbcClient, логи | 5–6 ч |
+| 05 | [Сервисы и REST API](05-rest-api/LESSON.md) | Слои, `@Transactional`, REST и коды ответов, DTO, валидация, ошибки, Swagger, Postman и curl, JdbcClient, логи | 5–6 ч |
 | 06 | [Тесты](06-tests/LESSON.md) | JUnit, Mockito, AssertJ, MockMvc, Testcontainers, тест-дизайн | 4–5 ч |
 | 07 | [Spring Security](07-security/LESSON.md) | Аутентификация и авторизация, BCrypt, роли, HTTP Basic, JWT и сессии | 4 ч |
 | 08 | [Веб-страницы](08-web-pages/LESSON.md) | MVC, Thymeleaf, формы, Post/Redirect/Get, вход через форму, CSRF | 4 ч |
@@ -125,4 +128,4 @@ Java 21 · Spring Boot 4.1 · Hibernate 7 · PostgreSQL 17 · Flyway 12 · Sprin
 
 ## Ещё в курсе
 
-- [cheatsheet.md](cheatsheet.md) — шпаргалка команд: Git, Docker, Maven, curl, горячие клавиши IDEA.
+- [cheatsheet.md](cheatsheet.md) — шпаргалка команд: Git, Docker, Maven, curl, Postman, горячие клавиши IDEA.

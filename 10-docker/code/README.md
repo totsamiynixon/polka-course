@@ -78,6 +78,10 @@ curl -u anna@polka.dev:password -H "Content-Type: application/json" \
      -d '{"bookId": 9}' http://localhost:8080/api/loans
 ```
 
+Готовые запросы для Postman — [postman/polka.postman_collection.json](postman/polka.postman_collection.json).
+Импортируй файл в Postman (**Import**) и выполняй запросы по порядку или запусти коллекцию целиком
+(**Run collection**). Логин и пароль заданы на уровне папок, в каждом запросе есть проверка кода ответа.
+
 ## Как устроен проект
 
 ```
@@ -94,6 +98,7 @@ src/main/resources
 └── templates    страницы Thymeleaf
 Dockerfile         сборка образа приложения в два этапа
 docker-compose.yml база данных и приложение вместе
+postman/           коллекция запросов для Postman
 ```
 
 ## Архитектурные решения

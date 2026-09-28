@@ -75,6 +75,10 @@ curl -u anna@polka.dev:password -H "Content-Type: application/json" \
      -d '{"bookId": 9}' http://localhost:8080/api/loans
 ```
 
+Готовые запросы для Postman — [postman/polka.postman_collection.json](postman/polka.postman_collection.json).
+Импортируй файл в Postman (**Import**) и выполняй запросы по порядку или запусти коллекцию целиком
+(**Run collection**). Логин и пароль заданы на уровне папок, в каждом запросе есть проверка кода ответа.
+
 ## Как устроен проект
 
 ```
@@ -89,6 +93,7 @@ src/main/java/dev/polka
 src/main/resources
 ├── db/migration миграции Flyway: схема и тестовые данные
 └── templates    страницы Thymeleaf
+postman/         коллекция запросов для Postman
 ```
 
 ## Архитектурные решения

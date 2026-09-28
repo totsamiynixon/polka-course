@@ -62,8 +62,27 @@
 | `curl -s -X POST URL -H "Content-Type: application/json" -d '{"bookId":5}'` | POST с JSON в теле |
 | `curl -s -X DELETE URL` | DELETE-запрос |
 | `curl -s -G URL --data-urlencode "query=код"` | GET с параметром, в котором кириллица |
+| `curl -s -o /dev/null -w "%{http_code}\n" URL` | Вывести только код ответа |
 
-На Windows запускай curl в Git Bash: в PowerShell `curl` — другая команда.
+На Windows запускай curl в Git Bash: в PowerShell `curl` — другая команда. Если вместо русских букв приходят `????` или кракозябры — урок 00, шаг 6: одна строка `alias curl='/c/Windows/System32/curl.exe'` в `~/.bashrc`.
+
+## Postman — запросы к API мышкой
+
+| Где | Что там |
+|---|---|
+| Список слева от адреса | Метод: `GET`, `POST`, `PUT`, `DELETE` |
+| Вкладка **Params** | Параметры адреса (`?size=3&query=код`); русские буквы Postman закодирует сам |
+| Вкладка **Authorization** → **Basic Auth** | Логин и пароль (как `curl -u`). *Inherit auth from parent* — взять у папки или коллекции |
+| Вкладка **Headers** | Заголовки запроса (как `curl -H`) |
+| Вкладка **Body** → **raw** → **JSON** | JSON в теле запроса (как `curl -d`). Не *Text* — иначе сервер ответит 415 |
+| Вкладка **Scripts** → **Post-response** | Проверки ответа (`pm.test(...)`), в старых версиях — вкладка **Tests** |
+| Ответ: статус справа, вкладки **Body**, **Headers**, **Test Results** | Код ответа, тело, заголовки, результаты проверок |
+| `Ctrl+S` | Сохранить запрос в коллекцию |
+| **Import** | Загрузить коллекцию из файла `.json` или вставить curl-команду |
+| Правый клик по коллекции → **Run collection** | Выполнить все запросы подряд и увидеть итог проверок |
+| Значок **`</>`** справа | Показать текущий запрос как curl-команду |
+
+Готовые коллекции курса: [урок 05](05-rest-api/postman/polka-05-rest-api.postman_collection.json) (заголовок `X-User-Id`), [урок 07](07-security/postman/polka-07-security.postman_collection.json) (логин и пароль, подходит и для уроков 08–10). Ожидаемые ответы в них рассчитаны на свежую базу: `docker compose down -v` → `docker compose up -d` → перезапустить приложение.
 
 ## Адреса приложения
 

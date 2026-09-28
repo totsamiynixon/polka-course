@@ -12,6 +12,7 @@
 - Настроим Spring Security: кому что можно (роли `USER` и `ADMIN`).
 - Добавим регистрацию читателей.
 - Научим Swagger отправлять логин и пароль.
+- Проверим вход и права живыми запросами в Postman или curl — на выбор.
 - Обновим тесты: проверим, что без входа — 401, а без прав — 403.
 
 ---
@@ -22,13 +23,15 @@
 
 ### 1. Где дыра в нашем API
 
-В уроке 05 клиент сам сообщал, кто он, в заголовке `X-User-Id`. Проверь, насколько это плохо:
+В уроке 05 клиент сам сообщал, кто он, в заголовке `X-User-Id`. Проверь, насколько это плохо. Запусти приложение (пока оно такое же, как после урока 06) и представься администратором: его id — 1.
 
 ```bash
-curl -s http://localhost:8080/api/loans/overdue -H "X-User-Id: 1"
+curl -s -i -X POST http://localhost:8080/api/loans/7/return -H "X-User-Id: 1"
 ```
 
-Любой человек, знающий, что администратор — это id 1, получает список всех должников. А может вернуть чужую книгу, удалить каталог... Сервер **верит клиенту на слово**, а проверить, что это правда, не может.
+В Postman: метод `POST`, адрес `http://localhost:8080/api/loans/7/return`, во вкладке **Headers** — `X-User-Id` = `1`.
+
+Сервер ответит `200 OK`: книгу, которая сейчас у Веры, «вернул» случайный человек. Он просто написал в заголовке чужой id. Так же можно брать книги от чужого имени и смотреть чужие выдачи. А список должников `GET /api/loans/overdue` вообще открыт всем — там даже заголовок не нужен. Сервер **верит клиенту на слово**, а проверить, что это правда, не может.
 
 Нужно, чтобы клиент **доказал**, кто он. Проще всего — паролем, который знает только он.
 
@@ -118,7 +121,7 @@ Authorization: Basic YW5uYUBwb2xrYS5kZXY6cGFzc3dvcmQ=
 
 Сервер при каждом запросе заново проверяет пароль. Никакой «сессии» он не хранит — это **stateless**, как и положено REST.
 
-`curl` умеет HTTP Basic сам: `curl -u anna@polka.dev:password ...` добавит нужный заголовок.
+Собирать этот заголовок руками не нужно. `curl` делает это сам: `curl -u anna@polka.dev:password ...` добавит нужный заголовок. В Postman — вкладка **Authorization** → тип **Basic Auth** → два поля, *Username* и *Password*.
 
 ### 6. Сессии и токены: какие ещё бывают способы входа
 
@@ -223,12 +226,16 @@ This generated password is for development use only. Your security configuration
 before running your application in production.
 ```
 
-Попробуй получить каталог:
+Попробуй получить каталог.
+
+**curl.** Флаги `-o /dev/null -w "%{http_code}\n"` означают «тело не показывай, выведи только код ответа»:
 
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/api/books                    # 401
 curl -s -o /dev/null -w "%{http_code}\n" -u user:ПАРОЛЬ-ИЗ-ЛОГА "http://localhost:8080/api/books"   # 200
 ```
+
+**Postman.** Отправь `GET http://localhost:8080/api/books` — получишь `401 Unauthorized`. Теперь открой вкладку **Authorization** → в списке *Auth Type* выбери **Basic Auth** → *Username* `user`, *Password* — пароль из лога → **Send**. Ответ `200 OK` и каталог.
 
 А если открыть http://localhost:8080/api/books в браузере, он перебросит на стандартную страницу входа Spring Security.
 
@@ -542,12 +549,34 @@ public class OpenApiConfig {
 
 Запусти приложение, открой http://localhost:8080/swagger-ui.html. Справа вверху появилась кнопка **Authorize**: введи `anna@polka.dev` и `password`, нажми **Authorize**. Теперь Swagger добавляет заголовок `Authorization` ко всем запросам.
 
-### Шаг 8. Проверяем через curl
+### Шаг 8. Проверяем вход и права: Postman или curl
 
-Запусти приложение. Flyway применит новую миграцию: в логе появится `Migrating schema "public" to version "3 - set passwords"`.
+**Начни со свежей базы.** После проверок урока 05 у Анны на руках уже есть «Паттерны», и ответы ниже с твоими не сойдутся. Останови приложение → `docker compose down -v` → `docker compose up -d` → запусти приложение. Flyway накатит на пустую базу все три миграции, последней будет новая: `Migrating schema "public" to version "3 - set passwords"`. Без Docker: в pgAdmin удали базу `polka` и создай заново второй командой из `00-create-database.sql`.
+
+#### Postman
+
+Сначала один запрос руками ⌨️ — чтобы найти, где в Postman логин и пароль:
+
+1. **+** → `GET` → `http://localhost:8080/api/auth/me` → **Send**. Ответ `401 Unauthorized`. Во вкладке **Headers** ответа есть `WWW-Authenticate: Basic realm="Realm", charset="UTF-8"`: так сервер подсказывает клиенту «представься через HTTP Basic».
+2. Открой вкладку **Authorization** запроса → *Auth Type* **Basic Auth** → *Username* `anna@polka.dev`, *Password* `password` → **Send**. Ответ `200 OK` и данные Анны.
+3. Открой вкладку **Headers** запроса и разверни скрытые автоматические заголовки. Среди них `Authorization: Basic YW5uYUBwb2xrYS5kZXY6cGFzc3dvcmQ=` — тот самый заголовок из теории. Postman собрал его из двух полей сам.
+4. Поменяй пароль на неправильный → **Send** → снова `401`.
+
+Остальные запросы — в готовой коллекции 📋 [`postman/polka-07-security.postman_collection.json`](postman/polka-07-security.postman_collection.json). Импортируй её так же, как в уроке 05: **Import** → перетащи файл. Коллекция урока 05 больше не пригодится: в ней запросы с `X-User-Id`, а его мы убрали. Её можно удалить (правый клик → **Delete**).
+
+Главное новое в этой коллекции — **логин и пароль заданы на уровне папок**. Нажми на папку «2. Анна (USER)» → вкладка **Authorization**: там Basic Auth с логином и паролем Анны. А у запросов внутри папки на вкладке **Authorization** выбрано *Inherit auth from parent* — «взять у родителя», то есть у папки. Поэтому все запросы этой папки уходят от имени Анны, а запросы папки «4. Администратор» — от имени администратора. У папки «1. Без входа» стоит *No Auth*: её запросы уходят без логина и пароля.
+
+Проходи коллекцию сверху вниз, сверяя ответы с проверками ниже и с **Test Results**.
+
+#### curl
+
+Логин и пароль передаёт флаг `-u логин:пароль`: curl сам соберёт из них заголовок `Authorization`. Пара флагов `-o /dev/null -w "%{http_code}\n"`, как в шаге 1, выводит только код ответа.
+
+#### Проверки
+
+**Без входа** (Postman: папка «1. Без входа»). Каталог открыт, а свои книги без логина не посмотреть:
 
 ```bash
-# Без логина: каталог можно, свои книги — нельзя
 curl -s -o /dev/null -w "%{http_code}\n" "http://localhost:8080/api/books?size=1"     # 200
 curl -s -i http://localhost:8080/api/loans/my | head -3
 ```
@@ -557,48 +586,82 @@ HTTP/1.1 401
 WWW-Authenticate: Basic realm="Realm", charset="UTF-8"
 ```
 
-Заголовок `WWW-Authenticate` — это сервер подсказывает клиенту: «представься через HTTP Basic». Браузер в ответ на такой заголовок сам показывает окошко логина.
+Заголовок `WWW-Authenticate` — подсказка сервера: «представься через HTTP Basic». Браузер в ответ на такой заголовок сам показывает окошко логина.
 
-```bash
-# Кто я?
-curl -s -u anna@polka.dev:password http://localhost:8080/api/auth/me
-# {"id":2,"email":"anna@polka.dev","name":"Анна","role":"USER"}
-
-# Неверный пароль → 401
-curl -s -o /dev/null -w "%{http_code}\n" -u anna@polka.dev:nope http://localhost:8080/api/auth/me
-
-# Анна берёт книгу — теперь без всяких X-User-Id
-curl -s -u anna@polka.dev:password -H "Content-Type: application/json" \
-     -d '{"bookId":5}' http://localhost:8080/api/loans
-```
-
-Проверь права — **401 и 403 это разные вещи**:
-
-| Запрос | Кто | Ответ | Почему |
-|---|---|---|---|
-| `GET /api/loans/overdue` | без логина | 401 | Не представилась |
-| `GET /api/loans/overdue` | Анна | **403** | Представилась, но она не ADMIN |
-| `GET /api/loans/overdue` | admin@polka.dev | 200 | Администратору можно |
-| `POST /api/books` | Анна | 403 | Менять каталог может только ADMIN |
-| `POST /api/loans/1/return` | Борис | 403, `Это чужая выдача` | Проверка в сервисе, `ForbiddenException` |
-
-```bash
-curl -s -o /dev/null -w "%{http_code}\n" -u anna@polka.dev:password http://localhost:8080/api/loans/overdue    # 403
-curl -s -o /dev/null -w "%{http_code}\n" -u admin@polka.dev:password http://localhost:8080/api/loans/overdue   # 200
-```
-
-Регистрация:
+Регистрация тоже работает без входа:
 
 ```bash
 curl -s -H "Content-Type: application/json" \
      -d '{"email":"Dasha@Polka.dev","name":"Даша","password":"secret123"}' \
      http://localhost:8080/api/auth/register
 # {"id":6,"email":"dasha@polka.dev","name":"Даша","role":"USER"}      ← email в нижнем регистре, роль USER
-
-curl -s -u dasha@polka.dev:secret123 http://localhost:8080/api/auth/me   # вход с новым паролем работает
 ```
 
-Повторная регистрация с тем же email → 409 «уже зарегистрирован». Слишком короткий пароль → 400 с ошибкой у поля `password`.
+Повторная регистрация с тем же email → 409 «уже зарегистрирован». Слишком короткий пароль → 400 с ошибкой у поля `password`:
+
+```bash
+curl -s -H "Content-Type: application/json" \
+     -d '{"email":"dasha@polka.dev","name":"Даша","password":"secret123"}' \
+     http://localhost:8080/api/auth/register                                  # 409
+curl -s -H "Content-Type: application/json" \
+     -d '{"email":"short@polka.dev","name":"Короткий","password":"123"}' \
+     http://localhost:8080/api/auth/register                                  # 400
+```
+
+**Анна** (Postman: папка «2. Анна (USER)»):
+
+```bash
+# Кто я?
+curl -s -u anna@polka.dev:password http://localhost:8080/api/auth/me
+# {"id":2,"email":"anna@polka.dev","name":"Анна","role":"USER"}
+
+# Анна берёт книгу — теперь без всяких X-User-Id: кто она, сервер узнал по логину и паролю
+curl -s -u anna@polka.dev:password -H "Content-Type: application/json" \
+     -d '{"bookId":5}' http://localhost:8080/api/loans
+
+# Мои книги — теперь «мои» определяет сервер, подделать нельзя
+curl -s -u anna@polka.dev:password http://localhost:8080/api/loans/my
+```
+
+**Права — 401 и 403 это разные вещи.** Postman: конец папки «2. Анна (USER)», затем папки «3. Борис (USER)», «4. Администратор» и «5. Неверный пароль».
+
+| Запрос | Кто | Ответ | Почему |
+|---|---|---|---|
+| `GET /api/loans/overdue` | без логина | 401 | Не представилась |
+| `GET /api/auth/me` | Анна с неверным паролем | 401 | Пароль не подошёл — аутентификация не пройдена |
+| `GET /api/loans/overdue` | Анна | **403** | Представилась, но она не ADMIN |
+| `POST /api/books` | Анна | 403 | Менять каталог может только ADMIN |
+| `POST /api/loans/1/return` | Борис | 403, `Это чужая выдача` | Проверка в сервисе, `ForbiddenException` |
+| `GET /api/loans/overdue` | администратор | 200 | Администратору можно |
+| `PUT /api/books/1` с `"totalCopies": 1` | администратор | 409 | Права есть, но оба экземпляра «Чистого кода» на руках — это уже бизнес-правило |
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/api/loans/overdue                               # 401
+curl -s -o /dev/null -w "%{http_code}\n" -u anna@polka.dev:nope http://localhost:8080/api/auth/me              # 401
+curl -s -o /dev/null -w "%{http_code}\n" -u anna@polka.dev:password http://localhost:8080/api/loans/overdue    # 403
+curl -s -o /dev/null -w "%{http_code}\n" -u anna@polka.dev:password -H "Content-Type: application/json" \
+     -d '{"title":"Книга Анны","author":"Анна","totalCopies":1}' http://localhost:8080/api/books              # 403
+curl -s -u boris@polka.dev:password -X POST http://localhost:8080/api/loans/1/return                          # 403 «Это чужая выдача»
+curl -s -o /dev/null -w "%{http_code}\n" -u admin@polka.dev:password http://localhost:8080/api/loans/overdue   # 200
+curl -s -u admin@polka.dev:password -X PUT -H "Content-Type: application/json" \
+     -d '{"title":"Чистый код","author":"Роберт Мартин","publishedYear":2008,"totalCopies":1}' \
+     http://localhost:8080/api/books/1                                                                        # 409
+```
+
+Администратор может менять каталог — добавить книгу и удалить её:
+
+```bash
+curl -s -u admin@polka.dev:password -H "Content-Type: application/json" \
+     -d '{"title":"Изучаем SQL","author":"Алан Бьюли","totalCopies":1}' http://localhost:8080/api/books        # 201, у книги id 11
+curl -s -o /dev/null -w "%{http_code}\n" -u admin@polka.dev:password -X DELETE http://localhost:8080/api/books/11   # 204
+```
+
+**Даша входит с паролем, который задала при регистрации** (Postman: папка «6. Даша (после регистрации)»):
+
+```bash
+curl -s -u dasha@polka.dev:secret123 http://localhost:8080/api/auth/me
+# {"id":6,"email":"dasha@polka.dev","name":"Даша","role":"USER"}
+```
 
 Загляни в DBeaver в таблицу `users`: у всех пользователей в `password` лежат хэши, начинающиеся с `$2a$10$`. Хэш Даши отличается от остальных, хотя это тоже просто BCrypt.
 
@@ -692,6 +755,7 @@ Consumer<HttpHeaders> asNewReader = headers -> headers.setBasicAuth("flow@polka.
 ## Проверь себя
 
 - [ ] Без логина API отвечает 401, с чужой ролью — 403.
+- [ ] Ты прошла проверки шага 8 в Postman или curl. Если в Postman — коллекция урока 07 целиком на свежей базе даёт все проверки зелёными.
 - [ ] В таблице `users` лежат BCrypt-хэши, а не пароли.
 - [ ] Регистрация работает, и новый пользователь может войти.
 - [ ] Заголовок `X-User-Id` больше нигде не используется.
@@ -711,6 +775,8 @@ Consumer<HttpHeaders> asNewReader = headers -> headers.setBasicAuth("flow@polka.
 | `@AuthenticationPrincipal` приходит `null` | В тесте используется `@WithMockUser` (там другой тип пользователя) | Используй `.with(user(currentUser))` с нашим `CurrentUser` |
 | `Migration checksum mismatch for migration version 2` | Хэши вписали в `V2__seed.sql` | Верни V2 как было, хэши — только в новой миграции V3 |
 | Swagger просит пароль окошком браузера | Не описана схема `basicAuth` в `OpenApiConfig` | Шаг 7, затем кнопка **Authorize** |
+| «Анна берёт книгу» отвечает 409 «уже у вас на руках» | База осталась после урока 05, там Анна уже взяла «Паттерны» | Пересоздай базу (начало шага 8) |
+| Postman: запрос из коллекции отвечает 401, хотя логин верный | У запроса во вкладке **Authorization** выбрано *No Auth* вместо *Inherit auth from parent* | Верни *Inherit auth from parent*: логин и пароль задаёт папка |
 
 ## Сохрани работу
 
@@ -724,7 +790,7 @@ git push -u origin lesson-07-security
 
 ## Как рассказать на собеседовании
 
-> «API защищено Spring Security. Пользователи хранятся в базе, пароли — только в виде BCrypt-хэшей с солью. Пользователя для Spring Security загружает мой `UserDetailsService`, а сравнение паролей делает `PasswordEncoder`. API работает без сессий: логин и пароль приходят в каждом запросе по HTTP Basic, поэтому CSRF-защита для него не нужна. Роли две — `USER` и `ADMIN`: правила доступа к адресам описаны в `SecurityFilterChain`, а правило „вернуть книгу может только владелец или админ“ проверяется в сервисе. В тестах проверяю и 401 без логина, и 403 без прав.»
+> «API защищено Spring Security. Пользователи хранятся в базе, пароли — только в виде BCrypt-хэшей с солью. Пользователя для Spring Security загружает мой `UserDetailsService`, а сравнение паролей делает `PasswordEncoder`. API работает без сессий: логин и пароль приходят в каждом запросе по HTTP Basic, поэтому CSRF-защита для него не нужна. Роли две — `USER` и `ADMIN`: правила доступа к адресам описаны в `SecurityFilterChain`, а правило „вернуть книгу может только владелец или админ“ проверяется в сервисе. В тестах проверяю и 401 без логина, и 403 без прав. Руками — коллекцией Postman, где запросы разложены по папкам от имени разных пользователей: читателя, администратора, анонима.»
 
 **В резюме:** Spring Security (аутентификация, авторизация, роли), BCrypt, HTTP Basic.
 

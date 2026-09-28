@@ -1,0 +1,232 @@
+{
+  "info": {
+    "_postman_id": "3b8f6c1e-5a2d-4f7b-9c0e-1d2a3b4c5d07",
+    "name": "Полка — урок 07 (Spring Security)",
+    "description": "Запросы к API «Полки» с логином и паролем (HTTP Basic). Логин и пароль заданы на уровне папок: открой папку → вкладка Authorization. Запросы внутри папки наследуют её настройку (Inherit auth from parent).\n\nПароль всех тестовых пользователей — password. Ожидаемые коды во вкладке Test Results рассчитаны на свежую базу и выполнение запросов по порядку сверху вниз.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "newBookId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Без входа",
+      "auth": { "type": "noauth" },
+      "item": [
+        {
+          "name": "Каталог — можно без входа",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/books?size=1" }
+        },
+        {
+          "name": "Мои книги без входа → 401",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));",
+            "pm.test('Сервер просит представиться через HTTP Basic', () => pm.response.to.have.header('WWW-Authenticate'));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/loans/my" }
+        },
+        {
+          "name": "Регистрация Даши → 201",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.test('Email сохранён в нижнем регистре', () => pm.expect(pm.response.json().email).to.eql('dasha@polka.dev'));",
+            "pm.test('Роль USER', () => pm.expect(pm.response.json().role).to.eql('USER'));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"Dasha@Polka.dev\",\n  \"name\": \"Даша\",\n  \"password\": \"secret123\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Повторная регистрация → 409",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('409 Conflict', () => pm.response.to.have.status(409));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"dasha@polka.dev\",\n  \"name\": \"Даша\",\n  \"password\": \"secret123\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Регистрация с коротким паролем → 400",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('400 Bad Request', () => pm.response.to.have.status(400));",
+            "pm.test('Ошибка у поля password', () => pm.expect(pm.response.json().errors).to.have.property('password'));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"short@polka.dev\",\n  \"name\": \"Короткий\",\n  \"password\": \"123\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Анна (USER)",
+      "auth": { "type": "basic", "basic": [
+        { "key": "username", "value": "anna@polka.dev", "type": "string" },
+        { "key": "password", "value": "password", "type": "string" }
+      ] },
+      "item": [
+        {
+          "name": "Кто я?",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Это Анна с ролью USER', () => {",
+            "    pm.expect(pm.response.json().name).to.eql('Анна');",
+            "    pm.expect(pm.response.json().role).to.eql('USER');",
+            "});"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/auth/me" }
+        },
+        {
+          "name": "Взять «Паттерны» → 201",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.test('Выдача оформлена на Анну', () => pm.expect(pm.response.json().userName).to.eql('Анна'));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"bookId\": 5\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/loans"
+          }
+        },
+        {
+          "name": "Мои книги",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/loans/my" }
+        },
+        {
+          "name": "Просрочки (только ADMIN) → 403",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('403 Forbidden', () => pm.response.to.have.status(403));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/loans/overdue" }
+        },
+        {
+          "name": "Добавить книгу (только ADMIN) → 403",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('403 Forbidden', () => pm.response.to.have.status(403));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Книга Анны\",\n  \"author\": \"Анна\",\n  \"totalCopies\": 1\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/books"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Борис (USER)",
+      "auth": { "type": "basic", "basic": [
+        { "key": "username", "value": "boris@polka.dev", "type": "string" },
+        { "key": "password", "value": "password", "type": "string" }
+      ] },
+      "item": [
+        {
+          "name": "Вернуть книгу Анны → 403",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('403 Forbidden', () => pm.response.to.have.status(403));",
+            "pm.test('Проверка из сервиса: чужая выдача', () => pm.expect(pm.response.json().detail).to.eql('Это чужая выдача'));"
+          ] } }],
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/api/loans/1/return" }
+        }
+      ]
+    },
+    {
+      "name": "4. Администратор",
+      "auth": { "type": "basic", "basic": [
+        { "key": "username", "value": "admin@polka.dev", "type": "string" },
+        { "key": "password", "value": "password", "type": "string" }
+      ] },
+      "item": [
+        {
+          "name": "Просрочки → 200",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/loans/overdue" }
+        },
+        {
+          "name": "Добавить книгу → 201",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.collectionVariables.set('newBookId', pm.response.json().id);"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Изучаем SQL\",\n  \"author\": \"Алан Бьюли\",\n  \"totalCopies\": 1\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "Оставить у «Чистого кода» 1 экземпляр → 409",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('409 Conflict', () => pm.response.to.have.status(409));",
+            "pm.test('Сейчас на руках 2 экземпляра', () => pm.expect(pm.response.json().detail).to.include('на руках 2'));"
+          ] } }],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Чистый код\",\n  \"author\": \"Роберт Мартин\",\n  \"publishedYear\": 2008,\n  \"totalCopies\": 1\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/books/1"
+          }
+        },
+        {
+          "name": "Удалить новую книгу → 204",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('204 No Content', () => pm.response.to.have.status(204));"
+          ] } }],
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/books/{{newBookId}}" }
+        }
+      ]
+    },
+    {
+      "name": "5. Неверный пароль",
+      "auth": { "type": "basic", "basic": [
+        { "key": "username", "value": "anna@polka.dev", "type": "string" },
+        { "key": "password", "value": "nope", "type": "string" }
+      ] },
+      "item": [
+        {
+          "name": "Кто я? → 401",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/auth/me" }
+        }
+      ]
+    },
+    {
+      "name": "6. Даша (после регистрации)",
+      "auth": { "type": "basic", "basic": [
+        { "key": "username", "value": "dasha@polka.dev", "type": "string" },
+        { "key": "password", "value": "secret123", "type": "string" }
+      ] },
+      "item": [
+        {
+          "name": "Кто я? → 200",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Это Даша', () => pm.expect(pm.response.json().name).to.eql('Даша'));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/auth/me" }
+        }
+      ]
+    }
+  ]
+}

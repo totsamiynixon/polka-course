@@ -1,0 +1,266 @@
+{
+  "info": {
+    "_postman_id": "3b8f6c1e-5a2d-4f7b-9c0e-1d2a3b4c5d05",
+    "name": "Полка — урок 05 (REST API)",
+    "description": "Запросы к API «Полки» из урока 05. Кто делает запрос, сообщает временный заголовок X-User-Id (до урока 07).\n\nОжидаемые коды во вкладке Test Results рассчитаны на свежую базу (docker compose down -v, затем up -d) и выполнение запросов по порядку сверху вниз.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "newBookId", "value": "" },
+    { "key": "annaLoanId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Каталог",
+      "item": [
+        {
+          "name": "Первые 3 книги",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('На странице 3 книги', () => pm.expect(pm.response.json().items).to.have.lengthOf(3));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/books?size=3" }
+        },
+        {
+          "name": "Поиск «код»",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Нашлись 2 книги', () => pm.expect(pm.response.json().totalItems).to.eql(2));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/books?query=код" }
+        },
+        {
+          "name": "Одна книга: «Чистый код»",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Свободных экземпляров нет', () => pm.expect(pm.response.json().available).to.eql(0));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/books/1" }
+        },
+        {
+          "name": "Несуществующая книга → 404",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('404 Not Found', () => pm.response.to.have.status(404));",
+            "pm.test('Ошибка в формате ProblemDetail', () => pm.expect(pm.response.json().detail).to.include('не найдена'));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/books/999" }
+        },
+        {
+          "name": "Добавить книгу → 201",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.test('Есть заголовок Location', () => pm.response.to.have.header('Location'));",
+            "// запоминаем id новой книги — он понадобится для изменения и удаления",
+            "pm.collectionVariables.set('newBookId', pm.response.json().id);"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Изучаем SQL\",\n  \"author\": \"Алан Бьюли\",\n  \"publishedYear\": 2007,\n  \"totalCopies\": 2\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "Добавить книгу с ошибками → 400",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('400 Bad Request', () => pm.response.to.have.status(400));",
+            "pm.test('Ошибки по полям title и totalCopies', () => {",
+            "    const errors = pm.response.json().errors;",
+            "    pm.expect(errors).to.have.property('title');",
+            "    pm.expect(errors).to.have.property('totalCopies');",
+            "});"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"\",\n  \"author\": \"Кто-то\",\n  \"totalCopies\": 0\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "Изменить новую книгу → 200",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Стало 3 экземпляра', () => pm.expect(pm.response.json().totalCopies).to.eql(3));"
+          ] } }],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Изучаем SQL\",\n  \"author\": \"Алан Бьюли\",\n  \"publishedYear\": 2021,\n  \"totalCopies\": 3\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/books/{{newBookId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Выдачи",
+      "item": [
+        {
+          "name": "Анна берёт «Паттерны» → 201",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.test('Срок возврата указан', () => pm.expect(pm.response.json().dueAt).to.be.a('string'));",
+            "pm.collectionVariables.set('annaLoanId', pm.response.json().id);"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "X-User-Id", "value": "2" }],
+            "body": { "mode": "raw", "raw": "{\n  \"bookId\": 5\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/loans"
+          }
+        },
+        {
+          "name": "Анна берёт четвёртую книгу → 409",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('409 Conflict', () => pm.response.to.have.status(409));",
+            "pm.test('Лимит 3 книги', () => pm.expect(pm.response.json().detail).to.include('3 книги'));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "X-User-Id", "value": "2" }],
+            "body": { "mode": "raw", "raw": "{\n  \"bookId\": 9\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/loans"
+          }
+        },
+        {
+          "name": "Глеб берёт «Чистый код» → 409",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('409 Conflict', () => pm.response.to.have.status(409));",
+            "pm.test('Все экземпляры на руках', () => pm.expect(pm.response.json().detail).to.include('Все экземпляры'));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "X-User-Id", "value": "5" }],
+            "body": { "mode": "raw", "raw": "{\n  \"bookId\": 1\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/loans"
+          }
+        },
+        {
+          "name": "Анна берёт «Чистый код» ещё раз → 409",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('409 Conflict', () => pm.response.to.have.status(409));",
+            "pm.test('Книга уже у неё', () => pm.expect(pm.response.json().detail).to.include('уже у вас'));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "X-User-Id", "value": "2" }],
+            "body": { "mode": "raw", "raw": "{\n  \"bookId\": 1\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/loans"
+          }
+        },
+        {
+          "name": "Мои книги (Анна)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('У Анны 3 книги', () => pm.expect(pm.response.json()).to.have.lengthOf(3));",
+            "pm.test('Одна из них просрочена', () => pm.expect(pm.response.json().some(l => l.overdue)).to.be.true);"
+          ] } }],
+          "request": { "method": "GET", "header": [{ "key": "X-User-Id", "value": "2" }], "url": "{{baseUrl}}/api/loans/my" }
+        },
+        {
+          "name": "Борис возвращает книгу Анны → 403",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('403 Forbidden', () => pm.response.to.have.status(403));",
+            "pm.test('Чужая выдача', () => pm.expect(pm.response.json().detail).to.eql('Это чужая выдача'));"
+          ] } }],
+          "request": { "method": "POST", "header": [{ "key": "X-User-Id", "value": "3" }], "url": "{{baseUrl}}/api/loans/1/return" }
+        },
+        {
+          "name": "Анна возвращает «Чистый код» → 200",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Дата возврата заполнена', () => pm.expect(pm.response.json().returnedAt).to.be.a('string'));"
+          ] } }],
+          "request": { "method": "POST", "header": [{ "key": "X-User-Id", "value": "2" }], "url": "{{baseUrl}}/api/loans/1/return" }
+        },
+        {
+          "name": "Повторный возврат → 409",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('409 Conflict', () => pm.response.to.have.status(409));",
+            "pm.test('Уже возвращена', () => pm.expect(pm.response.json().detail).to.eql('Эта книга уже возвращена'));"
+          ] } }],
+          "request": { "method": "POST", "header": [{ "key": "X-User-Id", "value": "2" }], "url": "{{baseUrl}}/api/loans/1/return" }
+        },
+        {
+          "name": "Администратор возвращает книгу за Анну → 200",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": { "method": "POST", "header": [{ "key": "X-User-Id", "value": "1" }], "url": "{{baseUrl}}/api/loans/2/return" }
+        },
+        {
+          "name": "Просроченные выдачи",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Осталась просрочка Веры', () => pm.expect(pm.response.json().map(l => l.userName)).to.include('Вера'));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/loans/overdue" }
+        }
+      ]
+    },
+    {
+      "name": "3. Удаление и отчёт",
+      "item": [
+        {
+          "name": "Удалить «Рефакторинг» (он на руках) → 409",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('409 Conflict', () => pm.response.to.have.status(409));"
+          ] } }],
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/books/6" }
+        },
+        {
+          "name": "Удалить новую книгу → 204",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('204 No Content', () => pm.response.to.have.status(204));"
+          ] } }],
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/books/{{newBookId}}" }
+        },
+        {
+          "name": "Отчёт: популярные книги",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Первая — «Чистый код»', () => pm.expect(pm.response.json()[0].title).to.eql('Чистый код'));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/reports/popular-books?limit=3" }
+        }
+      ]
+    },
+    {
+      "name": "4. Неправильные запросы",
+      "item": [
+        {
+          "name": "Без заголовка X-User-Id → 400",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('400 Bad Request', () => pm.response.to.have.status(400));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"bookId\": 1\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/loans"
+          }
+        },
+        {
+          "name": "Оборванный JSON → 400",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('400 Bad Request', () => pm.response.to.have.status(400));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "X-User-Id", "value": "2" }],
+            "body": { "mode": "raw", "raw": "{\"bookId\":", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/loans"
+          }
+        },
+        {
+          "name": "Буквы вместо id → 400",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('400 Bad Request', () => pm.response.to.have.status(400));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/books/abc" }
+        }
+      ]
+    }
+  ]
+}
