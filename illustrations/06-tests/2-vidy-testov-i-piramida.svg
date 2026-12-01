@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="222" viewBox="0 0 840 222" role="img" aria-labelledby="title desc">
+  <title id="title">2. Виды тестов и пирамида</title>
+  <desc id="desc">Основание пирамиды составляют многочисленные быстрые unit-тесты. Выше — интеграционные тесты взаимодействия компонентов. На вершине — несколько сквозных сценариев.</desc>
+  <rect x="0.5" y="0.5" width="839" height="221" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <path d="M187 15l56 58H131z" stroke="#17685c" stroke-width="1.5" fill="#ffe6bb" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="399" y="47" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="650" text-anchor="start">Сквозные</text>
+  <text x="399" y="76" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Несколько сценариев через HTTP</text>
+  <path d="M126 79h123l54 56H72z" stroke="#17685c" stroke-width="1.5" fill="#dcebf6" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="399" y="109" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="650" text-anchor="start">Интеграционные</text>
+  <text x="399" y="138" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Стыки компонентов и настоящий SQL</text>
+  <path d="M66 141h243l61 62H8z" stroke="#17685c" stroke-width="1.5" fill="#deeee5" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="399" y="179" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="650" text-anchor="start">Модульные</text>
+  <text x="399" y="208" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Много быстрых проверок правил</text>
+</svg>

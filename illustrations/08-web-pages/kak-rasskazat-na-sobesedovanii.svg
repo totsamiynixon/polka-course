@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="156" viewBox="0 0 840 156" role="img" aria-labelledby="title desc">
+  <title id="title">Как рассказать на собеседовании</title>
+  <desc id="desc">Одна выдача — правило в LoanService. REST API — клиент получает JSON. Страница — читатель видит HTML.</desc>
+  <rect x="0.5" y="0.5" width="839" height="155" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="15" y="18" width="333" height="120" rx="9" fill="#deeee5" stroke="none" />
+  <g transform="translate(30 32) scale(0.96875)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 6q6-2 13 2 7-4 13-2v20q-7-2-13 2-7-4-13-2zM16 8v20M6 11l6 1M20 12l5-1" />
+  </g>
+  <text x="77" y="54" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="650" text-anchor="start">Одна выдача</text>
+  <text x="31" y="94" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">правило в LoanService</text>
+  <path d="M348 78h28V41h29M376 78v37h29" stroke="#17685c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M395 41 L405 41" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M399 37 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M395 115 L405 115" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M399 111 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="411" y="9" width="414" height="64" rx="8" fill="#dcebf6" stroke="none" />
+  <g transform="translate(425 27) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="3" y="4" width="26" height="10" rx="2" />
+    <rect x="3" y="18" width="26" height="10" rx="2" />
+    <path d="M7 9h1m5 0h10M7 23h1m5 0h10" />
+  </g>
+  <text x="465" y="34" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">REST API</text>
+  <text x="465" y="57" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">клиент получает JSON</text>
+  <rect x="411" y="83" width="414" height="64" rx="8" fill="#ffe6bb" stroke="none" />
+  <g transform="translate(425 101) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="4" width="28" height="24" rx="3" />
+    <path d="M2 11h28M6 8h1m3 0h1m-4 9h15m-15 5h10" />
+  </g>
+  <text x="465" y="108" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">Страница</text>
+  <text x="465" y="131" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">читатель видит HTML</text>
+</svg>

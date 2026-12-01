@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="166" viewBox="0 0 840 166" role="img" aria-labelledby="title desc">
+  <title id="title">Часть 2. Практика</title>
+  <desc id="desc">Оформить проект — README и скриншоты → Добавить workflow — файл сборки → Проверить PR — открыть лог.</desc>
+  <rect x="0.5" y="0.5" width="839" height="165" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="14" y="12" width="248" height="142" rx="8" fill="#ffffff" stroke="#aebfb4" />
+  <g transform="translate(27 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7 2h12l7 7v21H7zm12 0v8h7M11 16h10m-10 5h8" />
+  </g>
+  <text x="27" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Оформить проект</text>
+  <text x="27" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">README и скриншоты</text>
+  <path d="M267 83 L291 83" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M285 79 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="296" y="12" width="248" height="142" rx="8" fill="#ffffff" stroke="#aebfb4" />
+  <g transform="translate(309 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m16 2 13 7v15l-13 7-13-7V9zm0 14v15M3 9l13 7 13-7M10 5l13 8" />
+  </g>
+  <text x="309" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Добавить</text>
+  <text x="309" y="107" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">workflow</text>
+  <text x="309" y="139" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">файл сборки</text>
+  <path d="M549 83 L573 83" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M567 79 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="578" y="12" width="248" height="142" rx="8" fill="#deeee5" stroke="#aebfb4" />
+  <g transform="translate(591 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="4" y="5" width="24" height="24" rx="4" />
+    <path d="m9 17 5 5 9-12" />
+  </g>
+  <text x="591" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Проверить PR</text>
+  <text x="591" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">открыть лог</text>
+</svg>

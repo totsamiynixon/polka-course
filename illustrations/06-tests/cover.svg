@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="214" viewBox="0 0 840 214" role="img" aria-labelledby="title desc">
+  <title id="title">Как поймать ошибку до релиза</title>
+  <desc id="desc">Как поймать ошибку до релиза. Одно правило выдачи проверяется на нескольких уровнях</desc>
+  <rect x="0.5" y="0.5" width="839" height="213" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="0.5" y="0.5" width="839" height="213" rx="12" fill="#193d37" stroke="none" />
+  <text x="32" y="48" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="650" text-anchor="start">Как поймать ошибку до</text>
+  <text x="32" y="94" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="650" text-anchor="start">релиза</text>
+  <text x="32" y="149" fill="#ceeadc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Одно правило выдачи проверяется на</text>
+  <text x="32" y="179" fill="#ceeadc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">нескольких уровнях</text>
+  <path d="M474 129 Q610 3 747 119" stroke="#739c89" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="510" cy="113" r="45" fill="none" stroke="#52796c" stroke-width="1" />
+  <circle cx="510" cy="113" r="35" fill="#deeee5" stroke="none" stroke-width="1" />
+  <g transform="translate(489 92) scale(1.3125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m9 9-7 7 7 7m14-14 7 7-7 7m-5-18-5 22" />
+  </g>
+  <text x="510" y="176" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Метод</text>
+  <circle cx="640" cy="73" r="45" fill="none" stroke="#52796c" stroke-width="1" />
+  <circle cx="640" cy="73" r="35" fill="#dcebf6" stroke="none" stroke-width="1" />
+  <g transform="translate(619 52) scale(1.3125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="4" y="5" width="24" height="24" rx="4" />
+    <path d="m9 17 5 5 9-12" />
+  </g>
+  <text x="640" y="136" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Тест</text>
+  <circle cx="764" cy="113" r="45" fill="none" stroke="#52796c" stroke-width="1" />
+  <circle cx="764" cy="113" r="35" fill="#ffe6bb" stroke="none" stroke-width="1" />
+  <g transform="translate(743 92) scale(1.3125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M16 2c4 3 8 4 12 4v9c0 7-6 12-12 15C10 27 4 22 4 15V6c4 0 8-1 12-4z" />
+    <path d="m10 15 4 4 8-9" />
+  </g>
+  <text x="764" y="176" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Правило</text>
+</svg>

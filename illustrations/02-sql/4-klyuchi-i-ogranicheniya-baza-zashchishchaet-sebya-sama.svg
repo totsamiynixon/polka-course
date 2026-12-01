@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="149" viewBox="0 0 840 149" role="img" aria-labelledby="title desc">
+  <title id="title">4. Ключи и ограничения: база защищает себя сама</title>
+  <desc id="desc">PRIMARY KEY — найти одну запись. FOREIGN KEY — проверить ссылку. CHECK — проверить условие.</desc>
+  <rect x="0.5" y="0.5" width="839" height="148" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="12" y="10" width="325" height="41" rx="5" fill="#deeee5" stroke="none" />
+  <g transform="translate(22 19.5) scale(0.71875)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="13" cy="13" r="9" />
+    <path d="m20 20 9 9" />
+  </g>
+  <text x="57" y="37.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">PRIMARY KEY</text>
+  <text x="359" y="37.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">найти одну запись</text>
+  <path d="M351 52 H824" stroke="#d8dfd5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="12" y="53" width="325" height="41" rx="5" fill="#dcebf6" stroke="none" />
+  <g transform="translate(22 62.5) scale(0.71875)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="4" y="5" width="24" height="24" rx="4" />
+    <path d="m9 17 5 5 9-12" />
+  </g>
+  <text x="57" y="80.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">FOREIGN KEY</text>
+  <text x="359" y="80.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">проверить ссылку</text>
+  <path d="M351 95 H824" stroke="#d8dfd5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="12" y="96" width="325" height="41" rx="5" fill="#ffe6bb" stroke="none" />
+  <g transform="translate(22 105.5) scale(0.71875)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="4" y="5" width="24" height="24" rx="4" />
+    <path d="m9 17 5 5 9-12" />
+  </g>
+  <text x="57" y="123.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">CHECK</text>
+  <text x="359" y="123.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">проверить условие</text>
+</svg>

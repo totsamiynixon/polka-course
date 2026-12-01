@@ -1,5 +1,7 @@
 # Урок 00. Подготовка компьютера
 
+![Рабочее место разработчика. От редактора и терминала до работающего сервера.](../illustrations/00-setup/cover.svg)
+
 > **Зачем для собеседования:** без этого не начать, а ещё о рабочем окружении спрашивают на скрининге: как настроено, как отлаживаешь, почему база в Docker. Вопросы — в конце урока. (Про JDK, JRE и JVM — в [вопросах по Java Core](../11-interview/java-core.md), часть 6.)
 > **Время:** 1–2 часа, лучше накануне первого дня.
 > **Результат:** установлены Git, Java 21, IntelliJ IDEA, Docker, DBeaver и Postman, есть аккаунт на GitHub.
@@ -7,6 +9,8 @@
 Здесь ставим заранее всё, что понадобится в курсе, чтобы потом не отвлекаться.
 
 ## Что ставим и зачем
+
+![IDEA — исходники и запуск. DBeaver — SQL и таблицы. Postman — HTTP и ответы.](../illustrations/00-setup/chto-stavim-i-zachem.svg)
 
 | Программа | Зачем она нам |
 |---|---|
@@ -22,6 +26,8 @@
 
 ## Шаг 1. Git
 
+![Git Bash — открой терминал → git --version — проверь установку → git config — задай автора.](../illustrations/00-setup/shag-1-git.svg)
+
 1. Скачай и установи Git: https://git-scm.com/downloads
    **На Windows** в установщике почти всё оставляй по умолчанию, кроме двух экранов:
    - *Adjusting the name of the initial branch* → **Override the default branch name** → `main`;
@@ -30,13 +36,15 @@
 3. Представься Git'у — имя и email будут стоять в каждом коммите. Email возьми тот же, что будет на GitHub:
 
    ```bash
-   git config --global user.name "Имя Фамилия"
-   git config --global user.email "you@example.com"
+   git config --global user.name "Имя Фамилия"  # задать имя автора для будущих коммитов
+   git config --global user.email "you@example.com"  # задать email автора коммитов
    ```
 
 4. Проверь: `git --version` → `git version 2.xx.x`
 
 ## Шаг 2. Java 21
+
+![Файл .java — исходный код → javac — компилятор JDK → JVM — исполняет байт-код.](../illustrations/00-setup/shag-2-java-21.svg)
 
 1. Открой https://adoptium.net → **Temurin 21 (LTS)** → скачай установщик (`.msi` для Windows, `.pkg` для macOS).
 2. **На Windows** на экране *Custom Setup* включи **Set JAVA_HOME variable** (по умолчанию выключено). *Add to PATH* тоже должен быть включён.
@@ -49,6 +57,8 @@
 
 ## Шаг 3. IntelliJ IDEA
 
+![Проект в IDEA — выбери JDK 21 → Run — запусти класс с main → Console — проверь вывод.](../illustrations/00-setup/shag-3-intellij-idea.svg)
+
 1. Скачай: https://www.jetbrains.com/idea/download/ — для курса хватит **бесплатных** возможностей.
    Всё, что в IDEA есть только в платной версии (просмотр базы, мастер Spring-проектов, HTTP-клиент), мы заменим бесплатным: DBeaver, сайтом start.spring.io, Postman и curl.
    *Студентам JetBrains бесплатно даёт полную версию: https://www.jetbrains.com/community/education/*
@@ -56,6 +66,8 @@
 3. **Windows: сделай Git Bash терминалом внутри IDEA.** **Settings → Tools → Terminal → Shell path:** `C:\Program Files\Git\bin\bash.exe`
 
 ## Шаг 4. Docker Desktop
+
+![Docker Desktop — запущен движок → hello-world — тестовый контейнер → Лог — приветствие Docker.](../illustrations/00-setup/shag-4-docker-desktop.svg)
 
 1. Скачай и установи: https://www.docker.com/products/docker-desktop/ (для учёбы бесплатно).
    **Windows:** установщик попросит включить **WSL 2** — соглашайся. Возможно, понадобится перезагрузка.
@@ -73,6 +85,8 @@
 
 ## Шаг 5. DBeaver — окно в базу данных
 
+![DBeaver — SQL-клиент → Соединение — хост и порт → PostgreSQL — выполняет запрос.](../illustrations/00-setup/shag-5-dbeaver-okno-v-bazu-dannykh.svg)
+
 Через DBeaver ты будешь смотреть, что лежит в таблицах, и выполнять SQL-запросы. Можно и через консоль, но в DBeaver нагляднее: таблицы видны деревом, результат запроса — табличкой, как в Excel.
 
 1. Скачай **DBeaver Community** (бесплатная версия): https://dbeaver.io/download/ и установи.
@@ -81,6 +95,8 @@
 > **Альтернативы.** Если ставила PostgreSQL обычным установщиком, у тебя уже есть **pgAdmin**, можно работать в нём. В **платной** версии IntelliJ IDEA есть встроенный инструмент **Database**, тогда отдельная программа не нужна. В бесплатной версии IDEA его нет.
 
 ## Шаг 6. Postman и curl — чем отправлять запросы к API
+
+![Postman — кнопка Send. curl — команда в терминале.](../illustrations/00-setup/shag-6-postman-i-curl-chem-otpravlyat-zaprosy-k-api.svg)
 
 С урока 05 ты будешь отправлять запросы к своему API: «дай список книг», «создай книгу с таким JSON», «верни выдачу от имени Анны». Браузер тут не поможет: из адресной строки он умеет отправлять только `GET`, без тела и без своих заголовков. Нужен инструмент, в котором всё это можно задать.
 
@@ -91,6 +107,8 @@
 
 ### Postman
 
+![Запрос — метод и URL → Send — отправка из приложения → Ответ — статус и тело.](../illustrations/00-setup/postman.svg)
+
 1. Скачай **приложение** для своей системы: https://www.postman.com/downloads/ и установи.
 2. При первом запуске Postman предложит войти — создай **бесплатный** аккаунт (кнопка *Create Free Account*, можно через Google). Без входа нельзя сохранять запросы и импортировать готовые наборы запросов из курса.
 3. Если Postman спросит, для чего он тебе, выбирай что угодно — ни на что не влияет. Платный тариф не нужен: бесплатного хватит на весь курс.
@@ -100,6 +118,8 @@
 Проверь, что всё работает: в Postman нажми **+** (новая вкладка запроса) → в строку адреса впиши `https://postman-echo.com/get?name=Анна` → **Send**. Это тестовый сервер самого Postman: он просто повторяет то, что ему прислали. Внизу появится ответ — JSON, в котором есть `"name": "Анна"`, а справа над ним зелёное `200 OK`. Что всё это значит, разберём в уроке 03.
 
 ### curl: одна настройка на Windows
+
+![Git Bash — читает .bashrc → alias curl — выбирает curl.exe → Ответ — имя «Анна» читается.](../illustrations/00-setup/curl-odna-nastroyka-na-windows.svg)
 
 На Windows есть подвох. В Git Bash своя копия curl, и она не умеет передавать русские буквы: вместо «Анна» сервер получит «????» или кракозябры, а иногда просто ответит ошибкой. А в курсе будут запросы с русским текстом: например, создание книги «Изучаем SQL» автора «Алан Бьюли». В самой Windows тоже есть curl, и с кириллицей он справляется. Попросим Git Bash пользоваться им.
 
@@ -125,14 +145,20 @@ curl -s -X POST https://postman-echo.com/post -H "Content-Type: application/json
 
 ## Шаг 7. Аккаунт на GitHub
 
+![Аккаунт — имя на GitHub → Профиль — ссылка для резюме → Репозиторий — появится в уроке 01.](../illustrations/00-setup/shag-7-akkaunt-na-github.svg)
+
 Зарегистрируйся на https://github.com. Имя выбери нормальное, без «krutaya_devochka_2003»: ссылку на профиль ты будешь давать работодателям. Сам репозиторий создадим в уроке 01.
+
+**Сверка после подготовки.** На этом этапе достаточно установленных инструментов и аккаунта GitHub. После скачивания учебника по инструкции в README появится папка `polka-course/`. Соседняя папка `polka/` появится при клонировании своего репозитория в следующем уроке.
 
 ---
 
 ## Проверь себя
 
+![Терминал — версии Git и Java. Docker — работает hello-world. Клиенты — открываются IDEA и Postman.](../illustrations/00-setup/prover-sebya.svg)
+
 ```bash
-git --version
+git --version  # показать установленную версию Git
 java -version          # должно быть 21.x
 docker run hello-world
 curl --version         # curl 8.x ...
@@ -147,6 +173,8 @@ curl --version         # curl 8.x ...
 
 ## Частые проблемы
 
+![Команда не найдена — проверить PATH. Docker не стартует — проверить виртуализацию. Cloud Agent Error — открыть Postman Desktop.](../illustrations/00-setup/chastye-problemy.svg)
+
 | Симптом | Причина | Что делать |
 |---|---|---|
 | `java: command not found` | Терминал открыт до установки или не включён *Add to PATH* | Открой новый терминал. Не помогло — переустанови Temurin с *Add to PATH* и *Set JAVA_HOME* |
@@ -160,63 +188,87 @@ curl --version         # curl 8.x ...
 
 ## Запасной вариант: PostgreSQL без Docker
 
+![Сервер PostgreSQL — локальная установка → Порт 5432 — подключение клиента → База polka — таблицы курса.](../illustrations/00-setup/zapasnoy-variant-postgresql-bez-docker.svg)
+
 1. **Windows:** https://www.postgresql.org/download/windows/ → *Download the installer* → версия 17. Компоненты: PostgreSQL Server, pgAdmin 4, Command Line Tools. Придумай пароль суперпользователя `postgres` и **запиши** его. Порт оставь 5432.
    **macOS:** https://postgresapp.com — скачай, перетащи в «Программы», запусти, нажми *Initialize*.
-2. Открой pgAdmin → подключись к серверу паролем `postgres` → правой кнопкой по базе `postgres` → **Query Tool** → выполни скрипт [`02-sql/code/sql/00-create-database.sql`](../02-sql/code/sql/00-create-database.sql). Он создаст пользователя `polka` с паролем `polka` и базу `polka` — как в Docker-варианте, поэтому все настройки курса подойдут без изменений.
+2. Открой pgAdmin → подключись пользователем `postgres` с паролем, заданным при установке. Открой **Query Tool** для базы `postgres` с включённым **Auto-commit**. Выдели и выполни `CREATE USER`, затем отдельно `CREATE DATABASE` из скрипта [`02-sql/code/sql/00-create-database.sql`](../02-sql/code/sql/00-create-database.sql). Он создаст пользователя `polka` с паролем `polka` и базу `polka` — как в Docker-варианте, поэтому все настройки курса подойдут без изменений.
 3. Везде, где в курсе написано `docker compose up -d`, этот шаг просто пропускай: база и так работает.
 
 ---
 
 ## Топ-10 вопросов с собеседований
 
+![localhost — этот компьютер. 5432 — порт PostgreSQL. 8080 — порт приложения.](../illustrations/00-setup/top-10-voprosov-s-sobesedovaniy.svg)
+
 Про сами инструменты на собеседовании спрашивают коротко, но спрашивают: «как у тебя настроено окружение?», «как ты отлаживаешь?», «почему база в Docker?». Вопросы про Git, Docker и HTTP подробно разберём в своих уроках, здесь — про то, что ты только что поставила.
 
 <details><summary>1. Какое окружение нужно, чтобы разрабатывать бэкенд на Java? Что у тебя установлено?</summary>
+
+![IDEA — исходники и запуск. DBeaver — SQL и таблицы. Postman — HTTP и ответы.](../illustrations/00-setup/chto-stavim-i-zachem.svg)
 
 JDK — чтобы компилировать и запускать код; IDE (IntelliJ IDEA) — писать и отлаживать; Git — хранить историю и работать с GitHub; система сборки (Maven, в проекте через Maven Wrapper, отдельно ставить не нужно); база данных (PostgreSQL в Docker); клиент базы (DBeaver) — смотреть таблицы; HTTP-клиент (Postman или curl) — проверять API. Хороший ответ — не просто список, а «зачем каждое»: так видно, что ты понимаешь, из чего состоит рабочий процесс.
 </details>
 
 <details><summary>2. Что такое PATH и JAVA_HOME?</summary>
 
+![JAVA_HOME — папка установки JDK. PATH — где shell ищет команды.](../illustrations/00-setup/otvet-2-chto-takoe-path-i-java-home.svg)
+
 Переменные окружения — настройки, которые система передаёт каждой запущенной программе. `PATH` — список папок, где система ищет программы: благодаря ему команды `java`, `git`, `docker` работают из любой папки. `JAVA_HOME` — путь к установленному JDK: по нему Maven, IDEA и другие инструменты находят Java. Типичная проблема: `java -version` показывает не ту версию — значит, в `PATH` первым стоит другой JDK.
 </details>
 
 <details><summary>3. Зачем Git'у имя и email? Чем `--global` отличается от настройки без него?</summary>
+
+![Коммит — имя и email автора. --global — настройка пользователя. Локальная настройка — только этот репозиторий.](../illustrations/00-setup/otvet-3-zachem-git-u-imya-i-email-chem-global-otlichaetsya-ot-nastroyki-be.svg)
 
 Имя и email записываются в каждый коммит как автор — по ним видно, кто что сделал, а GitHub по email связывает коммит с твоим профилем. `git config --global` сохраняет настройку для всех репозиториев на компьютере (файл `~/.gitconfig`), а `git config` без флага — только для текущего репозитория (файл `.git/config`) и перекрывает глобальную. Так, например, в рабочих проектах ставят рабочий email, а в личных — личный.
 </details>
 
 <details><summary>4. Что такое CRLF и LF? Зачем при установке Git выбирать «commit Unix-style line endings»?</summary>
 
+![CRLF — два символа конца строки. LF — один символ конца строки.](../illustrations/00-setup/otvet-4-chto-takoe-crlf-i-lf-zachem-pri-ustanovke-git-vybirat-commit-unix.svg)
+
 Это невидимые символы конца строки: в Windows строка заканчивается двумя символами `CRLF` (`\r\n`), в Linux и macOS — одним `LF` (`\n`). Если в одном репозитории смешать оба варианта, `git diff` показывает изменёнными строки, которых никто не трогал, а shell-скрипты (например, `mvnw`) с `CRLF` ломаются в Linux и Docker. Поэтому в репозиторий коммитят `LF`, а надёжнее всего закрепить правило в файле `.gitattributes` — он лежит и в этом курсе.
 </details>
 
 <details><summary>5. Что такое терминал и shell? Почему в курсе Git Bash, а не PowerShell?</summary>
+
+![Терминал — окно ввода → Shell — разбирает команду → Программа — получает аргументы.](../illustrations/00-setup/otvet-5-chto-takoe-terminal-i-shell-pochemu-v-kurse-git-bash-a-ne-powershe.svg)
 
 Терминал — окно для текстовых команд, shell — программа внутри него, которая эти команды понимает и выполняет. У разных shell разный синтаксис: Bash — стандарт в Linux, на серверах, в Docker и CI (GitHub Actions), а PowerShell и `cmd` — свои, только для Windows. Git Bash даёт на Windows тот же Bash, поэтому команды из курса, документации и Stack Overflow работают без переделки. Умение работать в Bash-терминале ждут от любого бэкенд-разработчика.
 </details>
 
 <details><summary>6. Что даёт IDE по сравнению с обычным редактором?</summary>
 
+![Проект в IDE — модель кода. Навигация — переход к объявлению. Отладчик — остановка на строке.](../illustrations/00-setup/otvet-6-chto-daet-ide-po-sravneniyu-s-obychnym-redaktorom.svg)
+
 IDE (Integrated Development Environment) понимает код, а не просто текст: подсвечивает ошибки до запуска, дописывает код (автодополнение), переходит к объявлению класса или метода (`Ctrl+B`), находит все места использования, безопасно переименовывает по всему проекту (рефакторинг), запускает приложение и тесты, подключается отладчиком, показывает историю Git. В IntelliJ IDEA всё это есть в бесплатной версии.
 </details>
 
 <details><summary>7. Как ты отлаживаешь код?</summary>
+
+![Breakpoint — точка останова → Debug — запуск до строки → Variables — значения в этот момент.](../illustrations/00-setup/otvet-7-kak-ty-otlazhivaesh-kod.svg)
 
 Сначала читаю сообщение об ошибке и стектрейс: там написано, что сломалось и в какой строке. Если причина не очевидна — запускаю в режиме отладки (Debug, жук рядом с ▶ в IDEA) и ставлю **breakpoint** — точку останова — кликом слева от номера строки. Программа останавливается на ней, и видно значения всех переменных. Дальше иду по шагам: **Step Over** (`F8`) — выполнить строку, **Step Into** (`F7`) — зайти внутрь метода; **Evaluate Expression** (`Alt+F8`) позволяет вычислить любое выражение прямо в точке остановки. Для того, что происходит на сервере без отладчика, смотрю логи.
 </details>
 
 <details><summary>8. Зачем запускать PostgreSQL в Docker, а не ставить на компьютер?</summary>
 
+![Compose — описание PostgreSQL → Контейнер — отдельный процесс → Том — данные между запусками.](../illustrations/00-setup/otvet-8-zachem-zapuskat-postgresql-v-docker-a-ne-stavit-na-komp-yuter.svg)
+
 Одна команда `docker compose up -d` — и база нужной версии с нужными настройками работает. У всех в команде одинаковое окружение, потому что настройки лежат в `docker-compose.yml` в репозитории. Ничего не устанавливается в систему: базу можно остановить, удалить и поднять заново с чистого листа, а для разных проектов держать разные версии PostgreSQL одновременно. Так же Docker используют и тесты (Testcontainers, урок 06).
 </details>
 
 <details><summary>9. Что такое localhost и порт? Что значит «Port already in use»?</summary>
 
+![localhost — этот компьютер. 5432 — порт PostgreSQL. 8080 — порт приложения.](../illustrations/00-setup/top-10-voprosov-s-sobesedovaniy.svg)
+
 `localhost` (он же `127.0.0.1`) — адрес «этого же компьютера». Порт — номер, по которому на одном компьютере различают программы, принимающие сетевые подключения: PostgreSQL по умолчанию слушает `5432`, наше Spring-приложение — `8080`. Адрес `localhost:8080` значит «программа на моём компьютере, которая слушает порт 8080». Один порт может занять только одна программа, поэтому «Port already in use» означает, что порт уже кем-то занят — чаще всего это твоё же приложение, запущенное второй раз, или вторая база.
 </details>
 
 <details><summary>10. Зачем нужны DBeaver, Postman и curl, если есть само приложение?</summary>
+
+![IDEA — исходники и запуск. DBeaver — SQL и таблицы. Postman — HTTP и ответы.](../illustrations/00-setup/chto-stavim-i-zachem.svg)
 
 Чтобы проверять части системы отдельно друг от друга. **DBeaver** — клиент базы данных: подключается к серверу PostgreSQL (хост, порт, имя базы, пользователь, пароль) и показывает, что реально лежит в таблицах, — так видно, записало ли приложение то, что должно. **Postman** и **curl** — HTTP-клиенты: отправляют запросы к API с любым методом, заголовками и JSON, без готового фронтенда. Postman удобен, чтобы хранить и повторять наборы запросов и делиться ими с командой, curl — чтобы быстро выполнить запрос одной строкой или вставить его в скрипт и документацию.
 </details>

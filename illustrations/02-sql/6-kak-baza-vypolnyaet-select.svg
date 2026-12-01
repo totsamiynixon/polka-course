@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="193" viewBox="0 0 840 193" role="img" aria-labelledby="title desc">
+  <title id="title">6. Как база выполняет SELECT</title>
+  <desc id="desc">FROM и JOIN — получить строки → WHERE — отобрать строки → GROUP BY и HAVING — собрать и отобрать группы.</desc>
+  <rect x="0.5" y="0.5" width="839" height="192" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="14" y="12" width="248" height="169" rx="8" fill="#ffffff" stroke="#aebfb4" />
+  <g transform="translate(27 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="5" width="28" height="22" rx="2" />
+    <path d="M2 12h28M2 19h28M11 12v15" />
+  </g>
+  <text x="27" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">FROM и JOIN</text>
+  <text x="27" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">получить строки</text>
+  <path d="M267 96.5 L291 96.5" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M285 92.5 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="296" y="12" width="248" height="169" rx="8" fill="#ffffff" stroke="#aebfb4" />
+  <g transform="translate(309 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="5" width="28" height="22" rx="2" />
+    <path d="M2 12h28M2 19h28M11 12v15" />
+  </g>
+  <text x="309" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">WHERE</text>
+  <text x="309" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">отобрать строки</text>
+  <path d="M549 96.5 L573 96.5" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M567 92.5 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="578" y="12" width="248" height="169" rx="8" fill="#deeee5" stroke="#aebfb4" />
+  <g transform="translate(591 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="5" width="28" height="22" rx="2" />
+    <path d="M2 12h28M2 19h28M11 12v15" />
+  </g>
+  <text x="591" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">GROUP BY и</text>
+  <text x="591" y="107" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">HAVING</text>
+  <text x="591" y="139" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">собрать и отобрать</text>
+  <text x="591" y="166" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">группы</text>
+</svg>

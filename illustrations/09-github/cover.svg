@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="214" viewBox="0 0 840 214" role="img" aria-labelledby="title desc">
+  <title id="title">Что увидит человек по ссылке на проект</title>
+  <desc id="desc">Что увидит человек по ссылке на проект. README знакомит с «Полкой», а CI показывает результат проверки</desc>
+  <rect x="0.5" y="0.5" width="839" height="213" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="0.5" y="0.5" width="839" height="213" rx="12" fill="#193d37" stroke="none" />
+  <text x="32" y="48" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="650" text-anchor="start">Что увидит человек по</text>
+  <text x="32" y="94" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="650" text-anchor="start">ссылке на проект</text>
+  <text x="32" y="149" fill="#ceeadc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">README знакомит с «Полкой», а CI</text>
+  <text x="32" y="179" fill="#ceeadc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">показывает результат проверки</text>
+  <path d="M474 129 Q610 3 747 119" stroke="#739c89" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="510" cy="113" r="45" fill="none" stroke="#52796c" stroke-width="1" />
+  <circle cx="510" cy="113" r="35" fill="#deeee5" stroke="none" stroke-width="1" />
+  <g transform="translate(489 92) scale(1.3125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="8" cy="6" r="3" />
+    <circle cx="8" cy="26" r="3" />
+    <circle cx="25" cy="9" r="3" />
+    <path d="M8 9v14m0-4c12 0 17-2 17-7" />
+  </g>
+  <text x="510" y="176" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Ветка</text>
+  <circle cx="640" cy="73" r="45" fill="none" stroke="#52796c" stroke-width="1" />
+  <circle cx="640" cy="73" r="35" fill="#dcebf6" stroke="none" stroke-width="1" />
+  <g transform="translate(619 52) scale(1.3125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="4" y="5" width="24" height="24" rx="4" />
+    <path d="m9 17 5 5 9-12" />
+  </g>
+  <text x="640" y="136" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Сборка</text>
+  <circle cx="764" cy="113" r="45" fill="none" stroke="#52796c" stroke-width="1" />
+  <circle cx="764" cy="113" r="35" fill="#ffe6bb" stroke="none" stroke-width="1" />
+  <g transform="translate(743 92) scale(1.3125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="4" width="28" height="24" rx="3" />
+    <path d="M2 11h28M6 8h1m3 0h1m-4 9h15m-15 5h10" />
+  </g>
+  <text x="764" y="176" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">GitHub</text>
+</svg>

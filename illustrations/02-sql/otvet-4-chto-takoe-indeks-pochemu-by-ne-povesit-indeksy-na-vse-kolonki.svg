@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="106" viewBox="0 0 840 106" role="img" aria-labelledby="title desc">
+  <title id="title">4. Что такое индекс? Почему бы не повесить индексы на все колонки?</title>
+  <desc id="desc">Поиск по ключу — индекс ускоряет чтение. Запись строк — требует обновить индекс.</desc>
+  <rect x="0.5" y="0.5" width="839" height="105" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="12" y="10" width="325" height="41" rx="5" fill="#deeee5" stroke="none" />
+  <g transform="translate(22 19.5) scale(0.71875)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="13" cy="13" r="9" />
+    <path d="m20 20 9 9" />
+  </g>
+  <text x="57" y="37.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">Поиск по ключу</text>
+  <text x="359" y="37.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">индекс ускоряет чтение</text>
+  <path d="M351 52 H824" stroke="#d8dfd5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="12" y="53" width="325" height="41" rx="5" fill="#dcebf6" stroke="none" />
+  <g transform="translate(22 62.5) scale(0.71875)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="5" width="28" height="22" rx="2" />
+    <path d="M2 12h28M2 19h28M11 12v15" />
+  </g>
+  <text x="57" y="80.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">Запись строк</text>
+  <text x="359" y="80.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">требует обновить индекс</text>
+</svg>

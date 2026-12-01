@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="161" viewBox="0 0 840 161" role="img" aria-labelledby="title desc">
+  <title id="title">6. Связи между сущностями и ленивая загрузка</title>
+  <desc id="desc">Loan — загружена выдача → Ссылка на Book — ленивый объект → Чтение названия — догрузка при необходимости.</desc>
+  <rect x="0.5" y="0.5" width="839" height="160" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="14" y="12" width="248" height="137" rx="8" fill="#ffffff" stroke="#aebfb4" />
+  <g transform="translate(27 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 6q6-2 13 2 7-4 13-2v20q-7-2-13 2-7-4-13-2zM16 8v20M6 11l6 1M20 12l5-1" />
+  </g>
+  <text x="27" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Loan</text>
+  <text x="27" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">загружена выдача</text>
+  <path d="M267 80.5 L291 80.5" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M285 76.5 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="296" y="12" width="248" height="137" rx="8" fill="#ffffff" stroke="#aebfb4" />
+  <g transform="translate(309 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 6q6-2 13 2 7-4 13-2v20q-7-2-13 2-7-4-13-2zM16 8v20M6 11l6 1M20 12l5-1" />
+  </g>
+  <text x="309" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Ссылка на Book</text>
+  <text x="309" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">ленивый объект</text>
+  <path d="M549 80.5 L573 80.5" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M567 76.5 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="578" y="12" width="248" height="137" rx="8" fill="#deeee5" stroke="#aebfb4" />
+  <g transform="translate(591 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="16" cy="7" rx="11" ry="4" />
+    <path d="M5 7v17c0 5 22 5 22 0V7M5 15c0 5 22 5 22 0" />
+  </g>
+  <text x="591" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Чтение названия</text>
+  <text x="591" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">догрузка при</text>
+  <text x="591" y="134" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">необходимости</text>
+</svg>

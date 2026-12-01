@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="202" viewBox="0 0 840 202" role="img" aria-labelledby="title desc">
+  <title id="title">5. Docker Compose: несколько контейнеров вместе</title>
+  <desc id="desc">Браузер на хосте открывает localhost:8080. В сети Compose контейнер app обращается к db:5432, а данные PostgreSQL хранятся в томе pgdata.</desc>
+  <rect x="0.5" y="0.5" width="839" height="201" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="299" y="14" width="524" height="172" rx="10" fill="#dcebf6" stroke="none" />
+  <text x="317" y="40" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">Сеть Docker Compose</text>
+  <g transform="translate(71 67) scale(1.375)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="4" width="28" height="24" rx="3" />
+    <path d="M2 11h28M6 8h1m3 0h1m-4 9h15m-15 5h10" />
+  </g>
+  <text x="25" y="139" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">localhost:8080</text>
+  <path d="M191 94 L320 94" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M314 90 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="328" y="65" width="136" height="68" rx="8" fill="white" stroke="#aebfb4" />
+  <g transform="translate(340 84) scale(0.90625)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m16 2 13 7v15l-13 7-13-7V9zm0 14v15M3 9l13 7 13-7M10 5l13 8" />
+  </g>
+  <text x="377" y="107" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">app</text>
+  <path d="M467 95 L555 95" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M549 91 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="560" y="65" width="239" height="68" rx="8" fill="white" stroke="#aebfb4" />
+  <g transform="translate(577 82) scale(1)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="16" cy="7" rx="11" ry="4" />
+    <path d="M5 7v17c0 5 22 5 22 0V7M5 15c0 5 22 5 22 0" />
+  </g>
+  <text x="624" y="106" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="650" text-anchor="start">db:5432</text>
+  <path d="M678 134v17" stroke="#17685c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="678" y="175" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle">том pgdata</text>
+</svg>

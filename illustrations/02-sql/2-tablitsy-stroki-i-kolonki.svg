@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="167" viewBox="0 0 840 167" role="img" aria-labelledby="title desc">
+  <title id="title">2. Таблицы, строки и колонки</title>
+  <desc id="desc">Две строки из таблицы books. У «Чистого кода» id 1 и два экземпляра, у «Совершенного кода» id 2 и один экземпляр.</desc>
+  <rect x="0.5" y="0.5" width="839" height="166" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="16" y="12" width="808" height="40" rx="4" fill="#193634" stroke="none" />
+  <text x="34" y="39" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="650" text-anchor="start">id</text>
+  <text x="166" y="39" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="650" text-anchor="start">title</text>
+  <text x="569" y="39" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="650" text-anchor="start">total_copies</text>
+  <rect x="16" y="55" width="808" height="46" rx="3" fill="#ffffff" stroke="none" />
+  <text x="34" y="85" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">1</text>
+  <text x="166" y="85" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Чистый код</text>
+  <text x="569" y="85" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">2</text>
+  <rect x="16" y="103" width="808" height="46" rx="3" fill="#deeee5" stroke="none" />
+  <text x="34" y="133" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">2</text>
+  <text x="166" y="133" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Совершенный код</text>
+  <text x="569" y="133" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">1</text>
+</svg>

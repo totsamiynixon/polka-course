@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="222" viewBox="0 0 840 222" role="img" aria-labelledby="title desc">
+  <title id="title">5. Слияние: merge и rebase</title>
+  <desc id="desc">При merge обе линии истории сходятся в коммите M. При rebase коммиты C и D получают новых родителей и копируются после B как C′ и D′.</desc>
+  <rect x="0.5" y="0.5" width="839" height="221" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <text x="22" y="67" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="650" text-anchor="start">Merge</text>
+  <text x="22" y="183" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="650" text-anchor="start">Rebase</text>
+  <path d="M186 61H705" stroke="#17685c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M220 61C285 61 282 106 348 106H545Q610 106 653 61" stroke="#427498" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M186 177H721" stroke="#17685c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="220" cy="61" r="17" fill="#faf9f2" stroke="#193634" stroke-width="2" />
+  <text x="220" y="67" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="middle">A</text>
+  <circle cx="428" cy="61" r="17" fill="#faf9f2" stroke="#193634" stroke-width="2" />
+  <text x="428" y="67" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="middle">B</text>
+  <circle cx="380" cy="106" r="17" fill="#faf9f2" stroke="#193634" stroke-width="2" />
+  <text x="380" y="112" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="middle">C</text>
+  <circle cx="533" cy="106" r="17" fill="#faf9f2" stroke="#193634" stroke-width="2" />
+  <text x="533" y="112" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="middle">D</text>
+  <circle cx="653" cy="61" r="17" fill="#faf9f2" stroke="#193634" stroke-width="2" />
+  <text x="653" y="67" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="middle">M</text>
+  <circle cx="220" cy="177" r="17" fill="#faf9f2" stroke="#193634" stroke-width="2" />
+  <text x="220" y="183" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="middle">A</text>
+  <circle cx="380" cy="177" r="17" fill="#faf9f2" stroke="#193634" stroke-width="2" />
+  <text x="380" y="183" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="middle">B</text>
+  <circle cx="533" cy="177" r="17" fill="#faf9f2" stroke="#193634" stroke-width="2" />
+  <text x="533" y="183" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="middle">C′</text>
+  <circle cx="653" cy="177" r="17" fill="#faf9f2" stroke="#193634" stroke-width="2" />
+  <text x="653" y="183" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="650" text-anchor="middle">D′</text>
+  <path d="M14 139H820" stroke="#aebfb4" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

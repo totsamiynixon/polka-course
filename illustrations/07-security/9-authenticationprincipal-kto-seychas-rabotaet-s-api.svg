@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="134" viewBox="0 0 840 134" role="img" aria-labelledby="title desc">
+  <title id="title">9. @AuthenticationPrincipal: кто сейчас работает с API</title>
+  <desc id="desc">Spring Security — проверил вход → CurrentUser — id и роль → Контроллер — получает principal.</desc>
+  <rect x="0.5" y="0.5" width="839" height="133" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="14" y="12" width="248" height="110" rx="8" fill="#ffffff" stroke="#aebfb4" />
+  <g transform="translate(27 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M16 2c4 3 8 4 12 4v9c0 7-6 12-12 15C10 27 4 22 4 15V6c4 0 8-1 12-4z" />
+    <path d="m10 15 4 4 8-9" />
+  </g>
+  <text x="27" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Spring Security</text>
+  <text x="27" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">проверил вход</text>
+  <path d="M267 67 L291 67" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M285 63 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="296" y="12" width="248" height="110" rx="8" fill="#ffffff" stroke="#aebfb4" />
+  <g transform="translate(309 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M16 2c4 3 8 4 12 4v9c0 7-6 12-12 15C10 27 4 22 4 15V6c4 0 8-1 12-4z" />
+    <path d="m10 15 4 4 8-9" />
+  </g>
+  <text x="309" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">CurrentUser</text>
+  <text x="309" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">id и роль</text>
+  <path d="M549 67 L573 67" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M567 63 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="578" y="12" width="248" height="110" rx="8" fill="#deeee5" stroke="#aebfb4" />
+  <g transform="translate(591 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m9 9-7 7 7 7m14-14 7 7-7 7m-5-18-5 22" />
+  </g>
+  <text x="591" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Контроллер</text>
+  <text x="591" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">получает principal</text>
+</svg>

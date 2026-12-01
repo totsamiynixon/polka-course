@@ -1,5 +1,7 @@
 # Урок 08. Веб-страницы: Spring MVC и Thymeleaf
 
+![Как каталог превращается в страницу. Контроллер передаёт книги в шаблон Thymeleaf.](../illustrations/08-web-pages/cover.svg)
+
 > **Зачем для собеседования:** паттерн MVC, разница между `@Controller` и `@RestController`, серверный рендеринг против SPA, вход через форму, сессии и CSRF — всё это спрашивают. Сам Thymeleaf на собеседованиях спрашивают редко, поэтому шаблоны можно в основном копировать, а внимание уделить контроллерам и безопасности.
 > **Время:** около 4 часов.
 > **Готовый код урока:** [code/](code/)
@@ -21,9 +23,13 @@
 
 ## Часть 1. Теория
 
+![Запрос браузера — открыть каталог → Модель — книги и параметры → Представление — HTML для браузера.](../illustrations/08-web-pages/chast-1-teoriya.svg)
+
 > Около 40 минут чтения.
 
 ### 1. Как сайт получает HTML: сервер или браузер
+
+![Серверный HTML — браузер получает страницу. Клиентский рендеринг — браузер собирает её из данных.](../illustrations/08-web-pages/1-kak-sayt-poluchaet-html-server-ili-brauzer.svg)
 
 Есть два способа показать пользователю страницу с данными.
 
@@ -42,6 +48,8 @@
 Самое интересное в «Полке»: **API и страницы работают на одних и тех же сервисах**. Правило «не больше 3 книг» написано один раз в `LoanService`, а пользуются им и `LoanApiController`, и контроллеры страниц. Вот зачем мы в уроке 05 держали логику в сервисах, а не в контроллерах.
 
 ### 2. Паттерн MVC
+
+![Controller — обрабатывает GET → Model — содержит данные → View — строит страницу.](../illustrations/08-web-pages/2-pattern-mvc.svg)
 
 **MVC** (Model — View — Controller) — способ разделить код веб-приложения на три роли:
 
@@ -67,6 +75,8 @@ public class CatalogController {
 
 ### 3. @Controller и @RestController
 
+![@Controller — имя шаблона для MVC. @RestController — данные в теле ответа.](../illustrations/08-web-pages/3-controller-i-restcontroller.svg)
+
 Разницу спрашивают на собеседованиях очень часто:
 
 - **`@RestController`** — результат метода **и есть ответ**. Вернул объект — клиент получит его как JSON. Вернул строку — получит строку.
@@ -75,6 +85,8 @@ public class CatalogController {
 `@RestController` — это просто `@Controller` + `@ResponseBody` («положи результат прямо в тело ответа»).
 
 ### 4. Thymeleaf за 10 минут
+
+![Список книг — модель контроллера → th:each — повторяет строку → HTML — список в браузере.](../illustrations/08-web-pages/4-thymeleaf-za-10-minut.svg)
 
 Шаблон Thymeleaf — это обычный HTML с дополнительными атрибутами `th:...`. Если открыть файл просто в браузере, он покажет пример данных. А когда страницу собирает сервер, атрибуты `th:` заменяются настоящими данными. Такие шаблоны называют «естественными».
 
@@ -117,6 +129,8 @@ public class CatalogController {
 
 ### 5. Формы и привязка данных
 
+![Поля HTML — названия и значения → BookForm — привязка данных → BindingResult — ошибки по полям.](../illustrations/08-web-pages/5-formy-i-privyazka-dannykh.svg)
+
 Когда пользователь заполняет форму и нажимает «Сохранить», браузер отправляет POST-запрос с полями формы: `title=Изучаем+SQL&author=...`. Spring умеет сам положить эти поля в объект — это называется **привязка данных** (data binding):
 
 ```java
@@ -150,6 +164,8 @@ public String createBook(@Valid @ModelAttribute("form") BookForm form,   // по
 
 ### 6. Post / Redirect / Get и flash-сообщения
 
+![Браузер и Контроллер страниц. POST · отправить форму → 302 · новый адрес в Location → GET · открыть страницу → 200 · HTML с результатом.](../illustrations/08-web-pages/6-post-redirect-get-i-flash-soobshcheniya.svg)
+
 Пользователь нажал «Взять», браузер отправил POST. Если в ответ сразу отдать HTML-страницу, возникнет неприятность: пользователь нажмёт F5, браузер предложит «отправить данные повторно» — и выдаст вторую книгу.
 
 Решение — паттерн **Post / Redirect / Get (PRG)**:
@@ -172,6 +188,8 @@ Spring на мгновение сохранит сообщение в сесси
 
 ### 7. Вход через форму: сессия и cookie
 
+![Форма входа — логин и пароль → Сессия — сервер запомнил вход → Cookie — браузер возвращает JSESSIONID.](../illustrations/08-web-pages/7-vkhod-cherez-formu-sessiya-i-cookie.svg)
+
 Для API мы сделали HTTP Basic: пароль в каждом запросе. Для людей в браузере так неудобно. Для них работает **вход через форму + сессия**:
 
 1. Пользователь открывает `/my`, но ещё не вошёл. Spring Security перенаправляет его на `/login`.
@@ -184,6 +202,8 @@ Spring на мгновение сохранит сообщение в сесси
 Неверный пароль — Spring Security вернёт на `/login?error`, после выхода — на `/login?logout`. Мы показываем по этим параметрам сообщения на странице входа.
 
 ### 8. Две цепочки безопасности в одном приложении
+
+![Входящий путь — выбор цепочки. /api/** — HTTP Basic. Страницы — форма и сессия.](../illustrations/08-web-pages/8-dve-tsepochki-bezopasnosti-v-odnom-prilozhenii.svg)
 
 Теперь у «Полки» два вида клиентов, и им нужна разная безопасность:
 
@@ -215,6 +235,8 @@ public SecurityFilterChain webSecurity(HttpSecurity http) throws Exception {
 
 ### 9. CSRF на страницах — теперь включён
 
+![Thymeleaf — скрытое поле формы → POST — данные и токен → Фильтр CSRF — сверка токена.](../illustrations/08-web-pages/9-csrf-na-stranitsakh-teper-vklyuchen.svg)
+
 В уроке 07 мы разбирали атаку CSRF: чужой сайт отправляет форму на наш сайт, а браузер сам прикладывает cookie сессии. Теперь у нас есть сессии в cookie, значит, защита нужна, и для цепочки страниц она **включена по умолчанию**.
 
 Как это работает: в каждую форму на наших страницах добавляется скрытое поле со случайным CSRF-токеном. Когда форма приходит на сервер, Spring сверяет токен с тем, что лежит в сессии. Чужой сайт этот токен не знает, поэтому его подделанный запрос отклоняется с кодом 403.
@@ -229,6 +251,8 @@ public SecurityFilterChain webSecurity(HttpSecurity http) throws Exception {
 
 ### 10. Показать или спрятать кнопку — ещё не безопасность
 
+![Шаблон — учитывает роль для кнопки. Сервер — проверяет право на запрос.](../illustrations/08-web-pages/10-pokazat-ili-spryatat-knopku-eshche-ne-bezopasnost.svg)
+
 На страницах нужно прятать то, что пользователю недоступно: читатель не должен видеть ссылку «Добавить книгу». Для этого есть расширение Thymeleaf для Spring Security:
 
 ```html
@@ -241,6 +265,8 @@ public SecurityFilterChain webSecurity(HttpSecurity http) throws Exception {
 
 ### 11. Страницы ошибок
 
+![403 — нет права на страницу. 404 — страница или книга не найдена.](../illustrations/08-web-pages/11-stranitsy-oshibok.svg)
+
 Если пользователь откроет несуществующую страницу, Spring Boot покажет свою стандартную страницу-заглушку («Whitelabel Error Page»). Чтобы показать свою, достаточно положить шаблон `templates/error.html`: Spring Boot сам использует его для любых ошибок и передаст в модель код (`status`).
 
 Наши исключения на страницах (`NotFoundException` — например, открыли редактирование несуществующей книги) перехватывает `WebErrorHandler` — такой же `@ControllerAdvice`, как у API, но для пакета `dev.polka.web`. Он показывает `error.html` с понятным текстом вместо JSON.
@@ -249,14 +275,20 @@ public SecurityFilterChain webSecurity(HttpSecurity http) throws Exception {
 
 ## Часть 2. Практика
 
+![Шаблоны — каталог и формы → Контроллеры — связать с сервисами → Браузер — проверить выдачу.](../illustrations/08-web-pages/chast-2-praktika.svg)
+
 ### Шаг 0. Ветка под урок
 
+![main — перейти в основную ветку → git pull — забрать изменения → lesson-08-web-pages — создать ветку урока.](../illustrations/08-web-pages/shag-0-vetka-pod-urok.svg)
+
 ```bash
-git switch main && git pull
-git switch -c lesson-08-web-pages
+git switch main && git pull  # перейти на main и при успехе забрать изменения с GitHub
+git switch -c lesson-08-web-pages  # создать от main ветку этого урока и перейти в неё
 ```
 
 ### Шаг 1. Зависимости
+
+![Thymeleaf — HTML из шаблонов. Security dialect — условия по роли.](../illustrations/08-web-pages/shag-1-zavisimosti.svg)
 
 📋 **Можно скопировать** в `pom.xml` ([готовый pom](code/pom.xml)):
 
@@ -285,6 +317,8 @@ git switch -c lesson-08-web-pages
 ```
 
 ### Шаг 2. Две цепочки безопасности
+
+![/api/** — первая цепочка, Basic. Другие пути — вторая цепочка, formLogin.](../illustrations/08-web-pages/shag-2-dve-tsepochki-bezopasnosti.svg)
 
 ⌨️ **Набери руками** новую версию `SecurityConfig` ([готовый файл](code/src/main/java/dev/polka/config/SecurityConfig.java)). Цепочка для API — это твоя цепочка из урока 07, к которой добавились `@Order(1)` и `securityMatcher`. Цепочка для страниц — новая:
 
@@ -339,6 +373,8 @@ public class SecurityConfig {
 
 ### Шаг 3. Настройка сессии
 
+![Вход через форму — создаётся сессия → Браузер — возвращает cookie → Тайм-аут — сессия истекает.](../illustrations/08-web-pages/shag-3-nastroyka-sessii.svg)
+
 📋 **Можно скопировать** в `application.yml`, в блок `server`:
 
 ```yaml
@@ -354,6 +390,8 @@ server:
 Номер сессии в адресной строке — плохая практика: он попадает в историю браузера и в ссылки, которыми делятся. С этой настройкой он живёт только в cookie.
 
 ### Шаг 4. Шаблоны и стили
+
+![templates — HTML с выражениями. static/css — файл стилей. Браузер — применяет CSS к HTML.](../illustrations/08-web-pages/shag-4-shablony-i-stili.svg)
 
 Шаблоны лежат в `src/main/resources/templates`, стили — в `src/main/resources/static/css`. Всё из папки `static` Spring отдаёт как есть: файл `static/css/polka.css` будет доступен по адресу `/css/polka.css`. Для красоты подключаем **Pico CSS** — библиотеку стилей, которая делает обычный HTML аккуратным почти без классов.
 
@@ -472,7 +510,33 @@ server:
 
 Одна форма служит и для создания, и для изменения: если `bookId` пустой — отправляем на `/admin/books`, иначе на `/admin/books/{id}`. `novalidate` отключает проверки браузера, чтобы ты увидела проверки сервера.
 
+**Сверка рабочего дерева после шага 4** · ветка `lesson-08-web-pages`
+
+```text
+polka/
+├── pom.xml                                              шаг 1
+└── src/main/
+    ├── java/dev/polka/config/SecurityConfig.java        шаг 2 · две цепочки
+    └── resources/
+        ├── application.yml                              шаг 3 · сессия
+        ├── templates/
+        │   ├── fragments.html                           шаг 4
+        │   ├── catalog.html                             шаг 4
+        │   ├── my-loans.html                            шаг 4
+        │   ├── login.html                               шаг 4
+        │   ├── register.html                            шаг 4
+        │   ├── error.html                               шаг 4
+        │   └── admin/
+        │       ├── book-form.html                       шаг 4
+        │       └── overdue.html                         шаг 4
+        └── static/css/polka.css                         шаг 4
+```
+
+В IDEA папки `templates/` и `static/` должны быть соседями внутри `resources/`.
+
 ### Шаг 5. Контроллеры страниц
+
+![Запрос страницы — выбран маршрут → Контроллер — вызывает сервис → Шаблон — получает модель.](../illustrations/08-web-pages/shag-5-kontrollery-stranits.svg)
 
 Создай пакет `dev.polka.web` ([готовые файлы](code/src/main/java/dev/polka/web)).
 
@@ -529,6 +593,16 @@ public class CatalogController {
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
+
+    private final BookService bookService;
+    private final LoanService loanService;
+    private final Clock clock;
+
+    public AdminController(BookService bookService, LoanService loanService, Clock clock) {
+        this.bookService = bookService;
+        this.loanService = loanService;
+        this.clock = clock;
+    }
 
     // Пустая форма новой книги
     @GetMapping("/books/new")
@@ -602,6 +676,8 @@ public class AuthController {
 
 ### Шаг 6. Пробуем в браузере
 
+![Страница «Мои книги» со сроками возврата и кнопками для возврата книг](../09-github/code/docs/screenshots/my-loans.png)
+
 Сценарий ниже рассчитан на свежую базу: у Анны на руках две книги. После проверок урока 07 у неё уже три, поэтому пересоздай базу: останови приложение → `docker compose down -v` → `docker compose up -d`.
 
 Запусти приложение и открой http://localhost:8080. Тебя перебросит на `/login`: страницы доступны только вошедшим.
@@ -632,6 +708,8 @@ API по-прежнему работает по HTTP Basic, без сессий 
 
 ### Шаг 7. Тест для страниц
 
+![Гость — запрос страницы /my → 302 Found — перенаправление → Location — адрес оканчивается на /login.](../illustrations/08-web-pages/shag-7-test-dlya-stranits.svg)
+
 Добавь в `LibraryFlowTest` проверку, что страницы закрыты для анонимов. ⌨️ **Набери руками** ([готовый файл](code/src/test/java/dev/polka/LibraryFlowTest.java)):
 
 ```java
@@ -646,9 +724,29 @@ void pagesRedirectAnonymousVisitorToLogin() {
 
 Запусти все тесты: `./mvnw test` — всё зелёное.
 
+**Сверка рабочего дерева после шага 7** · ветка `lesson-08-web-pages`
+
+```text
+polka/
+└── src/
+    ├── main/java/dev/polka/web/
+    │   ├── CatalogController.java                       шаг 5
+    │   ├── MyLoansController.java                       шаг 5
+    │   ├── AdminController.java                         шаг 5
+    │   ├── AuthController.java                          шаг 5
+    │   ├── WebErrorHandler.java                         шаг 5
+    │   ├── BookForm.java                                шаг 5
+    │   └── RegisterForm.java                            шаг 5
+    └── test/java/dev/polka/LibraryFlowTest.java         шаг 7 · проверка редиректа
+```
+
+Контроллеры страниц лежат в `web/`, контроллеры JSON из урока 05 — в соседнем `api/`. На шаге 6 результат виден в браузере.
+
 ---
 
 ## Проверь себя
+
+![Вход — открылся каталог. Форма — ошибки возле полей. Читатель — 403 на странице админа.](../illustrations/08-web-pages/prover-sebya.svg)
 
 - [ ] Без входа любая страница перебрасывает на `/login`, после входа открывается каталог.
 - [ ] Лимит в 3 книги работает и на странице, и в API — это одно правило из `LoanService`.
@@ -658,9 +756,13 @@ void pagesRedirectAnonymousVisitorToLogin() {
 
 ## Сверься с готовым кодом
 
+![Симптом — найти шаг урока → Папка code — открыть файл из этого шага → Сравнение — проверить разницу в поведении.](../illustrations/shared/sver-sya-s-gotovym-kodom.svg)
+
 [code/](code/) — полностью рабочий проект урока. Сравнить со своим в IDEA: **Compare Directories** (`Ctrl+D`).
 
 ## Частые ошибки
+
+![403 на POST — проверь CSRF-токен. Ошибка шаблона — сверь имя модели. Нет стилей — проверь путь CSS.](../illustrations/08-web-pages/chastye-oshibki.svg)
 
 | Симптом | Причина | Что делать |
 |---|---|---|
@@ -674,15 +776,20 @@ void pagesRedirectAnonymousVisitorToLogin() {
 
 ## Сохрани работу
 
+![Ветка урока — сохранить коммиты → Pull request — проверить и слить → Локальная main — забрать изменения.](../illustrations/shared/sokhrani-rabotu.svg)
+
 ```bash
-git add .
+git add .  # подготовить изменения в корне проекта и его подпапках
+# Сохранить подготовленные правки в локальной истории с сообщением после -m.
 git commit -m "Веб-страницы на Thymeleaf: каталог, мои книги, админка; вход через форму, CSRF, две цепочки безопасности"
-git push -u origin lesson-08-web-pages
+git push -u origin lesson-08-web-pages  # отправить ветку на GitHub и связать её с удалённой веткой
 ```
 
 Открой pull request и слей его в `main`. Запиши в `NOTES.md` про MVC, Thymeleaf, PRG и CSRF.
 
 ## Как рассказать на собеседовании
+
+![Одна выдача — правило в LoanService. REST API — клиент получает JSON. Страница — читатель видит HTML.](../illustrations/08-web-pages/kak-rasskazat-na-sobesedovanii.svg)
 
 > «Кроме REST API, у „Полки“ есть веб-интерфейс на Spring MVC и Thymeleaf с серверным рендерингом. Страницы и API используют одни и те же сервисы, поэтому бизнес-правила написаны один раз. В Spring Security две цепочки фильтров: для API — HTTP Basic без сессий и без CSRF, для страниц — вход через форму, сессия в cookie и включённая CSRF-защита. После отправки форм использую паттерн Post/Redirect/Get, чтобы обновление страницы не отправляло форму повторно. Ошибки валидации показываются у полей формы.»
 
@@ -692,52 +799,74 @@ git push -u origin lesson-08-web-pages
 
 ## Топ-10 вопросов с собеседований
 
+![Модель — данные. Представление — HTML. Контроллер — выбор модели и вида.](../illustrations/08-web-pages/top-10-voprosov-s-sobesedovaniy.svg)
+
 <details><summary>1. Что такое MVC?</summary>
+
+![Controller — обрабатывает GET → Model — содержит данные → View — строит страницу.](../illustrations/08-web-pages/2-pattern-mvc.svg)
 
 Паттерн разделения веб-приложения на три роли: Model — данные для показа, View — шаблон представления, Controller — принимает запрос, вызывает бизнес-логику, заполняет модель и выбирает представление. В Spring контроллер кладёт данные в `Model` и возвращает имя шаблона.
 </details>
 
 <details><summary>2. Чем @Controller отличается от @RestController?</summary>
 
+![@Controller — имя шаблона для MVC. @RestController — данные в теле ответа.](../illustrations/08-web-pages/3-controller-i-restcontroller.svg)
+
 Метод `@Controller` возвращает имя шаблона, из которого собирается HTML. `@RestController` = `@Controller` + `@ResponseBody`: результат метода сразу становится телом ответа (объект → JSON).
 </details>
 
 <details><summary>3. Чем серверный рендеринг отличается от SPA?</summary>
+
+![Серверный HTML — браузер получает страницу. Клиентский рендеринг — браузер собирает её из данных.](../illustrations/08-web-pages/1-kak-sayt-poluchaet-html-server-ili-brauzer.svg)
 
 При серверном рендеринге (Thymeleaf, JSP) сервер собирает готовый HTML и отдаёт его браузеру. В SPA (React, Vue, Angular) сервер отдаёт только данные через API, а страницу рисует JavaScript в браузере. Серверный рендеринг проще и не требует отдельного фронтенда, SPA даёт более интерактивный интерфейс.
 </details>
 
 <details><summary>4. Что такое паттерн Post/Redirect/Get и зачем он нужен?</summary>
 
+![Браузер и Контроллер страниц. POST · отправить форму → 302 · новый адрес в Location → GET · открыть страницу → 200 · HTML с результатом.](../illustrations/08-web-pages/6-post-redirect-get-i-flash-soobshcheniya.svg)
+
 После обработки POST-запроса сервер отвечает редиректом (302), и браузер загружает страницу GET-запросом. Иначе обновление страницы (F5) повторно отправит форму — например, создаст дубль. Сообщения об успехе передают через flash-атрибуты, которые переживают один редирект.
 </details>
 
 <details><summary>5. Как в Spring обрабатывается отправка HTML-формы и её проверка?</summary>
+
+![Поля HTML — названия и значения → BookForm — привязка данных → BindingResult — ошибки по полям.](../illustrations/08-web-pages/5-formy-i-privyazka-dannykh.svg)
 
 Поля формы привязываются к объекту через `@ModelAttribute` (по именам полей и сеттерам), `@Valid` запускает Bean Validation, результат попадает в `BindingResult`, который должен идти сразу после объекта. Если есть ошибки — возвращают тот же шаблон, и Thymeleaf показывает их у полей через `th:errors`.
 </details>
 
 <details><summary>6. Как работает вход через форму в Spring Security?</summary>
 
+![Форма входа — логин и пароль → Сессия — сервер запомнил вход → Cookie — браузер возвращает JSESSIONID.](../illustrations/08-web-pages/7-vkhod-cherez-formu-sessiya-i-cookie.svg)
+
 Неаутентифицированного пользователя перенаправляют на страницу входа. Форма отправляет `POST /login` с полями `username` и `password`; его обрабатывает сам Spring Security: проверяет пароль, создаёт сессию, а браузер получает cookie `JSESSIONID`. Дальнейшие запросы узнаются по этой cookie. Выход — `POST /logout`.
 </details>
 
 <details><summary>7. Что такое сессия и cookie?</summary>
+
+![Форма входа — логин и пароль → Сессия — сервер запомнил вход → Cookie — браузер возвращает JSESSIONID.](../illustrations/08-web-pages/7-vkhod-cherez-formu-sessiya-i-cookie.svg)
 
 Cookie — небольшие данные, которые сервер просит браузер хранить и присылать с каждым запросом к этому сайту. Сессия — данные о пользователе на стороне сервера; браузер хранит только её идентификатор в cookie `JSESSIONID`. Так сервер узнаёт пользователя между запросами.
 </details>
 
 <details><summary>8. Зачем в формах CSRF-токен? Почему для API его не было?</summary>
 
+![Thymeleaf — скрытое поле формы → POST — данные и токен → Фильтр CSRF — сверка токена.](../illustrations/08-web-pages/9-csrf-na-stranitsakh-teper-vklyuchen.svg)
+
 При входе через сессию браузер сам прикладывает cookie к любому запросу на сайт, в том числе к подделанному с чужой страницы. CSRF-токен — секрет в каждой форме, который чужой сайт не знает, поэтому подделка отклоняется. У API без сессий учётные данные передаются явно в заголовке, и браузер сам их не приложит, поэтому защита не нужна.
 </details>
 
 <details><summary>9. Можно ли в одном приложении по-разному защитить API и страницы?</summary>
 
+![Входящий путь — выбор цепочки. /api/** — HTTP Basic. Страницы — форма и сессия.](../illustrations/08-web-pages/8-dve-tsepochki-bezopasnosti-v-odnom-prilozhenii.svg)
+
 Да, объявив несколько бинов `SecurityFilterChain`. Каждой цепочке задают `securityMatcher` (например, `/api/**`) и порядок через `@Order`; запрос обрабатывает первая подходящая цепочка. В «Полке» API работает на HTTP Basic без сессий, страницы — на форме входа с сессией и CSRF.
 </details>
 
 <details><summary>10. Достаточно ли спрятать кнопку от пользователя без прав?</summary>
+
+![Шаблон — учитывает роль для кнопки. Сервер — проверяет право на запрос.](../illustrations/08-web-pages/10-pokazat-ili-spryatat-knopku-eshche-ne-bezopasnost.svg)
 
 Нет. Скрытие элементов в шаблоне (`sec:authorize`) — только удобство интерфейса: адрес всё равно можно набрать вручную или отправить запрос в обход страницы. Настоящая защита — проверки на сервере: правила в `SecurityFilterChain` (`/admin/** → hasRole("ADMIN")`) и проверки в сервисах.
 </details>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="192" viewBox="0 0 840 192" role="img" aria-labelledby="title desc">
+  <title id="title">7. Удалённый репозиторий: clone, push, pull, fetch</title>
+  <desc id="desc">clone — первая локальная копия. fetch — обновить сведения об origin. pull — получить и объединить. push — отправить коммиты.</desc>
+  <rect x="0.5" y="0.5" width="839" height="191" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="12" y="10" width="325" height="41" rx="5" fill="#deeee5" stroke="none" />
+  <g transform="translate(22 19.5) scale(0.71875)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7 2h12l7 7v21H7zm12 0v8h7M11 16h10m-10 5h8" />
+  </g>
+  <text x="57" y="37.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">clone</text>
+  <text x="359" y="37.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">первая локальная копия</text>
+  <path d="M351 52 H824" stroke="#d8dfd5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="12" y="53" width="325" height="41" rx="5" fill="#dcebf6" stroke="none" />
+  <g transform="translate(22 62.5) scale(0.71875)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="8" cy="6" r="3" />
+    <circle cx="8" cy="26" r="3" />
+    <circle cx="25" cy="9" r="3" />
+    <path d="M8 9v14m0-4c12 0 17-2 17-7" />
+  </g>
+  <text x="57" y="80.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">fetch</text>
+  <text x="359" y="80.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">обновить сведения об origin</text>
+  <path d="M351 95 H824" stroke="#d8dfd5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="12" y="96" width="325" height="41" rx="5" fill="#ffe6bb" stroke="none" />
+  <g transform="translate(22 105.5) scale(0.71875)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="8" cy="6" r="3" />
+    <circle cx="8" cy="26" r="3" />
+    <circle cx="25" cy="9" r="3" />
+    <path d="M8 9v14m0-4c12 0 17-2 17-7" />
+  </g>
+  <text x="57" y="123.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">pull</text>
+  <text x="359" y="123.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">получить и объединить</text>
+  <path d="M351 138 H824" stroke="#d8dfd5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="12" y="139" width="325" height="41" rx="5" fill="#f4dfdf" stroke="none" />
+  <g transform="translate(22 148.5) scale(0.71875)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="8" cy="6" r="3" />
+    <circle cx="8" cy="26" r="3" />
+    <circle cx="25" cy="9" r="3" />
+    <path d="M8 9v14m0-4c12 0 17-2 17-7" />
+  </g>
+  <text x="57" y="166.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">push</text>
+  <text x="359" y="166.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">отправить коммиты</text>
+</svg>

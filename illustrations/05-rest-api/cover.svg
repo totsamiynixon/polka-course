@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="214" viewBox="0 0 840 214" role="img" aria-labelledby="title desc">
+  <title id="title">Как «Полка» выдаёт книгу</title>
+  <desc id="desc">Как «Полка» выдаёт книгу. От запроса читателя до записи о выдаче</desc>
+  <rect x="0.5" y="0.5" width="839" height="213" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="0.5" y="0.5" width="839" height="213" rx="12" fill="#193d37" stroke="none" />
+  <text x="32" y="48" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="650" text-anchor="start">Как «Полка» выдаёт</text>
+  <text x="32" y="94" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="650" text-anchor="start">книгу</text>
+  <text x="32" y="149" fill="#ceeadc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">От запроса читателя до записи о</text>
+  <text x="32" y="179" fill="#ceeadc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">выдаче</text>
+  <path d="M474 129 Q610 3 747 119" stroke="#739c89" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="510" cy="113" r="45" fill="none" stroke="#52796c" stroke-width="1" />
+  <circle cx="510" cy="113" r="35" fill="#deeee5" stroke="none" stroke-width="1" />
+  <g transform="translate(489 92) scale(1.3125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="16" cy="9" r="6" />
+    <path d="M4 28v-3c0-11 24-11 24 0v3z" />
+  </g>
+  <text x="510" y="176" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Запрос</text>
+  <circle cx="640" cy="73" r="45" fill="none" stroke="#52796c" stroke-width="1" />
+  <circle cx="640" cy="73" r="35" fill="#dcebf6" stroke="none" stroke-width="1" />
+  <g transform="translate(619 52) scale(1.3125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="3" y="4" width="26" height="10" rx="2" />
+    <rect x="3" y="18" width="26" height="10" rx="2" />
+    <path d="M7 9h1m5 0h10M7 23h1m5 0h10" />
+  </g>
+  <text x="640" y="136" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Сервис</text>
+  <circle cx="764" cy="113" r="45" fill="none" stroke="#52796c" stroke-width="1" />
+  <circle cx="764" cy="113" r="35" fill="#ffe6bb" stroke="none" stroke-width="1" />
+  <g transform="translate(743 92) scale(1.3125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 6q6-2 13 2 7-4 13-2v20q-7-2-13 2-7-4-13-2zM16 8v20M6 11l6 1M20 12l5-1" />
+  </g>
+  <text x="764" y="176" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Выдача</text>
+</svg>

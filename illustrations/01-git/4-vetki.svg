@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="174" viewBox="0 0 840 174" role="img" aria-labelledby="title desc">
+  <title id="title">4. Ветки</title>
+  <desc id="desc">После общего коммита A ветка main продвинулась до B. В отдельной ветке урока появились C и D. HEAD указывает на ветку урока.</desc>
+  <rect x="0.5" y="0.5" width="839" height="173" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <text x="22" y="61" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">main</text>
+  <text x="22" y="129" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">ветка урока</text>
+  <path d="M203 55H734" stroke="#17685c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M280 55C335 55 325 124 389 124H726" stroke="#427498" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="280" cy="55" r="18" fill="#faf9f2" stroke="#193634" stroke-width="2" />
+  <text x="280" y="62" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="650" text-anchor="middle">A</text>
+  <circle cx="550" cy="55" r="18" fill="#faf9f2" stroke="#193634" stroke-width="2" />
+  <text x="550" y="62" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="650" text-anchor="middle">B</text>
+  <circle cx="455" cy="124" r="18" fill="#faf9f2" stroke="#193634" stroke-width="2" />
+  <text x="455" y="131" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="650" text-anchor="middle">C</text>
+  <circle cx="609" cy="124" r="18" fill="#faf9f2" stroke="#193634" stroke-width="2" />
+  <text x="609" y="131" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="650" text-anchor="middle">D</text>
+  <path d="M737 146l-12-15" stroke="#17685c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="741" y="155" fill="#17685c" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="650" text-anchor="start">HEAD</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="191" viewBox="0 0 840 191" role="img" aria-labelledby="title desc">
+  <title id="title">1. Как браузер разговаривает с сервером: HTTP</title>
+  <desc id="desc">HTTP-клиент и Spring MVC. GET /hello?name=Анна → 200 OK · текст приветствия.</desc>
+  <rect x="0.5" y="0.5" width="839" height="190" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="31" y="12" width="176" height="42" rx="8" fill="#deeee5" stroke="none" />
+  <text x="119" y="40" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="650" text-anchor="middle">HTTP-клиент</text>
+  <path d="M119 57V181" stroke="#aebfb4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="634" y="12" width="176" height="42" rx="8" fill="#dcebf6" stroke="none" />
+  <text x="722" y="40" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="650" text-anchor="middle">Spring MVC</text>
+  <path d="M722 57V181" stroke="#aebfb4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="420" y="87" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">GET /hello?name=Анна</text>
+  <path d="M119 95 H722" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M713 90 l9 5 -9 5" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="420" y="138" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">200 OK · текст приветствия</text>
+  <path d="M119 146 H722" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M128 141 l-9 5 9 5" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

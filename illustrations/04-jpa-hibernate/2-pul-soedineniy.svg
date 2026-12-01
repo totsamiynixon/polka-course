@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="134" viewBox="0 0 840 134" role="img" aria-labelledby="title desc">
+  <title id="title">2. Пул соединений</title>
+  <desc id="desc">Приложение — просит соединение → Пул — выдаёт свободное → close() — возврат в пул.</desc>
+  <rect x="0.5" y="0.5" width="839" height="133" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="14" y="12" width="248" height="110" rx="8" fill="#ffffff" stroke="#aebfb4" />
+  <g transform="translate(27 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m9 9-7 7 7 7m14-14 7 7-7 7m-5-18-5 22" />
+  </g>
+  <text x="27" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Приложение</text>
+  <text x="27" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">просит соединение</text>
+  <path d="M267 67 L291 67" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M285 63 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="296" y="12" width="248" height="110" rx="8" fill="#ffffff" stroke="#aebfb4" />
+  <g transform="translate(309 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m16 3 14 7-14 7-14-7zm-14 14 14 7 14-7M2 24l14 7 14-7" />
+  </g>
+  <text x="309" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Пул</text>
+  <text x="309" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">выдаёт свободное</text>
+  <path d="M549 67 L573 67" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M567 63 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="578" y="12" width="248" height="110" rx="8" fill="#deeee5" stroke="#aebfb4" />
+  <g transform="translate(591 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="16" cy="7" rx="11" ry="4" />
+    <path d="M5 7v17c0 5 22 5 22 0V7M5 15c0 5 22 5 22 0" />
+  </g>
+  <text x="591" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">close()</text>
+  <text x="591" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">возврат в пул</text>
+</svg>

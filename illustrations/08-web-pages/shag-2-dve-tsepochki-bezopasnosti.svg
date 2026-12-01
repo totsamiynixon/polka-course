@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="106" viewBox="0 0 840 106" role="img" aria-labelledby="title desc">
+  <title id="title">Шаг 2. Две цепочки безопасности</title>
+  <desc id="desc">/api/** — первая цепочка, Basic. Другие пути — вторая цепочка, formLogin.</desc>
+  <rect x="0.5" y="0.5" width="839" height="105" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="12" y="10" width="325" height="41" rx="5" fill="#deeee5" stroke="none" />
+  <g transform="translate(22 19.5) scale(0.71875)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="3" y="4" width="26" height="10" rx="2" />
+    <rect x="3" y="18" width="26" height="10" rx="2" />
+    <path d="M7 9h1m5 0h10M7 23h1m5 0h10" />
+  </g>
+  <text x="57" y="37.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">/api/**</text>
+  <text x="359" y="37.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">первая цепочка, Basic</text>
+  <path d="M351 52 H824" stroke="#d8dfd5" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="12" y="53" width="325" height="41" rx="5" fill="#dcebf6" stroke="none" />
+  <g transform="translate(22 62.5) scale(0.71875)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m16 3 14 7-14 7-14-7zm-14 14 14 7 14-7M2 24l14 7 14-7" />
+  </g>
+  <text x="57" y="80.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">Другие пути</text>
+  <text x="359" y="80.5" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">вторая цепочка, formLogin</text>
+</svg>

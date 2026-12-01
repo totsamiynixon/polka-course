@@ -1,11 +1,15 @@
 # Урок 04. JDBC, JPA, Hibernate и Flyway
 
+![От Java-объекта до строки в базе. Hibernate переводит операции с сущностями в SQL.](../illustrations/04-jpa-hibernate/cover.svg)
+
 > **Зачем для собеседования:** «Spring/Hibernate, SQL, JDBC» стоят в требованиях почти каждой вакансии. Проблема N+1, LAZY и EAGER, жизненный цикл сущности, SQL-инъекции, миграции — одни из самых частых вопросов у джунов.
 > **Время:** 3–4 часа.
 > **Готовый код урока:** [code/](code/)
 > **Обозначения:** ⌨️ — набери руками (тренируем память) · 📋 — можно скопировать (служебный код)
 
 ## Что сделаем
+
+![Flyway — создаёт схему → Hibernate — сверяет отображение → Репозиторий — читает сущности.](../illustrations/04-jpa-hibernate/chto-sdelaem.svg)
 
 - Подключим приложение к базе PostgreSQL из урока 02.
 - Настроим Flyway: он сам создаст таблицы и заполнит их данными.
@@ -17,9 +21,13 @@
 
 ## Часть 1. Теория
 
+![Java — объекты предметной области → Hibernate — формирует SQL → PostgreSQL — хранит строки.](../illustrations/04-jpa-hibernate/chast-1-teoriya.svg)
+
 > Около часа чтения. Это самая «вопросная» тема курса — читай внимательно, лучше с перерывом.
 
 ### 1. JDBC — как Java разговаривает с базой
+
+![Connection — соединение с БД → PreparedStatement — запрос с параметрами → ResultSet — строки результата.](../illustrations/04-jpa-hibernate/1-jdbc-kak-java-razgovarivaet-s-bazoy.svg)
 
 База данных — отдельная программа. Чтобы Java-приложение могло отправить ей SQL-запрос и получить ответ, нужен «переводчик». Эту роль выполняет **JDBC** (Java Database Connectivity) — стандартный набор интерфейсов Java для работы с реляционными базами.
 
@@ -56,6 +64,8 @@ try (Connection connection = dataSource.getConnection();              // 1
 
 ### 2. Пул соединений
 
+![Приложение — просит соединение → Пул — выдаёт свободное → close() — возврат в пул.](../illustrations/04-jpa-hibernate/2-pul-soedineniy.svg)
+
 Открыть новое соединение с базой — долгая операция: сетевое «рукопожатие», проверка пароля, выделение памяти на стороне базы. Это десятки миллисекунд, а сам запрос часто выполняется за одну. Открывать соединение на каждый запрос — всё равно что вызывать такси, ехать сто метров и отпускать машину.
 
 Поэтому приложение держит **пул соединений** — несколько заранее открытых соединений, как такси, дежурящих у подъезда. Нужен запрос — берёшь свободное соединение из пула, выполняешь, **возвращаешь обратно**. Метод `connection.close()` в этом случае не рвёт соединение, а возвращает его в пул.
@@ -63,6 +73,8 @@ try (Connection connection = dataSource.getConnection();              // 1
 В Spring Boot пул — это библиотека **HikariCP**, и создаётся он сам. Строчка `HikariPool-1 - Start completed.` в логе при запуске — это он. В коде пул прячется за интерфейсом **`DataSource`** («источник соединений»): мы просим у него соединение и не думаем, откуда оно взялось.
 
 ### 3. SQL-инъекция и почему нужен PreparedStatement
+
+![SQL с параметром — структура запроса задана → Привязка значения — данные переданы отдельно → База — сравнивает значение.](../illustrations/04-jpa-hibernate/3-sql-in-ektsiya-i-pochemu-nuzhen-preparedstatement.svg)
 
 Представь форму входа: пользователь вводит email, а мы ищем его в базе. Самый «очевидный» способ — склеить SQL из строк:
 
@@ -85,6 +97,8 @@ SELECT * FROM users WHERE email = '' OR '1'='1'
 **Правило на всю жизнь:** никогда не склеивай SQL с данными, пришедшими снаружи. Параметры — только через `?` в JDBC или через `:имя` в JPQL и JdbcClient.
 
 ### 4. ORM, JPA, Hibernate, Spring Data JPA
+
+![JPA — контракт ORM. Hibernate — реализует контракт. Spring Data JPA — создаёт репозитории.](../illustrations/04-jpa-hibernate/4-orm-jpa-hibernate-spring-data-jpa.svg)
 
 Мы пишем на Java и думаем объектами: у книги есть название, у выдачи — читатель и книга. А база хранит таблицы и номера. Постоянно переводить одно в другое вручную (как в шаге 5 про JDBC) скучно, долго и чревато ошибками.
 
@@ -113,6 +127,8 @@ JDBC → драйвер PostgreSQL → база данных
 Зачем нужен стандарт, если все и так используют Hibernate? Код, написанный на аннотациях JPA, не привязан к Hibernate: теоретически реализацию можно поменять (например, на EclipseLink), не переписывая сущности. На практике почти всегда Hibernate.
 
 ### 5. Сущность: Java-класс, который связан с таблицей
+
+![Book — класс с @Entity. books — таблица в БД. @Id — поле первичного ключа.](../illustrations/04-jpa-hibernate/5-sushchnost-java-klass-kotoryy-svyazan-s-tablitsey.svg)
 
 **Сущность** (entity) — класс, объекты которого Hibernate умеет сохранять в таблицу и загружать из неё. Один объект — одна строка. Разберём на выдаче:
 
@@ -148,6 +164,8 @@ public class Loan {
 
 ### 6. Связи между сущностями и ленивая загрузка
 
+![Loan — загружена выдача → Ссылка на Book — ленивый объект → Чтение названия — догрузка при необходимости.](../illustrations/04-jpa-hibernate/6-svyazi-mezhdu-sushchnostyami-i-lenivaya-zagruzka.svg)
+
 Какие бывают связи:
 
 | Аннотация | Пример | Загрузка по умолчанию |
@@ -167,6 +185,8 @@ public class Loan {
 Хорошая практика — **ставить LAZY везде**, а там, где связь реально нужна, загружать её явно (`join fetch`, о нём ниже). EAGER незаметно подтягивает лишние данные во все запросы, даже когда они не нужны. Поэтому в «Полке» мы пишем `@ManyToOne(fetch = FetchType.LAZY)` явно: по умолчанию там EAGER.
 
 ### 7. Persistence context: Hibernate ведёт «блокнот» объектов
+
+![Загрузка — объект в контексте → Правка поля — Hibernate видит изменение → Flush — SQL UPDATE.](../illustrations/04-jpa-hibernate/7-persistence-context-hibernate-vedet-bloknot-ob-ektov.svg)
 
 Внутри одной транзакции у Hibernate есть **persistence context** (контекст постоянства). Представь его как блокнот: Hibernate записывает туда каждый объект, который загрузил из базы или сохранил, и следит за ним до конца транзакции.
 
@@ -195,6 +215,8 @@ public void returnBook(Long loanId) {
 
 ### 8. Проблема N+1
 
+![В песочнице урока обход выдач с ленивыми связями выполняет 10 запросов. JOIN FETCH загружает те же данные одним запросом.](../illustrations/04-jpa-hibernate/8-problema-n-1.svg)
+
 Самый частый вопрос про Hibernate на собеседованиях. Берём все выдачи и для каждой печатаем имя читателя и название книги:
 
 ```java
@@ -222,6 +244,8 @@ for (Loan loan : all) {
 
 ### 9. LazyInitializationException и настройка open-in-view
 
+![Сессия закрыта — выдача покинула контекст → Ленивая связь — данных ещё нет → Исключение — загрузить их уже нельзя.](../illustrations/04-jpa-hibernate/9-lazyinitializationexception-i-nastroyka-open-in-view.svg)
+
 Помнишь «коробку» ленивой связи? Открыть её можно только пока транзакция жива: Hibernate ходит за содержимым через открытое соединение. Если транзакция уже закончилась, а ты обращаешься к ленивой связи, получишь:
 
 ```
@@ -233,6 +257,8 @@ org.hibernate.LazyInitializationException: Could not initialize proxy [dev.polka
 В Spring Boot есть настройка `spring.jpa.open-in-view`, по умолчанию она **включена**. Она держит соединение с базой открытым до конца обработки HTTP-запроса, поэтому ленивые связи «магически» загружаются даже в контроллере и при формировании ответа. Звучит удобно, но так прячутся проблемы N+1, а соединения заняты дольше, чем нужно. При нагрузке это приводит к нехватке соединений в пуле. Поэтому мы её **выключаем**: `open-in-view: false`. Все данные загружаем явно в сервисе.
 
 ### 10. Репозитории Spring Data JPA
+
+![Интерфейс — JpaRepository → Spring Data — реализация при старте → Метод — поиск книги по id.](../illustrations/04-jpa-hibernate/10-repozitorii-spring-data-jpa.svg)
 
 Как с помощью Spring Data получить данные из базы? Пишем **интерфейс**, наследуем его от `JpaRepository<Сущность, ТипId>` — и всё:
 
@@ -277,6 +303,8 @@ Page<BookAvailability> search(@Param("query") String query, Pageable pageable);
 
 ### 11. Когда что использовать
 
+![JPA — операции с сущностями. JDBC — точный контроль SQL. Проекция — нужные поля отчёта.](../illustrations/04-jpa-hibernate/11-kogda-chto-ispol-zovat.svg)
+
 | Инструмент | Когда |
 |---|---|
 | **Spring Data JPA** (методы репозитория) | Обычная работа с сущностями: найти, сохранить, изменить |
@@ -285,6 +313,8 @@ Page<BookAvailability> search(@Param("query") String query, Pageable pageable);
 | **Чистый JDBC** | Руками почти никогда. Но нужно понимать, что всё остальное работает поверх него |
 
 ### 12. Миграции и Flyway
+
+![V1 — создание схемы → V2 — начальные записи → История Flyway — версии и контрольные суммы.](../illustrations/04-jpa-hibernate/12-migratsii-i-flyway.svg)
 
 Представь: ты добавила в таблицу книг колонку `isbn` у себя на ноутбуке, руками через DBeaver. Коллега забрал твой код — а у него колонки нет, приложение падает. На сервере её тоже нет. Через месяц никто не помнит, какие изменения в каком порядке делали в базе и на каком сервере что уже применено.
 
@@ -320,6 +350,8 @@ src/main/resources/db/migration/
 
 ### 13. Flyway или Liquibase
 
+![Flyway — версии SQL-файлов. Liquibase — наборы изменений в changelog.](../illustrations/04-jpa-hibernate/13-flyway-ili-liquibase.svg)
+
 Liquibase встречается в вакансиях так же часто, как Flyway. Задача у них одна — версионированные изменения схемы, а подход разный:
 
 | | Flyway | Liquibase |
@@ -350,14 +382,20 @@ databaseChangeLog:
 
 ## Часть 2. Практика
 
+![Подключение — приложение видит БД → Миграции — появились таблицы → Песочницы — сравниваем SQL и JPA.](../illustrations/04-jpa-hibernate/chast-2-praktika.svg)
+
 ### Шаг 0. Ветка под урок
 
+![main — перейти в основную ветку → git pull — забрать изменения → lesson-04-jpa — создать ветку урока.](../illustrations/04-jpa-hibernate/shag-0-vetka-pod-urok.svg)
+
 ```bash
-git switch main && git pull
-git switch -c lesson-04-jpa
+git switch main && git pull  # перейти на main и при успехе забрать изменения с GitHub
+git switch -c lesson-04-jpa  # создать от main ветку этого урока и перейти в неё
 ```
 
 ### Шаг 1. Зависимости
+
+![JDBC-драйвер — подключение. Data JPA — работа с сущностями. Flyway — версионирование схемы.](../illustrations/04-jpa-hibernate/shag-1-zavisimosti.svg)
 
 Добавь в `pom.xml` внутрь блока `<dependencies>` четыре зависимости. 📋 **Можно скопировать** ([готовый pom](code/pom.xml)):
 
@@ -390,6 +428,8 @@ git switch -c lesson-04-jpa
 
 ### Шаг 2. Чистая база для Flyway
 
+![База для урока — пустая схема → Старт приложения — Flyway выполняет V1 → Таблицы — готовы к заполнению.](../illustrations/04-jpa-hibernate/shag-2-chistaya-baza-dlya-flyway.svg)
+
 В базе остались таблицы из урока 02, которые мы создали руками. Если запустить Flyway поверх них, приложение упадёт с такой ошибкой:
 
 ```
@@ -407,6 +447,8 @@ docker compose up -d        # запустить заново — база пу�
 > Без Docker: в pgAdmin удали базу `polka` (правый клик → Delete) и создай заново второй командой из `00-create-database.sql`.
 
 ### Шаг 3. Настройки подключения
+
+![datasource.url — куда подключаться. ddl-auto — validate. open-in-view — false.](../illustrations/04-jpa-hibernate/shag-3-nastroyki-podklyucheniya.svg)
 
 Замени содержимое `src/main/resources/application.yml`. 📋 **Можно скопировать** ([готовый файл](code/src/main/resources/application.yml)), но прочитай комментарии: про `ddl-auto` и `open-in-view` спрашивают.
 
@@ -445,6 +487,8 @@ polka:
 
 ### Шаг 4. Миграции
 
+![V1__init.sql — создать таблицы → V2__seed.sql — добавить данные → Повторный запуск — версии уже применены.](../illustrations/04-jpa-hibernate/shag-4-migratsii.svg)
+
 Создай папку `src/main/resources/db/migration` и два файла. 📋 **Можно скопировать**: схему ты уже набирала руками в уроке 02.
 
 - `V1__init.sql` — схема из `sql/01-schema.sql` урока 02, **без строк `DROP TABLE`**: Flyway выполняет миграцию один раз, удалять ещё нечего. [Готовый файл](code/src/main/resources/db/migration/V1__init.sql).
@@ -452,7 +496,23 @@ polka:
 
 Проверь имена: `V1__init.sql` — буква `V`, цифра, **два** подчёркивания.
 
+**Сверка рабочего дерева после шага 4** · ветка `lesson-04-jpa`
+
+```text
+polka/
+├── pom.xml                                              шаг 1 · зависимости
+└── src/main/resources/
+    ├── application.yml                                  шаг 3 · подключение
+    └── db/migration/
+        ├── V1__init.sql                                 шаг 4
+        └── V2__seed.sql                                 шаг 4
+```
+
+В корневой `sql/` лежат упражнения урока 02. Flyway читает миграции из `src/main/resources/db/migration/`. На шаге 2 пересоздаётся база, расположение файлов проекта сохраняется.
+
 ### Шаг 5. Сущности
+
+![User — читатель. Loan — ссылки на User и Book. Book — издание.](../illustrations/04-jpa-hibernate/shag-5-sushchnosti.svg)
 
 Создай пакет `dev.polka.domain` и четыре класса ([готовые файлы](code/src/main/java/dev/polka/domain)).
 
@@ -585,6 +645,8 @@ public class Loan {
 
 ### Шаг 6. Репозитории
 
+![BookRepository — контракт → Spring Data — создаёт реализацию → findById — Optional с результатом.](../illustrations/04-jpa-hibernate/shag-6-repozitorii.svg)
+
 Создай пакет `dev.polka.repository` ([готовые файлы](code/src/main/java/dev/polka/repository)).
 
 ⌨️ **Набери руками** `UserRepository` и `LoanRepository`. В них три способа писать запросы, их спрашивают:
@@ -671,6 +733,8 @@ public interface BookRepository extends JpaRepository<Book, Long> {
 
 ### Шаг 7. Песочница на чистом JDBC
 
+![DataSource — получить соединение → Параметр — привязать к запросу → ResultSet — прочитать найденные строки.](../illustrations/04-jpa-hibernate/shag-7-pesochnitsa-na-chistom-jdbc.svg)
+
 Нам пока негде вызвать репозитории: контроллеров для них ещё нет. Поэтому сделаем «песочницы» — классы, которые выполнятся один раз при старте приложения и напечатают результат в лог.
 
 Создай пакет `dev.polka.playground` и класс [`JdbcPlayground`](code/src/main/java/dev/polka/playground/JdbcPlayground.java). Он реализует интерфейс **`CommandLineRunner`**: Spring вызовет его метод `run` сразу после запуска приложения.
@@ -741,6 +805,8 @@ Successfully applied 2 migrations to schema "public", now at version v2
 
 ### Шаг 8. Песочница на JPA и проблема N+1
 
+![findAll — выдачи без деталей. Обход связей — сосчитать SELECT. join fetch — сверить число запросов.](../illustrations/04-jpa-hibernate/shag-8-pesochnitsa-na-jpa-i-problema-n-1.svg)
+
 Создай [`JpaPlayground`](code/src/main/java/dev/polka/playground/JpaPlayground.java). 📋 **Можно скопировать** — это временный код для экспериментов, в уроке 05 мы его удалим. Песочница делает похожие вещи через репозитории и специально устраивает N+1.
 
 Обрати внимание на аннотацию `@Transactional(readOnly = true)` над методом `run`: весь метод выполняется в одной транзакции «только для чтения». Без неё ленивые связи загрузить не получится — это мы проверим в эксперименте. Подробно про `@Transactional` — в уроке 05.
@@ -771,7 +837,31 @@ Successfully applied 2 migrations to schema "public", now at version v2
 
 Открой DBeaver и посмотри таблицу `flyway_schema_history`: там две строки, по одной на каждую применённую миграцию, с датой, временем выполнения и контрольной суммой.
 
+**Сверка рабочего дерева после шага 8** · ветка `lesson-04-jpa`
+
+```text
+polka/
+└── src/main/java/dev/polka/
+    ├── domain/
+    │   ├── Book.java                                    шаг 5
+    │   ├── User.java                                    шаг 5
+    │   ├── Loan.java                                    шаг 5
+    │   └── Role.java                                    шаг 5
+    ├── repository/
+    │   ├── BookRepository.java                          шаг 6
+    │   ├── LoanRepository.java                          шаг 6
+    │   ├── UserRepository.java                          шаг 6
+    │   └── BookAvailability.java                        шаг 6
+    └── playground/
+        ├── JdbcPlayground.java                          шаг 7
+        └── JpaPlayground.java                           шаг 8
+```
+
+Рядом с этими пакетами пока есть `hello/` из урока 03. После каждого эксперимента шага 9 восстанови рабочий вариант файла.
+
 ### Шаг 9. Три эксперимента, которые спрашивают на собеседовании
+
+![Ленивая связь — закрытая сессия. Ошибка validate — поле расходится со схемой. Ошибка Flyway — изменён старый файл.](../illustrations/04-jpa-hibernate/shag-9-tri-eksperimenta-kotorye-sprashivayut-na-sobesedovanii.svg)
 
 После каждого эксперимента возвращай код как было.
 
@@ -804,6 +894,8 @@ Flyway пересчитал отпечаток файла, увидел, что 
 
 ## Проверь себя
 
+![Flyway — две миграции. Hibernate — схема совпала. JOIN FETCH — один SELECT.](../illustrations/04-jpa-hibernate/prover-sebya.svg)
+
 - [ ] При старте Flyway применяет 2 миграции, Hibernate не ругается на схему.
 - [ ] В логе видно, что склейка строк нашла 5 пользователей, а `PreparedStatement` — 0.
 - [ ] Ты посчитала запросы при N+1 (10) и с `join fetch` (1) и можешь объяснить разницу.
@@ -811,9 +903,13 @@ Flyway пересчитал отпечаток файла, увидел, что 
 
 ## Сверься с готовым кодом
 
+![Симптом — найти шаг урока → Папка code — открыть файл из этого шага → Сравнение — проверить разницу в поведении.](../illustrations/shared/sver-sya-s-gotovym-kodom.svg)
+
 [code/](code/) — полностью рабочий проект урока. Сравнить со своим в IDEA: выдели свою папку `src` и `04-jpa-hibernate/code/src` → **Compare Directories** (`Ctrl+D`).
 
 ## Частые ошибки
+
+![Connection refused — проверь базу. Missing column — сверь @Column и SQL. Checksum mismatch — сверь миграцию.](../illustrations/04-jpa-hibernate/chastye-oshibki.svg)
 
 | Симптом | Причина | Что делать |
 |---|---|---|
@@ -827,15 +923,20 @@ Flyway пересчитал отпечаток файла, увидел, что 
 
 ## Сохрани работу
 
+![Ветка урока — сохранить коммиты → Pull request — проверить и слить → Локальная main — забрать изменения.](../illustrations/shared/sokhrani-rabotu.svg)
+
 ```bash
-git add .
+git add .  # подготовить изменения в корне проекта и его подпапках
+# Сохранить подготовленные правки в локальной истории с сообщением после -m.
 git commit -m "Подключила PostgreSQL: миграции Flyway, сущности JPA, репозитории; разобрала N+1 и SQL-инъекции"
-git push -u origin lesson-04-jpa
+git push -u origin lesson-04-jpa  # отправить ветку на GitHub и связать её с удалённой веткой
 ```
 
 Открой pull request и слей его в `main`. Запиши в `NOTES.md` по три строки про JDBC, Hibernate, Spring Data JPA и Flyway.
 
 ## Как рассказать на собеседовании
+
+![Симптом — много SELECT в логе → Причина — догрузка связей → Исправление — запрос с JOIN FETCH.](../illustrations/04-jpa-hibernate/kak-rasskazat-na-sobesedovanii.svg)
 
 > «Для работы с базой использую Spring Data JPA с Hibernate. Схемой управляет Flyway: версионированные SQL-миграции лежат в Git вместе с кодом, а Hibernate только сверяет сущности с таблицами (`ddl-auto: validate`). Все связи ленивые. На своём проекте я поймала проблему N+1: на восьми выдачах уходило десять запросов. Исправила через `join fetch` — стал один. Сложный отчёт по свободным экземплярам написала нативным SQL в `@Query`. Ещё разобралась, как работает чистый JDBC и что такое SQL-инъекция. Поэтому параметры в запросы передаю только через `PreparedStatement` или именованные параметры.»
 
@@ -845,52 +946,74 @@ git push -u origin lesson-04-jpa
 
 ## Топ-10 вопросов с собеседований
 
+![JDBC — выполняет SQL. ORM — связывает классы с БД. Flyway — ведёт историю схемы.](../illustrations/04-jpa-hibernate/top-10-voprosov-s-sobesedovaniy.svg)
+
 <details><summary>1. Что такое JDBC и из каких шагов состоит работа с ним?</summary>
+
+![Connection — соединение с БД → PreparedStatement — запрос с параметрами → ResultSet — строки результата.](../illustrations/04-jpa-hibernate/1-jdbc-kak-java-razgovarivaet-s-bazoy.svg)
 
 Стандартный API Java для работы с реляционными базами через драйвер конкретной СУБД. Шаги: получить `Connection` (обычно из пула через `DataSource`), создать `PreparedStatement`, подставить параметры, выполнить (`executeQuery` / `executeUpdate`), пройти по `ResultSet`, закрыть ресурсы (try-with-resources).
 </details>
 
 <details><summary>2. Чем Statement отличается от PreparedStatement? Что такое SQL-инъекция?</summary>
 
+![SQL с параметром — структура запроса задана → Привязка значения — данные переданы отдельно → База — сравнивает значение.](../illustrations/04-jpa-hibernate/3-sql-in-ektsiya-i-pochemu-nuzhen-preparedstatement.svg)
+
 SQL-инъекция — когда данные пользователя, склеенные со строкой запроса, становятся частью SQL: `' OR '1'='1` возвращает всех пользователей. `PreparedStatement` передаёт параметры отдельно от текста запроса, поэтому они всегда остаются значениями. Плюс база может переиспользовать план запроса.
 </details>
 
 <details><summary>3. Чем отличаются JPA, Hibernate и Spring Data JPA?</summary>
+
+![JPA — контракт ORM. Hibernate — реализует контракт. Spring Data JPA — создаёт репозитории.](../illustrations/04-jpa-hibernate/4-orm-jpa-hibernate-spring-data-jpa.svg)
 
 JPA — спецификация: интерфейсы и аннотации (`@Entity`, `EntityManager`). Hibernate — самая популярная реализация JPA, которая генерирует SQL. Spring Data JPA — надстройка над JPA: репозитории-интерфейсы, реализацию которых Spring создаёт сам, методы по имени, `@Query`, постраничный вывод.
 </details>
 
 <details><summary>4. Что такое сущность и какие к ней требования?</summary>
 
+![Book — класс с @Entity. books — таблица в БД. @Id — поле первичного ключа.](../illustrations/04-jpa-hibernate/5-sushchnost-java-klass-kotoryy-svyazan-s-tablitsey.svg)
+
 Класс, связанный с таблицей (`@Entity`), у которого есть поле-идентификатор (`@Id`). Нужен конструктор без параметров (может быть `protected`), класс и его методы не должны быть `final`: Hibernate создаёт наследников-прокси для ленивой загрузки.
 </details>
 
 <details><summary>5. Какие состояния бывают у сущности? Что такое dirty checking?</summary>
+
+![Новый объект — transient → В контексте — managed → Вне контекста — detached.](../illustrations/04-jpa-hibernate/otvet-5-kakie-sostoyaniya-byvayut-u-sushchnosti-chto-takoe-dirty-checking.svg)
 
 Transient (новая, база о ней не знает), managed (в persistence context, изменения отслеживаются), detached (контекст закрыт), removed (помечена на удаление). Dirty checking — Hibernate при коммите сам находит изменённые managed-сущности и делает `UPDATE`, вызывать `save()` не нужно.
 </details>
 
 <details><summary>6. Чем LAZY отличается от EAGER? Что такое LazyInitializationException?</summary>
 
+![Loan — загружена выдача → Ссылка на Book — ленивый объект → Чтение названия — догрузка при необходимости.](../illustrations/04-jpa-hibernate/6-svyazi-mezhdu-sushchnostyami-i-lenivaya-zagruzka.svg)
+
 EAGER загружает связь сразу вместе с сущностью, LAZY — при первом обращении, через прокси. По умолчанию `@ManyToOne` и `@OneToOne` — EAGER, `@OneToMany` и `@ManyToMany` — LAZY. `LazyInitializationException` — обращение к ленивой связи после закрытия сессии (транзакции). Лечится загрузкой нужного внутри транзакции (`join fetch`, `@EntityGraph`).
 </details>
 
 <details><summary>7. Что такое проблема N+1 и как её решить?</summary>
+
+![В песочнице урока обход выдач с ленивыми связями выполняет 10 запросов. JOIN FETCH загружает те же данные одним запросом.](../illustrations/04-jpa-hibernate/8-problema-n-1.svg)
 
 Один запрос загружает N сущностей, а потом при обращении к ленивой связи каждой уходит ещё по запросу: итого N+1. Решения: `join fetch` в JPQL, `@EntityGraph`, выборка сразу в DTO или проекцию, пакетная загрузка (`default_batch_fetch_size`).
 </details>
 
 <details><summary>8. Как писать запросы в Spring Data JPA?</summary>
 
+![Имя метода — производный запрос. @Query — JPQL. nativeQuery — SQL конкретной базы.](../illustrations/04-jpa-hibernate/otvet-8-kak-pisat-zaprosy-v-spring-data-jpa.svg)
+
 Методы по имени (`findByEmail`, `countByUserIdAndReturnedAtIsNull`), `@Query` на JPQL (по сущностям и их полям), `@Query(nativeQuery = true)` на обычном SQL, спецификации и Criteria API для динамических фильтров. Результат можно получить в сущность, проекцию-интерфейс или DTO.
 </details>
 
 <details><summary>9. Зачем нужны миграции? Flyway или Liquibase? Какие бывают значения ddl-auto?</summary>
 
+![V1 — создание схемы → V2 — начальные записи → История Flyway — версии и контрольные суммы.](../illustrations/04-jpa-hibernate/12-migratsii-i-flyway.svg)
+
 Миграции — версионированные изменения схемы в Git, одинаково применяются на всех окружениях. Flyway — обычные SQL-файлы `V1__...sql`, история в `flyway_schema_history`, применённые файлы менять нельзя. Liquibase — changelog в XML/YAML/SQL и откат изменений. `ddl-auto`: `create`, `create-drop`, `update`, `validate`, `none`; вместе с миграциями ставят `validate`.
 </details>
 
 <details><summary>10. Зачем нужен пул соединений?</summary>
+
+![Приложение — просит соединение → Пул — выдаёт свободное → close() — возврат в пул.](../illustrations/04-jpa-hibernate/2-pul-soedineniy.svg)
 
 Открывать соединение с базой долго, поэтому приложение держит несколько открытых соединений и переиспользует их. В Spring Boot по умолчанию HikariCP. Размер пула ограничивает, сколько запросов к базе может выполняться одновременно.
 </details>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="134" viewBox="0 0 840 134" role="img" aria-labelledby="title desc">
+  <title id="title">Какие у вас ожидания по зарплате?</title>
+  <desc id="desc">Похожие вакансии — изучить диапазоны → Свои ожидания — сформулировать диапазон.</desc>
+  <rect x="0.5" y="0.5" width="839" height="133" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="14" y="12" width="389" height="110" rx="8" fill="#ffffff" stroke="#aebfb4" />
+  <g transform="translate(27 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="13" cy="13" r="9" />
+    <path d="m20 20 9 9" />
+  </g>
+  <text x="27" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Похожие вакансии</text>
+  <text x="27" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">изучить диапазоны</text>
+  <path d="M408 67 L432 67" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M426 63 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="437" y="12" width="389" height="110" rx="8" fill="#deeee5" stroke="#aebfb4" />
+  <g transform="translate(450 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 6q6-2 13 2 7-4 13-2v20q-7-2-13 2-7-4-13-2zM16 8v20M6 11l6 1M20 12l5-1" />
+  </g>
+  <text x="450" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Свои ожидания</text>
+  <text x="450" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">сформулировать диапазон</text>
+</svg>

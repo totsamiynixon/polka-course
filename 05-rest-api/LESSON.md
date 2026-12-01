@@ -1,11 +1,15 @@
 # Урок 05. Сервисы и REST API
 
+![Как «Полка» выдаёт книгу. От запроса читателя до записи о выдаче.](../illustrations/05-rest-api/cover.svg)
+
 > **Зачем для собеседования:** REST, HTTP-методы и коды ответов, слои приложения, `@Transactional`, DTO, валидация и обработка ошибок — стандартный набор вопросов на любом собеседовании по Spring. Здесь же отчёт на `JdbcClient` (JDBC есть в вакансиях), логи и сравнение REST с SOAP.
 > **Время:** 5–6 часов. Самый большой урок — можно разбить на два вечера: теория и шаги 1–7, потом шаги 8–15.
 > **Готовый код урока:** [code/](code/)
 > **Обозначения:** ⌨️ — набери руками (тренируем память) · 📋 — можно скопировать (служебный код)
 
 ## Что сделаем
+
+![Запрос читателя — взять книгу → LoanService — проверить правила → Ответ API — выдача или ошибка.](../illustrations/05-rest-api/chto-sdelaem.svg)
 
 - Разложим код по слоям: контроллеры, сервисы, репозитории.
 - Напишем все правила библиотеки в сервисах: выдача, возврат, лимиты.
@@ -22,9 +26,13 @@
 
 ## Часть 1. Теория
 
+![HTTP-слой — формат запроса → Сервис — правила библиотеки → Репозиторий — доступ к базе.](../illustrations/05-rest-api/chast-1-teoriya.svg)
+
 > Около часа чтения.
 
 ### 1. Слои приложения: кто за что отвечает
+
+![Контроллер — разбирает запрос → Сервис — проверяет условия → Репозиторий — читает и пишет.](../illustrations/05-rest-api/1-sloi-prilozheniya-kto-za-chto-otvechaet.svg)
 
 Посмотрим на ресторан. **Официант** принимает заказ у гостя и приносит блюдо, но сам не готовит. **Повар** готовит по рецептам и знает, что бифштекс не жарят без соли, но с гостями не разговаривает. **Кладовщик** выдаёт продукты со склада и не знает ничего ни о гостях, ни о рецептах. Каждый занят своим делом, поэтому ресторан работает.
 
@@ -58,6 +66,8 @@
 
 ### 2. Правила «Полки» и где они живут
 
+![Выдача — проверка в сервисе. Можно взять — есть экземпляр и лимит. Отказ — лимит или повтор книги.](../illustrations/05-rest-api/2-pravila-polki-i-gde-oni-zhivut.svg)
+
 Все правила библиотеки будут в двух сервисах:
 
 **`LoanService`** (выдачи):
@@ -74,6 +84,8 @@
 7. Книгу, которая у кого-то на руках, удалить нельзя. При удалении свободной книги удаляется и история её выдач.
 
 ### 3. Исключения как часть логики
+
+![Сервис — обнаружил нарушение → Исключение — указывает причину → Обработчик API — выбирает HTTP-статус.](../illustrations/05-rest-api/3-isklyucheniya-kak-chast-logiki.svg)
 
 Что должен сделать сервис, если правило нарушено? Вернуть `null`? Вернуть `false`? Плохие варианты: вызывающий код может забыть проверить результат, а из `false` непонятно, **какое** правило нарушено.
 
@@ -93,6 +105,8 @@
 Сервис бросает исключение и больше ни о чём не думает. Превращать его в HTTP-ответ будет отдельный класс — обработчик ошибок (раздел 10).
 
 ### 4. @Transactional: что делает и где подводные камни
+
+![Вызов через прокси — начать транзакцию → Сервис — проверки и запись → Завершение — commit либо rollback.](../illustrations/05-rest-api/4-transactional-chto-delaet-i-gde-podvodnye-kamni.svg)
 
 Выдача книги — это несколько операций с базой: найти читателя, найти книгу, посчитать его выдачи, посчитать выданные экземпляры, записать выдачу. Все они должны пройти **в одной транзакции**. Если что-то упадёт посередине, в базе не должно остаться «половины» выдачи. Вспомни ACID из урока 02.
 
@@ -138,6 +152,8 @@ public Loan borrow(Long userId, Long bookId) {
 
 ### 5. Часы как зависимость (Clock)
 
+![Clock в сервисе — источник времени. Рабочий запуск — системные часы. Тест — фиксированный момент.](../illustrations/05-rest-api/5-chasy-kak-zavisimost-clock.svg)
+
 В правилах есть время: «вернуть через 14 дней», «выдача просрочена». Если брать время через `LocalDateTime.now()`, как проверить в тесте, что срок — ровно 14 дней? Тест выполняется в неизвестный момент, «сейчас» всё время меняется.
 
 Решение — сделать часы **зависимостью**, как репозиторий. Создадим бин `java.time.Clock`, внедрим его в сервис и будем брать время так: `LocalDateTime.now(clock)`. В работающем приложении это обычные системные часы. А в тесте (урок 06) подставим **«замороженные» часы**, у которых всегда 1 октября 2026, 10:00, и проверим точную дату возврата: 15 октября, 10:00.
@@ -145,6 +161,8 @@ public Loan borrow(Long userId, Long bookId) {
 Это пример общего принципа: всё, что мешает тестировать (время, случайные числа, внешние сервисы), выносят в зависимости, чтобы в тесте их можно было подменить.
 
 ### 6. REST: как устроено API
+
+![GET /api/books — читать каталог. POST /api/loans — оформить выдачу.](../illustrations/05-rest-api/6-rest-kak-ustroeno-api.svg)
 
 **API** (Application Programming Interface) — набор «ручек», через которые программы общаются друг с другом. Наш бэкенд даёт API, а пользоваться им будут фронтенд, мобильное приложение, Postman, тесты.
 
@@ -176,6 +194,8 @@ public Loan borrow(Long userId, Long bookId) {
 
 ### 7. Коды ответов — какой когда
 
+![201 — ресурс создан. 404 — ресурс не найден. 409 — конфликт с текущим состоянием.](../illustrations/05-rest-api/7-kody-otvetov-kakoy-kogda.svg)
+
 | Код | Название | Когда | Пример в «Полке» |
 |---|---|---|---|
 | **200** | OK | Всё хорошо, в ответе данные | `GET /api/books/1` |
@@ -193,6 +213,8 @@ public Loan borrow(Long userId, Long bookId) {
 Частый вопрос: **чем 400 отличается от 409?** 400 — запрос сам по себе кривой: неправильный формат, не заполнено поле. 409 — запрос правильный, но сейчас выполнить его нельзя из-за состояния данных. «Взять книгу №1» — корректный запрос, но все экземпляры на руках. Завтра этот же запрос может пройти.
 
 ### 8. DTO: почему наружу не отдают сущности
+
+![Сущность Loan — связи и состояние → LoanResponse — поля для клиента → JSON — публичный формат.](../illustrations/05-rest-api/8-dto-pochemu-naruzhu-ne-otdayut-sushchnosti.svg)
 
 Контроллер мог бы возвращать сущности (`User`, `Loan`) прямо в JSON. Но так делать нельзя, и это частый вопрос на собеседовании. Три причины:
 
@@ -216,6 +238,8 @@ public record LoanResponse(Long id, Long bookId, String bookTitle, Long userId,
 Мы сами решаем, какие поля видит клиент: хэша пароля здесь нет и быть не может.
 
 ### 9. Валидация входных данных
+
+![JSON — данные книги → @Valid — проверка полей → Ошибка ввода — 400 с описанием.](../illustrations/05-rest-api/9-validatsiya-vkhodnykh-dannykh.svg)
 
 Клиент может прислать что угодно: пустое название, минус пять экземпляров, год 3000. Проверять каждое поле через `if` в контроллере — много однообразного кода. Для этого есть стандарт **Bean Validation** (часть Jakarta EE): правила пишутся аннотациями прямо на полях DTO.
 
@@ -244,6 +268,8 @@ public ResponseEntity<BookResponse> create(@Valid @RequestBody BookRequest reque
 Если хоть одно правило нарушено, Spring **даже не вызовет** метод контроллера: он бросит исключение `MethodArgumentNotValidException`, и клиент получит 400 со списком ошибок по полям. Как именно — в следующем разделе.
 
 ### 10. Обработка ошибок: один формат на всё API
+
+![Исключение — NotFoundException → ApiErrorHandler — назначает статус → ProblemDetail — описание ошибки.](../illustrations/05-rest-api/10-obrabotka-oshibok-odin-format-na-vse-api.svg)
 
 Сервисы бросают исключения. Если ничего не делать, Spring превратит любое наше исключение в `500 Internal Server Error` — «сервер сломался». А ведь «нет такой книги» — это 404, «лимит» — 409.
 
@@ -277,6 +303,8 @@ public class ApiErrorHandler extends ResponseEntityExceptionHandler {
 
 ### 11. Постраничный вывод (пагинация)
 
+![page = 0 — первая страница. size = 3 — до трёх книг. items — книги этой страницы.](../illustrations/05-rest-api/11-postranichnyy-vyvod-paginatsiya.svg)
+
 В каталоге может быть сто тысяч книг. Отдавать их все одним ответом — долго и бессмысленно: человек всё равно смотрит первые двадцать. Поэтому списки отдают **страницами**: `GET /api/books?page=0&size=20` — первая страница по 20 книг.
 
 - **`PageRequest.of(page, size)`** — «какая страница и сколько на ней». Страницы нумеруются с нуля.
@@ -287,11 +315,15 @@ public class ApiErrorHandler extends ResponseEntityExceptionHandler {
 
 ### 12. Swagger и OpenAPI: документация, в которой можно нажимать
 
+![Контроллеры — маршруты и DTO → OpenAPI — описание API → Swagger UI — форма для запросов.](../illustrations/05-rest-api/12-swagger-i-openapi-dokumentatsiya-v-kotoroy-mozhno-nazhimat.svg)
+
 **OpenAPI** — стандарт описания REST API: какие есть адреса, какие у них параметры, что они принимают и возвращают. **Swagger UI** — веб-страница, которая показывает это описание красиво и даёт отправлять запросы прямо из браузера.
 
 Писать описание вручную не нужно. Библиотека **springdoc-openapi** сама читает наши контроллеры и DTO и генерирует его. Достаточно подключить зависимость и открыть http://localhost:8080/swagger-ui.html. Документация всегда совпадает с кодом, потому что создаётся из него.
 
 ### 13. Чем проверять API руками: Swagger, Postman, curl
+
+![Swagger UI — запрос по описанию. Postman — коллекция сценариев. curl — команда в терминале.](../illustrations/05-rest-api/13-chem-proveryat-api-rukami-swagger-postman-curl.svg)
 
 Написала эндпоинт — отправь запрос и посмотри, что ответит сервер. Это приходится делать постоянно. Браузер тут почти бесполезен: из адресной строки он умеет отправлять только `GET`. А нам нужны `POST` с JSON в теле, заголовок `X-User-Id`, `PUT` и `DELETE`. Для этого есть три инструмента, и в работе ты встретишь все три.
 
@@ -344,6 +376,8 @@ Postman умеет переводить одно в другое. **Import** →
 
 ### 14. JdbcClient: SQL без Hibernate
 
+![SQL отчёта — задать параметры → JdbcClient — выполнить запрос → Проекция — строка отчёта.](../illustrations/05-rest-api/14-jdbcclient-sql-bez-hibernate.svg)
+
 Для отчёта «самые популярные книги» сущности не нужны, нужны только цифры. Писать такой запрос через Hibernate неудобно, а на чистом JDBC много рутины (урок 04). **`JdbcClient`** — тонкая обёртка Spring над JDBC, золотая середина:
 
 ```java
@@ -362,6 +396,8 @@ return jdbc.sql("""
 Если на собеседовании спросят «вы работали с JDBC?», отвечай так: *«Да, понимаю, как устроен чистый JDBC: Connection, PreparedStatement, ResultSet. В проекте основная работа идёт через JPA, а отчёты написаны через JdbcClient»*.
 
 ### 15. Логи
+
+![Событие — книгу вернули → Logger — уровень INFO → Консоль — запись с id выдачи.](../illustrations/05-rest-api/15-logi.svg)
 
 Приложение работает на сервере, где нет ни отладчика, ни тебя рядом. Узнать, что происходило, когда пользователь пожаловался на ошибку, можно только по **логам** — записям, которые приложение пишет по ходу работы.
 
@@ -391,6 +427,8 @@ log.info("Выдача #{}: пользователь {} взял книгу {}, 
 
 ### 16. REST или SOAP
 
+![REST — ресурсы и методы HTTP. SOAP — сообщение в XML-конверте.](../illustrations/05-rest-api/16-rest-ili-soap.svg)
+
 В одной из вакансий упоминается SOAP (JAX-WS). Это другой, более старый способ делать API.
 
 **SOAP** — протокол, в котором всё общение идёт в XML-«конвертах» строго определённой формы, а контракт API описывается специальным XML-файлом **WSDL**. Так выглядит запрос «дай книгу 5» в SOAP:
@@ -419,6 +457,8 @@ log.info("Выдача #{}: пользователь {} взял книгу {}, 
 
 ### 17. Временная заглушка: заголовок X-User-Id
 
+![Клиент — передаёт X-User-Id → Контроллер — читает номер → Урок 07 — личность проверит сервер.](../illustrations/05-rest-api/17-vremennaya-zaglushka-zagolovok-x-user-id.svg)
+
 Чтобы взять книгу, API должен знать, **кто** её берёт. Вход по паролю мы сделаем только в уроке 07. Пока клиент сам сообщает свой id в заголовке запроса: `X-User-Id: 2`.
 
 Это **намеренно дырявое решение**: сервер не может проверить заголовок, и любой может написать `X-User-Id: 1` и стать администратором. Запомни эту проблему. В уроке 07 мы закроем её настоящей аутентификацией, и ты сможешь объяснить, зачем она нужна.
@@ -427,14 +467,20 @@ log.info("Выдача #{}: пользователь {} взял книгу {}, 
 
 ## Часть 2. Практика
 
+![Правила — написать сервис → Маршрут — подключить контроллер → Проверка — вызвать API.](../illustrations/05-rest-api/chast-2-praktika.svg)
+
 ### Шаг 0. Ветка под урок
 
+![main — перейти в основную ветку → git pull — забрать изменения → lesson-05-rest-api — создать ветку урока.](../illustrations/05-rest-api/shag-0-vetka-pod-urok.svg)
+
 ```bash
-git switch main && git pull
-git switch -c lesson-05-rest-api
+git switch main && git pull  # перейти на main и при успехе забрать изменения с GitHub
+git switch -c lesson-05-rest-api  # создать от main ветку этого урока и перейти в неё
 ```
 
 ### Шаг 1. Уборка после урока 04
+
+![Песочницы — учебные запуски из урока 04 → Удалить из проекта — JdbcPlayground и JpaPlayground → Запуск — без экспериментов.](../illustrations/05-rest-api/shag-1-uborka-posle-uroka-04.svg)
 
 Песочницы и приветствие сделали своё дело. Удали:
 
@@ -443,6 +489,8 @@ git switch -c lesson-05-rest-api
 - блок `polka:` с `greeting` из `application.yml`.
 
 ### Шаг 2. Зависимости
+
+![Validation — проверка DTO. springdoc — описание HTTP API.](../illustrations/05-rest-api/shag-2-zavisimosti.svg)
 
 📋 **Можно скопировать** в `pom.xml` ([готовый pom](code/pom.xml)):
 
@@ -466,6 +514,8 @@ git switch -c lesson-05-rest-api
 
 ### Шаг 3. Методы в сущностях
 
+![Book — изменить данные книги. Loan — отметить возврат.](../illustrations/05-rest-api/shag-3-metody-v-sushchnostyakh.svg)
+
 ⌨️ **Набери руками.** Сущностям нужно уметь меняться — но через осмысленные методы, а не сеттеры.
 
 В `Book`:
@@ -488,6 +538,8 @@ public void markReturned(LocalDateTime now) {
 ```
 
 ### Шаг 4. Новые запросы в репозиториях
+
+![Запрос к выдачам — сколько книг на руках → Число — сравнить с лимитом → Сервис — решить вопрос о выдаче.](../illustrations/05-rest-api/shag-4-novye-zaprosy-v-repozitoriyakh.svg)
 
 ⌨️ **Набери руками** новые методы `LoanRepository` ([готовый файл](code/src/main/java/dev/polka/repository/LoanRepository.java)):
 
@@ -527,6 +579,8 @@ void deleteAllByBookId(@Param("bookId") Long bookId);
 
 ### Шаг 5. Исключения
 
+![NotFoundException — нет книги. BusinessRuleException — нарушено правило. ForbiddenException — чужая выдача.](../illustrations/05-rest-api/shag-5-isklyucheniya.svg)
+
 Создай пакет `dev.polka.service` и три класса исключений ([готовые файлы](code/src/main/java/dev/polka/service)). ⌨️ **Набери руками** — это короткие классы:
 
 ```java
@@ -542,6 +596,8 @@ public class NotFoundException extends RuntimeException {
 `BusinessRuleException` (409) и `ForbiddenException` (403) — точно такие же, только с другими именами.
 
 ### Шаг 6. Часы
+
+![ClockConfig — объявляет @Bean → Clock — передаётся в сервис → now(clock) — дата операции.](../illustrations/05-rest-api/shag-6-chasy.svg)
 
 Создай пакет `dev.polka.config` и класс `ClockConfig`. ⌨️ **Набери руками** — это пример объявления бина через `@Bean`:
 
@@ -561,6 +617,8 @@ public class ClockConfig {
 `Clock` — класс из JDK, повесить на него `@Component` нельзя. Поэтому создаём бин методом с `@Bean` внутри класса с `@Configuration`. Spring вызовет метод при старте и положит результат в контейнер.
 
 ### Шаг 7. Сервисы — главный код урока
+
+![Читатель и книга — обе записи существуют → Доступность — проверить лимит и остаток → Выдача — срок 14 дней.](../illustrations/05-rest-api/shag-7-servisy-glavnyy-kod-uroka.svg)
 
 ⌨️ **Набери руками `LoanService`.** Здесь все правила библиотеки — это то, о чём тебя будут спрашивать по проекту ([готовый файл](code/src/main/java/dev/polka/service/LoanService.java)):
 
@@ -694,7 +752,32 @@ public void delete(Long id) {
 
 Метод `search` ограничивает страницу: `PageRequest.of(Math.max(page, 0), Math.clamp(size, 1, 100))` — страница не меньше 0, размер от 1 до 100. `Math.clamp` появился в Java 21.
 
+**Сверка рабочего дерева после шага 7** · ветка `lesson-05-rest-api`
+
+```text
+polka/
+├── pom.xml                                              шаг 2
+└── src/main/java/dev/polka/
+    ├── domain/
+    │   ├── Loan.java                                    шаг 3 · изменены
+    │   └── Book.java                                    шаг 3 · изменены
+    ├── repository/
+    │   ├── LoanRepository.java                          шаг 4 · изменены
+    │   └── BookRepository.java                          шаг 4 · изменены
+    ├── service/
+    │   ├── NotFoundException.java                       шаг 5
+    │   ├── BusinessRuleException.java                   шаг 5
+    │   ├── ForbiddenException.java                      шаг 5
+    │   ├── LoanService.java                             шаг 7
+    │   └── BookService.java                             шаг 7
+    └── config/ClockConfig.java                          шаг 6
+```
+
+После шага 1 пакеты `hello/` и `playground/` удалены. `PolkaApplication.java`, сущности, репозитории и обе миграции остаются в проекте.
+
 ### Шаг 8. DTO
+
+![BorrowRequest — номер книги. LoanResponse — сведения о выдаче. PageResponse — страница результата.](../illustrations/05-rest-api/shag-8-dto.svg)
 
 Создай пакет `dev.polka.api.dto` ([готовые файлы](code/src/main/java/dev/polka/api/dto)).
 
@@ -732,6 +815,8 @@ public record BorrowRequest(
 📋 **Ответы можно скопировать:** `BookResponse`, `LoanResponse`, `PageResponse`. В каждом есть статический метод `from(...)`, который перекладывает данные из сущности или проекции в DTO.
 
 ### Шаг 9. Контроллеры
+
+![POST /api/loans — запрос читателя → LoanService — создаёт выдачу → 201 Created — Location новой выдачи.](../illustrations/05-rest-api/shag-9-kontrollery.svg)
 
 Создай пакет `dev.polka.api`. ⌨️ **Набери руками оба контроллера.** Это главные аннотации Spring MVC, их спрашивают.
 
@@ -815,6 +900,8 @@ public ResponseEntity<LoanResponse> borrow(@RequestHeader(USER_HEADER) Long user
 
 ### Шаг 10. Обработчик ошибок
 
+![Лимит исчерпан — сервис бросает исключение → ApiErrorHandler — переводит в HTTP → 409 Conflict — клиент видит причину.](../illustrations/05-rest-api/shag-10-obrabotchik-oshibok.svg)
+
 ⌨️ **Набери руками `ApiErrorHandler`** — «как вы обрабатываете ошибки в REST API?» спрашивают постоянно ([готовый файл](code/src/main/java/dev/polka/api/ApiErrorHandler.java)):
 
 ```java
@@ -858,11 +945,15 @@ public class ApiErrorHandler extends ResponseEntityExceptionHandler {
 
 ### Шаг 11. Swagger
 
+![OpenApiConfig — название и описание → Swagger UI — список операций → Try it out — проверка запроса.](../illustrations/05-rest-api/shag-11-swagger.svg)
+
 📋 **Можно скопировать** `OpenApiConfig` ([готовый файл](code/src/main/java/dev/polka/config/OpenApiConfig.java)): там только заголовок и описание, которые покажет Swagger.
 
 Запусти приложение и открой http://localhost:8080/swagger-ui.html. Ты увидишь все эндпоинты API, сгруппированные по контроллерам. Раскрой `GET /api/books` → **Try it out** → **Execute**: запрос уйдёт в твоё приложение, а ниже появится ответ.
 
 ### Шаг 12. Отчёт на JdbcClient
+
+![Выдачи — сгруппировать по книге → JdbcClient — прочитать результат → Популярные книги — отчёт API.](../illustrations/05-rest-api/shag-12-otchet-na-jdbcclient.svg)
 
 ⌨️ **Набери руками** `PopularBook` и `ReportRepository` — это твой пример «работы с JDBC» для собеседования ([готовые файлы](code/src/main/java/dev/polka/repository)):
 
@@ -901,7 +992,34 @@ public class ReportRepository {
 
 📋 `ReportService` и `ReportApiController` (`GET /api/reports/popular-books?limit=3`) **можно скопировать**: они устроены так же, как остальные сервисы и контроллеры.
 
+**Сверка рабочего дерева после шага 12** · ветка `lesson-05-rest-api`
+
+```text
+polka/
+└── src/main/java/dev/polka/
+    ├── api/
+    │   ├── dto/
+    │   │   ├── BookRequest.java                         шаг 8
+    │   │   ├── BookResponse.java                        шаг 8
+    │   │   ├── BorrowRequest.java                       шаг 8
+    │   │   ├── LoanResponse.java                        шаг 8
+    │   │   └── PageResponse.java                        шаг 8
+    │   ├── BookApiController.java                       шаг 9
+    │   ├── LoanApiController.java                       шаг 9
+    │   ├── ApiErrorHandler.java                         шаг 10
+    │   └── ReportApiController.java                     шаг 12
+    ├── config/OpenApiConfig.java                        шаг 11
+    ├── repository/
+    │   ├── PopularBook.java                             шаг 12
+    │   └── ReportRepository.java                        шаг 12
+    └── service/ReportService.java                       шаг 12
+```
+
+На шаге 13 дополняется `BookService.java`. На шагах 14–15 проверяй ответы API и консоль. Коллекцию для Postman можно импортировать прямо из папки курса.
+
 ### Шаг 13. Логи в сервисах
+
+![Создание — id новой книги. Изменение — id обновлённой книги. Удаление — id удалённой книги.](../illustrations/05-rest-api/shag-13-logi-v-servisakh.svg)
 
 Логи в `LoanService` уже есть в коде шага 7. ⌨️ **Добавь руками** логи в `BookService`: при создании, изменении и удалении книги.
 
@@ -915,6 +1033,8 @@ log.info("Добавлена книга #{} «{}», экземпляров: {}",
 
 ### Шаг 14. Пробуем API: Postman или curl
 
+![Клиент — Postman или curl → Запрос — метод, путь и данные → Ответ — сверить статус и тело.](../illustrations/05-rest-api/shag-14-probuem-api-postman-ili-curl.svg)
+
 Запусти приложение. Теперь проверим живыми запросами всё, что написали: каталог, правила выдачи, ошибки. Инструмент выбирай сама (теория, раздел 13):
 
 - **Postman** — сначала сделай четыре запроса руками, чтобы освоиться, а потом импортируй готовую коллекцию: в ней все запросы этого шага по порядку и с автоматическими проверками;
@@ -925,6 +1045,8 @@ Swagger держи открытым рядом: в нём удобно подс�
 > **Про данные.** Запросы меняют базу: создают книги, выдают и возвращают их. Ожидаемые ответы ниже рассчитаны на **свежую базу** и выполнение сверху вниз. Если ты уже что-то пробовала и ответы не сходятся, пересоздай базу: останови приложение → `docker compose down -v` → `docker compose up -d` → снова запусти приложение. Flyway заново создаст таблицы и тестовые данные. Без Docker: в pgAdmin удали базу `polka` и создай заново второй командой из `00-create-database.sql`.
 
 #### Postman: четыре запроса руками
+
+![Params — размер страницы и поиск. Body — поля новой книги. Headers — номер читателя.](../illustrations/05-rest-api/postman-chetyre-zaprosa-rukami.svg)
 
 ⌨️ Сделай их сама, без импорта. Это как набирать код руками: так запоминается, где что находится в Postman. Все четыре запроса ничего не меняют в базе. Сохраняй их в коллекцию «Полка» из урока 03 (`Ctrl+S`).
 
@@ -947,6 +1069,8 @@ Swagger держи открытым рядом: в нём удобно подс�
 **4. Свой заголовок.** **+** → `GET` → `http://localhost:8080/api/loans/my` → **Send**. Ответ `400`: сервер не знает, чьи книги показать, и `detail` так и пишет: `Required header 'X-User-Id' is not present.` Открой вкладку **Headers**, добавь *Key* `X-User-Id`, *Value* `2` → **Send**. Теперь `200 OK` и книги Анны.
 
 #### Postman: готовая коллекция
+
+![Import — файл коллекции → Runner — запросы по очереди → Результаты — статусы и проверки.](../illustrations/05-rest-api/postman-gotovaya-kollektsiya.svg)
 
 Остальные запросы набирать не нужно 📋: рядом с уроком лежит готовая коллекция — файл [`postman/polka-05-rest-api.postman_collection.json`](postman/polka-05-rest-api.postman_collection.json).
 
@@ -972,9 +1096,13 @@ Swagger держи открытым рядом: в нём удобно подс�
 
 #### curl
 
+![-X — метод запроса. -H — заголовок. -d — тело запроса.](../illustrations/05-rest-api/curl.svg)
+
 Команды — для Git Bash. Если вместо русских букв приходят `????` или кракозябры, а запросы с русским текстом отвечают `400`, вернись в урок 00, шаг 6. Что значат флаги `-s`, `-i`, `-X`, `-H`, `-d`, смотри в таблице из раздела 13 теории.
 
 #### Проверки
+
+![Получить каталог — 200. Взять книгу — 201. Повторить выдачу той же книги — 409.](../illustrations/05-rest-api/proverki.svg)
 
 У каждой проверки — команда curl и название того же запроса в коллекции Postman.
 
@@ -1123,6 +1251,8 @@ curl -s http://localhost:8080/api/books/abc
 
 ### Шаг 15. Смотрим логи
 
+![Операция в API — создать выдачу → Консоль приложения — открыть лог → Запись INFO — сверить id.](../illustrations/05-rest-api/shag-15-smotrim-logi.svg)
+
 Посмотри в консоль приложения. Среди строк Hibernate найдутся наши логи:
 
 ```
@@ -1137,6 +1267,8 @@ INFO ... dev.polka.service.BookService : Добавлена книга #11 «И�
 
 ## Проверь себя
 
+![Каталог — поиск и страницы. Выдача — проверка правил. Ошибки — статус и ProblemDetail.](../illustrations/05-rest-api/prover-sebya.svg)
+
 - [ ] Swagger открывается и показывает все эндпоинты.
 - [ ] Ты прошла все проверки шага 14 в Postman или curl. Если в Postman — запуск коллекции целиком на свежей базе даёт все проверки зелёными.
 - [ ] Создание книги возвращает 201 и `Location`, удаление — 204.
@@ -1146,9 +1278,13 @@ INFO ... dev.polka.service.BookService : Добавлена книга #11 «И�
 
 ## Сверься с готовым кодом
 
+![Симптом — найти шаг урока → Папка code — открыть файл из этого шага → Сравнение — проверить разницу в поведении.](../illustrations/shared/sver-sya-s-gotovym-kodom.svg)
+
 [code/](code/) — полностью рабочий проект урока. Сравнить со своим в IDEA: **Compare Directories** (`Ctrl+D`) для своей папки `src` и `05-rest-api/code/src`.
 
 ## Частые ошибки
+
+![400 — проверь входные поля. 404 — проверь id. 409 — проверь состояние выдач.](../illustrations/05-rest-api/chastye-oshibki.svg)
 
 | Симптом | Причина | Что делать |
 |---|---|---|
@@ -1157,7 +1293,7 @@ INFO ... dev.polka.service.BookService : Добавлена книга #11 «И�
 | На любую ошибку приходит 500 | `ApiErrorHandler` не в пакете `dev.polka.api` или нет `@RestControllerAdvice` | Проверь пакет и аннотацию |
 | Ошибки валидации без поля `errors` | Не переопределён `handleMethodArgumentNotValid` или не стоит `@Valid` | Сверь с шагами 9–10 |
 | `404` на `/swagger-ui.html` | Нет зависимости springdoc или Maven не перезагружен | Шаг 2, затем **Maven → Reload project** |
-| curl: в ответе `????` или кракозябры вместо русских букв, а на запрос с русским текстом — `400` | Git Bash использует свою копию curl, которая не умеет передавать кириллицу | Урок 00, шаг 6: псевдоним на curl из Windows. И запускай curl в Git Bash: в PowerShell `curl` — вообще другая команда |
+| В запросе кириллица превращается в `????` или нечитаемые символы | Копия curl из Git Bash может исказить текст аргумента | В Git Bash подключи curl из Windows по инструкции в уроке 00, шаг 6. Повтори запрос и сверь имя в ответе. |
 | curl: `400` на поиск по-русски | Русские буквы вписаны прямо в адрес | `-G --data-urlencode "query=код"` |
 | `Cannot deserialize value of type Long from String "abc"` | В JSON вместо числа строка | Проверь тело запроса |
 | Postman: *Could not send request… ECONNREFUSED* | Приложение не запущено или запущено на другом порту | Запусти приложение. Порт должен совпадать с переменной `baseUrl` коллекции |
@@ -1166,15 +1302,20 @@ INFO ... dev.polka.service.BookService : Добавлена книга #11 «И�
 
 ## Сохрани работу
 
+![Ветка урока — сохранить коммиты → Pull request — проверить и слить → Локальная main — забрать изменения.](../illustrations/shared/sokhrani-rabotu.svg)
+
 ```bash
-git add .
+git add .  # подготовить изменения в корне проекта и его подпапках
+# Сохранить подготовленные правки в локальной истории с сообщением после -m.
 git commit -m "REST API книг и выдач: сервисы с бизнес-правилами, DTO, валидация, ProblemDetail, Swagger, отчёт на JdbcClient"
-git push -u origin lesson-05-rest-api
+git push -u origin lesson-05-rest-api  # отправить ветку на GitHub и связать её с удалённой веткой
 ```
 
 Открой pull request и слей его в `main`. Запиши в `NOTES.md` про REST, `@Transactional`, валидацию и `ProblemDetail`.
 
 ## Как рассказать на собеседовании
+
+![Правило — до трёх книг → LoanService — проверка до записи → API — 409 при превышении.](../illustrations/05-rest-api/kak-rasskazat-na-sobesedovanii.svg)
 
 > «Приложение разделено на слои: контроллеры отвечают только за HTTP, вся бизнес-логика — в сервисах, работа с базой — в репозиториях. Правила библиотеки — лимит три книги, ограниченное число экземпляров, возврат только владельцем или администратором — написаны в `LoanService`, и каждая операция выполняется в транзакции через `@Transactional`. Для REST API использую DTO на record, входные данные проверяю через Bean Validation. Ошибки обрабатываются централизованно в `@RestControllerAdvice` и возвращаются в стандартном формате Problem Details с правильными кодами: 404, 409, 403, 400. API документировано в Swagger. Руками API проверяю в Postman: у меня коллекция запросов с проверками кодов ответов, после изменений прогоняю её целиком. Отчёты пишу на чистом SQL через `JdbcClient`.»
 
@@ -1184,52 +1325,74 @@ git push -u origin lesson-05-rest-api
 
 ## Топ-10 вопросов с собеседований
 
+![Ресурс — что меняем. Метод — какое действие. Статус — чем завершилось.](../illustrations/05-rest-api/top-10-voprosov-s-sobesedovaniy.svg)
+
 <details><summary>1. Что такое REST? Какие у него принципы?</summary>
+
+![GET /api/books — читать каталог. POST /api/loans — оформить выдачу.](../illustrations/05-rest-api/6-rest-kak-ustroeno-api.svg)
 
 Стиль построения API поверх HTTP. Ресурсы имеют адреса (`/api/books/5`), действие задаётся HTTP-методом (GET, POST, PUT, DELETE), сервер не хранит состояние клиента между запросами (stateless), результат сообщается кодом статуса, данные обычно передаются в JSON.
 </details>
 
 <details><summary>2. Какие HTTP-методы бывают? Что такое идемпотентность? Чем PUT отличается от PATCH и POST?</summary>
 
+![POST — создать выдачу. PUT — заменить состояние ресурса. PATCH — частично изменить.](../illustrations/05-rest-api/otvet-2-kakie-http-metody-byvayut-chto-takoe-idempotentnost-chem-put-otlic.svg)
+
 GET — получить, POST — создать, PUT — заменить целиком, PATCH — изменить частично, DELETE — удалить. Идемпотентный метод при повторе даёт тот же результат: GET, PUT, DELETE — да, POST — нет (два POST создадут два ресурса). PUT заменяет ресурс целиком по известному адресу, POST создаёт новый ресурс, адрес которого назначает сервер.
 </details>
 
 <details><summary>3. Какие коды ответов ты используешь и когда?</summary>
+
+![201 — ресурс создан. 404 — ресурс не найден. 409 — конфликт с текущим состоянием.](../illustrations/05-rest-api/7-kody-otvetov-kakoy-kogda.svg)
 
 200 — успех с данными, 201 — создано (+ заголовок Location), 204 — успех без тела, 400 — неправильный запрос (валидация, кривой JSON), 401 — не аутентифицирован, 403 — нет прав, 404 — не найдено, 409 — конфликт с текущим состоянием (все экземпляры на руках), 500 — ошибка сервера. 4xx — ошибка клиента, 5xx — ошибка сервера.
 </details>
 
 <details><summary>4. Зачем делить приложение на контроллеры, сервисы и репозитории?</summary>
 
+![Контроллер — разбирает запрос → Сервис — проверяет условия → Репозиторий — читает и пишет.](../illustrations/05-rest-api/1-sloi-prilozheniya-kto-za-chto-otvechaet.svg)
+
 Каждый слой отвечает за своё: контроллер — за HTTP, сервис — за бизнес-правила, репозиторий — за доступ к данным. Правило пишется в одном месте и переиспользуется (API и веб-страницы вызывают один сервис), логику можно тестировать без HTTP и базы, код проще читать и менять.
 </details>
 
 <details><summary>5. Что делает @Transactional? Когда он не работает?</summary>
+
+![Вызов через прокси — начать транзакцию → Сервис — проверки и запись → Завершение — commit либо rollback.](../illustrations/05-rest-api/4-transactional-chto-delaet-i-gde-podvodnye-kamni.svg)
 
 Spring оборачивает бин в прокси, который открывает транзакцию перед методом и коммитит после, а при исключении откатывает. По умолчанию откат только при RuntimeException и Error. Не работает при вызове метода изнутри того же класса (self-invocation — вызов идёт мимо прокси), на private-методах и если бин создан не Spring'ом. `readOnly = true` — транзакция только для чтения.
 </details>
 
 <details><summary>6. Зачем нужны DTO? Почему не возвращать сущности из контроллера?</summary>
 
+![Сущность Loan — связи и состояние → LoanResponse — поля для клиента → JSON — публичный формат.](../illustrations/05-rest-api/8-dto-pochemu-naruzhu-ne-otdayut-sushchnosti.svg)
+
 Сущность может содержать лишнее (хэш пароля), её ленивые связи ломают сериализацию в JSON (LazyInitializationException, прокси Hibernate), а API оказывается жёстко привязан к структуре базы. DTO — отдельный контракт API: клиент видит только то, что мы решили показать.
 </details>
 
 <details><summary>7. Как проверять входные данные в Spring?</summary>
+
+![JSON — данные книги → @Valid — проверка полей → Ошибка ввода — 400 с описанием.](../illustrations/05-rest-api/9-validatsiya-vkhodnykh-dannykh.svg)
 
 Bean Validation: аннотации `@NotNull`, `@NotBlank`, `@Size`, `@Min`, `@Max`, `@Email`, `@Pattern` на полях DTO и `@Valid` перед параметром контроллера. При нарушении Spring бросает `MethodArgumentNotValidException` и не вызывает метод; его перехватывают и возвращают 400 со списком ошибок по полям.
 </details>
 
 <details><summary>8. Как обрабатывать ошибки в REST API на Spring?</summary>
 
+![Исключение — NotFoundException → ApiErrorHandler — назначает статус → ProblemDetail — описание ошибки.](../illustrations/05-rest-api/10-obrabotka-oshibok-odin-format-na-vse-api.svg)
+
 Централизованно: класс с `@RestControllerAdvice`, в нём методы `@ExceptionHandler` для каждого типа исключения, которые возвращают нужный код и тело. Удобно наследоваться от `ResponseEntityExceptionHandler`, чтобы стандартные ошибки Spring тоже шли в одном формате. Формат ответа — `ProblemDetail` (RFC 9457).
 </details>
 
 <details><summary>9. Чем REST отличается от SOAP?</summary>
 
+![REST — ресурсы и методы HTTP. SOAP — сообщение в XML-конверте.](../illustrations/05-rest-api/16-rest-ili-soap.svg)
+
 SOAP — протокол с XML-сообщениями строгой структуры (Envelope/Body) и обязательным контрактом WSDL, много стандартов вокруг (безопасность, транзакции); в Java — JAX-WS. REST — архитектурный стиль поверх HTTP, обычно JSON, контракт необязателен (OpenAPI по желанию), проще и легче. SOAP встречается в банковских и корпоративных интеграциях, REST — почти во всех новых системах.
 </details>
 
 <details><summary>10. Как ты логируешь? Какие есть уровни логирования?</summary>
+
+![TRACE и DEBUG — детали разработки. INFO — события приложения. WARN и ERROR — проблемы.](../illustrations/05-rest-api/otvet-10-kak-ty-logiruesh-kakie-est-urovni-logirovaniya.svg)
 
 Через SLF4J (интерфейс), под ним Logback. Уровни: TRACE, DEBUG, INFO, WARN, ERROR. Пишу параметризованные сообщения (`log.info("Выдача #{}", id)`), а не склейку строк. INFO — важные бизнес-события, ERROR — ошибки для разбора. Уровни настраиваются по пакетам в `application.yml`. В логи нельзя писать пароли, токены и персональные данные.
 </details>

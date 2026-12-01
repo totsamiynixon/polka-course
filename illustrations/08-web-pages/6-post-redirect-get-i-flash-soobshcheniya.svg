@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="293" viewBox="0 0 840 293" role="img" aria-labelledby="title desc">
+  <title id="title">6. Post / Redirect / Get и flash-сообщения</title>
+  <desc id="desc">Браузер и Контроллер страниц. POST · отправить форму → 302 · новый адрес в Location → GET · открыть страницу → 200 · HTML с результатом.</desc>
+  <rect x="0.5" y="0.5" width="839" height="292" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="31" y="12" width="176" height="42" rx="8" fill="#deeee5" stroke="none" />
+  <text x="119" y="40" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="650" text-anchor="middle">Браузер</text>
+  <path d="M119 57V283" stroke="#aebfb4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="634" y="12" width="176" height="42" rx="8" fill="#dcebf6" stroke="none" />
+  <text x="722" y="40" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="650" text-anchor="middle">Контроллер страниц</text>
+  <path d="M722 57V283" stroke="#aebfb4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="420" y="87" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">POST · отправить форму</text>
+  <path d="M119 95 H722" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M713 90 l9 5 -9 5" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="420" y="138" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">302 · новый адрес в Location</text>
+  <path d="M119 146 H722" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M128 141 l-9 5 9 5" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="420" y="189" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">GET · открыть страницу</text>
+  <path d="M119 197 H722" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M713 192 l9 5 -9 5" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="420" y="240" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">200 · HTML с результатом</text>
+  <path d="M119 248 H722" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M128 243 l-9 5 9 5" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -1,11 +1,15 @@
 # Урок 03. Первое приложение на Spring Boot
 
+![Путь первого HTTP-запроса. Браузер получает приветствие от Java-приложения.](../illustrations/03-spring-boot/cover.svg)
+
 > **Зачем для собеседования:** Spring есть во всех Java-вакансиях. Вопросы про IoC, внедрение зависимостей, бины, аннотации и Maven задают на любом собеседовании. Здесь же разберём, что такое J2EE (Jakarta EE), сервлеты и Tomcat: в вакансиях это встречается как «понимание J2EE».
 > **Время:** 2–3 часа.
 > **Готовый код урока:** [code/](code/)
 > **Обозначения:** ⌨️ — набери руками (тренируем память) · 📋 — можно скопировать (служебный код)
 
 ## Что сделаем
+
+![Initializr — проект на Java → HelloController — обрабатывает GET → Браузер — показывает приветствие.](../illustrations/03-spring-boot/chto-sdelaem.svg)
 
 - Разберёмся, как браузер и сервер разговаривают по HTTP.
 - Создадим проект на start.spring.io и поймём, из чего он состоит.
@@ -18,9 +22,13 @@
 
 ## Часть 1. Теория
 
+![Maven — сборка. Spring — связывает объекты. Tomcat — принимает HTTP.](../illustrations/03-spring-boot/chast-1-teoriya.svg)
+
 > Около 40 минут чтения.
 
 ### 1. Как браузер разговаривает с сервером: HTTP
+
+![HTTP-клиент и Spring MVC. GET /hello?name=Анна → 200 OK · текст приветствия.](../illustrations/03-spring-boot/1-kak-brauzer-razgovarivaet-s-serverom-http.svg)
 
 Прежде чем писать бэкенд, разберёмся, с кем он общается.
 
@@ -59,6 +67,8 @@ Accept: text/html
 
 ### 2. Spring и Spring Boot
 
+![Spring — контейнер и зависимости. Spring Boot — стартеры и автоконфигурация.](../illustrations/03-spring-boot/2-spring-i-spring-boot.svg)
+
 Писать веб-сервер с нуля долго: принимать соединения, разбирать HTTP, превращать объекты в JSON, подключаться к базе. **Spring** — фреймворк, который берёт всю эту рутину на себя, а нам остаётся писать логику приложения. Это самый популярный фреймворк для бэкенда на Java.
 
 Spring состоит из множества модулей: Spring MVC (веб), Spring Data (базы данных), Spring Security (безопасность) и т. д. В центре всего — **IoC-контейнер**, о нём ниже.
@@ -72,6 +82,8 @@ Spring состоит из множества модулей: Spring MVC (веб
 Коротко для собеседования: *«Spring — фреймворк с IoC-контейнером и модулями для веба, данных и безопасности. Spring Boot — надстройка, которая позволяет быстро собрать Spring-приложение без ручной настройки: стартеры, автоконфигурация и встроенный сервер».*
 
 ### 3. Maven — сборка проекта
+
+![pom.xml — состав проекта → Maven — компиляция и тесты → target — готовый JAR.](../illustrations/03-spring-boot/3-maven-sborka-proekta.svg)
 
 Чтобы из исходников получилось работающее приложение, их нужно скомпилировать, прогнать тесты и упаковать вместе со всеми библиотеками. А библиотек нужно много — только для «Hello World» на Spring их около сорока. Скачивать их вручную никто не хочет.
 
@@ -130,6 +142,8 @@ target/              — результат сборки: скомпилиров
 У Maven есть главный конкурент — **Gradle**: вместо XML там скрипт на Kotlin или Groovy, и собирает он обычно быстрее. В вакансиях встречаются оба, принципы у них одинаковые.
 
 ### 4. Бины, IoC и внедрение зависимостей
+
+![GreetingService — бин в контейнере → Конструктор — Spring передаёт сервис → HelloController — может вызвать greet.](../illustrations/03-spring-boot/4-biny-ioc-i-vnedrenie-zavisimostey.svg)
 
 Это самая важная идея Spring, и о ней спрашивают на каждом собеседовании. Разберём на примере.
 
@@ -201,6 +215,8 @@ public class HelloController {
 
 ### 5. Как стартует приложение
 
+![main — SpringApplication.run → Контекст — создать и связать бины → Tomcat — слушать порт.](../illustrations/03-spring-boot/5-kak-startuet-prilozhenie.svg)
+
 Главный класс приложения выглядит так:
 
 ```java
@@ -229,6 +245,8 @@ public class PolkaApplication {
 
 ### 6. Как Spring обрабатывает HTTP-запрос
 
+![Tomcat — принимает HTTP → DispatcherServlet — выбирает обработчик → HelloController — возвращает ответ.](../illustrations/03-spring-boot/6-kak-spring-obrabatyvaet-http-zapros.svg)
+
 ```
 браузер ──HTTP──▶ Tomcat ──▶ DispatcherServlet ──▶ нужный метод контроллера
                                    │                         │
@@ -244,6 +262,8 @@ public class PolkaApplication {
 5. Результат метода превращает в ответ. Если метод вернул объект, библиотека **Jackson** превращает его в JSON.
 
 ### 7. J2EE, Java EE, Jakarta EE — при чём тут Spring
+
+![Jakarta Servlet — контракт. Tomcat — реализация. Spring MVC — обработка в контроллерах.](../illustrations/03-spring-boot/7-j2ee-java-ee-jakarta-ee-pri-chem-tut-spring.svg)
 
 В вакансиях часто пишут «понимание J2EE». Разберёмся, что это.
 
@@ -262,6 +282,8 @@ public class PolkaApplication {
 
 ### 8. Настройки приложения: application.yml
 
+![application.yml — значение свойства → Spring — читает при старте → Сервис — использует настройку.](../illustrations/03-spring-boot/8-nastroyki-prilozheniya-application-yml.svg)
+
 Некоторые значения лучше не зашивать в код: порт сервера, адрес базы, тексты. Для них есть файл настроек `src/main/resources/application.yml`:
 
 ```yaml
@@ -278,6 +300,8 @@ polka:
 Главная сила настроек в том, что их можно менять, **не трогая код и файл**. Например, запустить приложение на другом порту через переменную окружения `SERVER_PORT=8081` или аргумент `--server.port=8081`. Так одно и то же приложение запускают с разными настройками на ноутбуке и на сервере. Для этого же есть **профили**: файлы `application-dev.yml`, `application-prod.yml` с настройками под разные окружения; нужный включают через `spring.profiles.active`.
 
 ### 9. JSON и record
+
+![Greeting — text и createdAt → Jackson — сериализация → JSON — тело ответа.](../illustrations/03-spring-boot/9-json-i-record.svg)
 
 **JSON** — текстовый формат обмена данными. Это главный «язык», на котором общаются бэкенд, фронтенд и мобильные приложения:
 
@@ -297,14 +321,20 @@ public record Greeting(String text, LocalDateTime createdAt) {}
 
 ## Часть 2. Практика
 
+![Проект — сгенерировать → Приветствие — вызвать по HTTP → JAR — запустить из терминала.](../illustrations/03-spring-boot/chast-2-praktika.svg)
+
 ### Шаг 0. Ветка под урок
 
+![main — перейти в основную ветку → git pull — забрать изменения → lesson-03-spring-boot — создать ветку урока.](../illustrations/03-spring-boot/shag-0-vetka-pod-urok.svg)
+
 ```bash
-git switch main && git pull
-git switch -c lesson-03-spring-boot
+git switch main && git pull  # перейти на main и при успехе забрать изменения с GitHub
+git switch -c lesson-03-spring-boot  # создать от main ветку этого урока и перейти в неё
 ```
 
 ### Шаг 1. Генерируем проект
+
+![Spring Initializr — Java 21 и Maven → Spring Web — добавить зависимость → ZIP — распаковать в проект.](../illustrations/03-spring-boot/shag-1-generiruem-proekt.svg)
 
 Проект Spring Boot не создают с нуля руками: его генерирует сайт **Spring Initializr**. Открой https://start.spring.io и заполни:
 
@@ -312,7 +342,7 @@ git switch -c lesson-03-spring-boot
 |---|---|---|
 | Project | **Maven** | Инструмент сборки |
 | Language | **Java** | |
-| Spring Boot | версия по умолчанию (без пометок SNAPSHOT и M), у меня 4.1.1 | SNAPSHOT и M — нестабильные версии |
+| Spring Boot | стабильная версия 4.1.x; в готовом коде — 4.1.1 | SNAPSHOT и M — нестабильные версии |
 | Group | `dev.polka` | «Организация», первая часть координат |
 | Artifact / Name | `polka` | Название проекта |
 | Package name | `dev.polka` | Главный пакет Java |
@@ -323,6 +353,8 @@ git switch -c lesson-03-spring-boot
 
 Нажми **GENERATE** — скачается `polka.zip`. Внутри папка `polka/`. Скопируй **её содержимое** в корень своего репозитория, туда, где уже лежат `README.md`, `NOTES.md`, `docker-compose.yml` и `sql/`. На вопрос о замене `.gitignore` соглашайся: в новом уже есть всё нужное. Только допиши в его конец строку `.env`, как было у тебя.
 
+Для точного совпадения с курсом сверь версию `spring-boot-starter-parent` в сгенерированном `pom.xml` с [готовым pom.xml](code/pom.xml). Если Initializr предлагает другую линейку Spring Boot, используй `pom.xml` из урока со всеми его зависимостями.
+
 Файл `HELP.md` удали: это справка от генератора.
 
 Открой проект в IDEA (**File → Open** → папка репозитория). IDEA увидит `pom.xml` и начнёт скачивать библиотеки — индикатор внизу окна. Первый раз это займёт пару минут, дождись окончания.
@@ -331,18 +363,26 @@ git switch -c lesson-03-spring-boot
 
 ### Шаг 2. Экскурсия по проекту
 
+![src/main/java — код. src/main/resources — настройки. pom.xml — сборка.](../illustrations/03-spring-boot/shag-2-ekskursiya-po-proektu.svg)
+
 ```
 polka/
+├── README.md, NOTES.md            описание и конспект из урока 01
+├── sql/                           учебные скрипты из урока 02
+├── docker-compose.yml             если поднимала базу через Docker
+├── .gitignore, .gitattributes     правила исключений и окончаний строк
 ├── pom.xml                        описание проекта и его зависимостей
 ├── mvnw, mvnw.cmd, .mvn/          Maven Wrapper: скачивает и запускает Maven
 └── src/
     ├── main/java/dev/polka/
     │   └── PolkaApplication.java  точка входа: метод main и @SpringBootApplication
     ├── main/resources/
-    │   └── application.properties настройки (переименуем в .yml)
+    │   └── application.yml        или application.properties до переименования
     └── test/java/dev/polka/
         └── PolkaApplicationTests.java  тест «приложение вообще запускается»
 ```
+
+![Список файлов корня polka. pom.xml, исходники src, конспект и SQL лежат внутри одной папки проекта.](../illustrations/03-spring-boot/project-root.png)
 
 Открой `pom.xml` и найди в нём зависимость `spring-boot-starter-webmvc` — это и есть «Spring Web», которую ты выбрала в генераторе. Открой `PolkaApplication.java` — это главный класс, разобранный в теории.
 
@@ -357,6 +397,8 @@ spring:
 ```
 
 ### Шаг 3. Первый запуск
+
+![PolkaApplication — кнопка Run → Tomcat — порт 8080 → GET / — пока отвечает 404.](../illustrations/03-spring-boot/shag-3-pervyy-zapusk.svg)
 
 Открой `PolkaApplication.java` и нажми зелёный треугольник ▶ рядом с методом `main`. Или из терминала:
 
@@ -378,6 +420,8 @@ Started PolkaApplication in 1.669 seconds
 Останови приложение: красный квадрат в IDEA или `Ctrl+C` в терминале.
 
 ### Шаг 4. Первый контроллер и сервис
+
+![GET /hello — параметр name → HelloController — передаёт имя → GreetingService — собирает приветствие.](../illustrations/03-spring-boot/shag-4-pervyy-kontroller-i-servis.svg)
 
 Создай пакет `dev.polka.hello`: правый клик по пакету `dev.polka` → **New → Package**. В нём будут три класса. Готовые файлы — в [code/src/main/java/dev/polka/hello](code/src/main/java/dev/polka/hello).
 
@@ -477,6 +521,8 @@ polka:
 
 #### Тот же запрос через Postman или curl
 
+![Статус — 200 OK. Content-Type — формат данных. Тело — текст или JSON.](../illustrations/03-spring-boot/tot-zhe-zapros-cherez-postman-ili-curl.svg)
+
 Браузер показывает только тело ответа. А из теории ты знаешь, что у ответа есть ещё код статуса и заголовки. Посмотрим на ответ целиком — и заодно освоим инструмент, без которого с урока 05 не обойтись. Выбери **Postman** или **curl** (урок 00, шаг 6), а лучше попробуй оба: это займёт 10 минут.
 
 **Вариант 1. Postman**
@@ -522,7 +568,25 @@ Date: Mon, 28 Sep 2026 12:21:11 GMT
 
 Попробуй и `/hello/json`: в заголовках будет `Content-Type: application/json`.
 
+**Сверка рабочего дерева после шага 4** · ветка `lesson-03-spring-boot`
+
+```text
+polka/
+└── src/main/
+    ├── java/dev/polka/
+    │   ├── PolkaApplication.java                        шаг 1
+    │   └── hello/
+    │       ├── HelloController.java                     шаг 4
+    │       ├── GreetingService.java                     шаг 4
+    │       └── Greeting.java                            шаг 4
+    └── resources/application.yml                        шаги 2 и 4 · настройки
+```
+
+После экспериментов шага 5 верни рабочую версию классов. После сборки на шаге 6 JAR появится в `target/`. Он виден на диске и игнорируется Git.
+
 ### Шаг 5. Ломаем специально
+
+![Нет бина — проверь @Service. Бин вне пакета — проверь сканирование. Порт занят — останови первый запуск.](../illustrations/03-spring-boot/shag-5-lomaem-spetsial-no.svg)
 
 Хороший способ понять, как работает Spring, — посмотреть, как он ломается. Читать такие ошибки тебе придётся постоянно, поэтому тренируемся заранее.
 
@@ -559,6 +623,8 @@ Web server failed to start. Port 8080 was already in use.
 
 ### Шаг 6. Сборка в jar
 
+![./mvnw package — собрать → target — найти JAR → java -jar — запустить файл.](../illustrations/03-spring-boot/shag-6-sborka-v-jar.svg)
+
 Останови приложение и собери его:
 
 ```bash
@@ -579,6 +645,8 @@ java -jar target/polka-0.0.1-SNAPSHOT.jar
 
 ## Проверь себя
 
+![/hello — текст. /hello/json — объект JSON. JAR — запуск без IDE.](../illustrations/03-spring-boot/prover-sebya.svg)
+
 - [ ] `/hello?name=Анна` отвечает текстом, `/hello/json` — JSON.
 - [ ] Ты отправила запрос через Postman или curl и видела код статуса и заголовок `Content-Type`.
 - [ ] Ты видела ошибку `required a bean of type ... that could not be found` и можешь объяснить, почему она возникла.
@@ -586,9 +654,13 @@ java -jar target/polka-0.0.1-SNAPSHOT.jar
 
 ## Сверься с готовым кодом
 
+![Симптом — найти шаг урока → Папка code — открыть файл из этого шага → Сравнение — проверить разницу в поведении.](../illustrations/shared/sver-sya-s-gotovym-kodom.svg)
+
 Готовый проект — в папке [code/](code/). Сравнить со своим в IDEA: выдели свою папку `src` и папку `03-spring-boot/code/src` → правый клик → **Compare Directories** (`Ctrl+D`). Различия подсветятся по файлам. Чтобы запустить готовый проект, открой папку `code` в IDEA как отдельный проект и нажми ▶ у `PolkaApplication`.
 
 ## Частые ошибки
+
+![Нет соединения — запущен ли сервер. 404 — есть ли маршрут. Ошибка запуска — прочитай причину в логе.](../illustrations/03-spring-boot/chastye-oshibki.svg)
 
 | Симптом | Причина | Что делать |
 |---|---|---|
@@ -604,16 +676,21 @@ java -jar target/polka-0.0.1-SNAPSHOT.jar
 
 ## Сохрани работу
 
+![Ветка урока — сохранить коммиты → Pull request — проверить и слить → Локальная main — забрать изменения.](../illustrations/shared/sokhrani-rabotu.svg)
+
 ```bash
-git add .
+git add .  # подготовить изменения в корне проекта и его подпапках
 git status            # проверь: в списке нет папок target/ и .idea/
+# Сохранить подготовленные правки в локальной истории с сообщением после -m.
 git commit -m "Каркас приложения на Spring Boot: первый контроллер и сервис"
-git push -u origin lesson-03-spring-boot
+git push -u origin lesson-03-spring-boot  # отправить ветку на GitHub и связать её с удалённой веткой
 ```
 
 Открой pull request и слей его в `main`. Запиши в `NOTES.md` три строки про Spring Boot и три про Maven.
 
 ## Как рассказать на собеседовании
+
+![Зависимость — нужен сервис → Конструктор — Spring передаёт бин → Контроллер — использует сервис.](../illustrations/03-spring-boot/kak-rasskazat-na-sobesedovanii.svg)
 
 > «Проект собран на Spring Boot 4 и Java 21, сборка — Maven. Всеми объектами приложения управляет IoC-контейнер Spring. Зависимости я внедряю через конструктор, а не через `@Autowired` на поле: так поля финальные, а класс легко протестировать без Spring. Настройки лежат в `application.yml`, и их можно переопределить переменными окружения. Приложение собирается в один jar со встроенным Tomcat.»
 
@@ -623,52 +700,74 @@ git push -u origin lesson-03-spring-boot
 
 ## Топ-10 вопросов с собеседований
 
+![IoC — кто создаёт объекты. DI — как передаёт зависимости. Bean — каким объектом управляет.](../illustrations/03-spring-boot/top-10-voprosov-s-sobesedovaniy.svg)
+
 <details><summary>1. Что такое Spring и чем Spring Boot отличается от Spring?</summary>
+
+![Spring — контейнер и зависимости. Spring Boot — стартеры и автоконфигурация.](../illustrations/03-spring-boot/2-spring-i-spring-boot.svg)
 
 Spring — фреймворк, в основе которого IoC-контейнер, плюс модули для веба, работы с данными и безопасности. Spring Boot — надстройка над Spring: стартеры (готовые наборы зависимостей), автоконфигурация (настройка по умолчанию на основе того, что лежит в проекте) и встроенный сервер. С ним приложение запускается из `main` без ручной настройки.
 </details>
 
 <details><summary>2. Что такое IoC и DI?</summary>
 
+![GreetingService — бин в контейнере → Конструктор — Spring передаёт сервис → HelloController — может вызвать greet.](../illustrations/03-spring-boot/4-biny-ioc-i-vnedrenie-zavisimostey.svg)
+
 IoC (инверсия управления) — объекты не создают свои зависимости сами, это делает контейнер. DI (внедрение зависимостей) — способ реализации IoC: контейнер передаёт зависимости в конструктор, поле или сеттер. Плюсы: слабая связанность классов, легко подменить реализацию и протестировать класс.
 </details>
 
 <details><summary>3. Что такое бин и как его объявить?</summary>
+
+![@Component — найден при сканировании. @Bean — получен вызовом метода конфигурации.](../illustrations/03-spring-boot/otvet-3-chto-takoe-bin-i-kak-ego-ob-yavit.svg)
 
 Бин — объект, который создаёт Spring-контейнер и которым он управляет. Объявить: аннотацией `@Component` или её разновидностями (`@Service`, `@Repository`, `@Controller`) на классе, либо методом с `@Bean` в классе с `@Configuration` — для чужих классов или объектов, которые нужно настроить вручную.
 </details>
 
 <details><summary>4. Какие способы внедрения зависимостей бывают и какой лучше?</summary>
 
+![Конструктор — обязательная зависимость. Сеттер — настраиваемая зависимость. Поле — скрытая зависимость класса.](../illustrations/03-spring-boot/otvet-4-kakie-sposoby-vnedreniya-zavisimostey-byvayut-i-kakoy-luchshe.svg)
+
 Через конструктор, поле (`@Autowired`) и сеттер. Лучше через конструктор: зависимости видны явно, поля можно сделать `final`, объект нельзя создать в неполном состоянии, класс легко создать в unit-тесте без Spring.
 </details>
 
 <details><summary>5. Какие scope бывают у бинов?</summary>
+
+![singleton — один на определение в контейнере. prototype — новый при получении. request — один на HTTP-запрос.](../illustrations/03-spring-boot/otvet-5-kakie-scope-byvayut-u-binov.svg)
 
 `singleton` (по умолчанию) — один объект на весь контейнер; `prototype` — новый объект каждый раз, когда бин запрашивают; в веб-приложениях ещё `request` и `session`. Раз бин по умолчанию singleton, в его полях нельзя хранить данные конкретного пользователя: все запросы используют один объект.
 </details>
 
 <details><summary>6. Чем отличаются @Component, @Service, @Repository и @Controller?</summary>
 
+![@Service — сервис. @Repository — доступ к данным. @Controller — обработка запросов.](../illustrations/03-spring-boot/otvet-6-chem-otlichayutsya-component-service-repository-i-controller.svg)
+
 Все объявляют бин. `@Component` — общий случай, остальные уточняют роль класса: `@Service` — бизнес-логика, `@Repository` — доступ к данным (плюс перевод ошибок базы в исключения Spring), `@Controller` — обработка веб-запросов. `@RestController` = `@Controller` + `@ResponseBody`: результат методов уходит в тело ответа (например, JSON), а не считается именем HTML-шаблона.
 </details>
 
 <details><summary>7. Что делает @SpringBootApplication? Что такое автоконфигурация?</summary>
+
+![Сканирование — найти компоненты → Автоконфигурация — добавить нужные бины → Контекст — приложение готово.](../illustrations/03-spring-boot/otvet-7-chto-delaet-springbootapplication-chto-takoe-avtokonfiguratsiya.svg)
 
 Это `@Configuration` + `@EnableAutoConfiguration` + `@ComponentScan`. Автоконфигурация — Spring Boot смотрит на библиотеки в classpath и настройки и сам создаёт нужные бины. Есть драйвер БД и её адрес — будет подключение к базе, есть Spring Security — будет защита. Любую автонастройку можно переопределить своим бином или свойством.
 </details>
 
 <details><summary>8. Что такое Maven? Какие у него фазы и scope зависимостей?</summary>
 
+![compile — основной код → test — прогон тестов → package — упаковка JAR.](../illustrations/03-spring-boot/otvet-8-chto-takoe-maven-kakie-u-nego-fazy-i-scope-zavisimostey.svg)
+
 Инструмент сборки: скачивает зависимости и выполняет жизненный цикл сборки по описанию в `pom.xml`. Основные фазы: `validate`, `compile`, `test`, `package`, `verify`, `install`, `deploy`; запуск фазы выполняет и все предыдущие. Scope зависимостей: `compile`, `runtime`, `test`, `provided`. Альтернатива Maven — Gradle.
 </details>
 
 <details><summary>9. Как Spring MVC обрабатывает HTTP-запрос?</summary>
 
+![Tomcat — принимает HTTP → DispatcherServlet — выбирает обработчик → HelloController — возвращает ответ.](../illustrations/03-spring-boot/6-kak-spring-obrabatyvaet-http-zapros.svg)
+
 Tomcat принимает запрос и передаёт его в DispatcherServlet. Тот по адресу и HTTP-методу находит метод контроллера, передаёт ему параметры из запроса, а результат превращает в ответ — например, через Jackson в JSON. Исключения при этом перехватывают обработчики `@ExceptionHandler`.
 </details>
 
 <details><summary>10. Что такое сервлет, контейнер сервлетов и J2EE/Jakarta EE?</summary>
+
+![Jakarta Servlet — контракт. Tomcat — реализация. Spring MVC — обработка в контроллерах.](../illustrations/03-spring-boot/7-j2ee-java-ee-jakarta-ee-pri-chem-tut-spring.svg)
 
 Сервлет — Java-класс, который обрабатывает HTTP-запросы. Контейнер сервлетов (Tomcat, Jetty) принимает запросы из сети и вызывает сервлеты. Jakarta EE (бывшие J2EE и Java EE) — набор спецификаций серверной Java: Servlet, JPA, Bean Validation, JAX-RS, JAX-WS и другие. Spring Boot построен поверх части из них, поэтому в коде встречаются пакеты `jakarta.*`.
 </details>

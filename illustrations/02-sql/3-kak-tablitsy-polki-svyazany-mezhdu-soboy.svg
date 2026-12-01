@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="158" viewBox="0 0 840 158" role="img" aria-labelledby="title desc">
+  <title id="title">3. Как таблицы «Полки» связаны между собой</title>
+  <desc id="desc">Выдача с user_id 2 и book_id 1 связывает Анну с книгой «Чистый код».</desc>
+  <rect x="0.5" y="0.5" width="839" height="157" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="16" y="15" width="205" height="127" rx="7" fill="white" stroke="#aebfb4" />
+  <rect x="16" y="15" width="205" height="40" rx="7" fill="#deeee5" stroke="none" />
+  <text x="30" y="43" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="650" text-anchor="start">users</text>
+  <text x="30" y="88" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">id = 2</text>
+  <text x="30" y="121" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Анна</text>
+  <rect x="294" y="15" width="252" height="127" rx="7" fill="white" stroke="#aebfb4" />
+  <rect x="294" y="15" width="252" height="40" rx="7" fill="#dcebf6" stroke="none" />
+  <text x="308" y="43" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="650" text-anchor="start">loans</text>
+  <text x="308" y="88" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">user_id = 2</text>
+  <text x="308" y="121" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">book_id = 1</text>
+  <rect x="619" y="15" width="205" height="127" rx="7" fill="white" stroke="#aebfb4" />
+  <rect x="619" y="15" width="205" height="40" rx="7" fill="#ffe6bb" stroke="none" />
+  <text x="633" y="43" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="650" text-anchor="start">books</text>
+  <text x="633" y="88" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">id = 1</text>
+  <text x="633" y="121" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Чистый код</text>
+  <path d="M294 82h-62m6-5-7 5 7 5" stroke="#17685c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M546 114 L616 85" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M610 81 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

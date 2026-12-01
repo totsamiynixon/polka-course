@@ -1,11 +1,15 @@
 # Урок 09. GitHub-витрина: README и CI
 
+![Что увидит человек по ссылке на проект. README знакомит с «Полкой», а CI показывает результат проверки.](../illustrations/09-github/cover.svg)
+
 > **Зачем для собеседования:** ссылку на GitHub открывают ещё до собеседования. За первую минуту человек решает, стоит ли звать тебя дальше: есть ли понятное описание, скриншоты, тесты, проходит ли сборка. Этот урок превращает репозиторий в витрину проекта. Плюс вопросы про CI, которые задают даже стажёрам.
 > **Время:** 2–3 часа.
 > **Готовый код урока:** [code/](code/) — посмотри [code/README.md](code/README.md) как образец.
 > **Обозначения:** ⌨️ — набери руками (тренируем память) · 📋 — можно скопировать (служебный код)
 
 ## Что сделаем
+
+![Скриншоты — показать работу → README — объяснить запуск → Actions — проверить сборку.](../illustrations/09-github/chto-sdelaem.svg)
 
 - Сделаем скриншоты приложения.
 - Напишем README, по которому за две минуты понятно, что это за проект, на чём он сделан и как его запустить.
@@ -17,9 +21,13 @@
 
 ## Часть 1. Теория
 
+![README — что умеет проект. История — как он развивался. CI — проходят ли тесты.](../illustrations/09-github/chast-1-teoriya.svg)
+
 > Около 25 минут чтения.
 
 ### 1. Как смотрят твой GitHub
+
+![Страница проекта — прочитать описание → Код и тесты — открыть пример → Коммиты — посмотреть ход работы.](../illustrations/09-github/1-kak-smotryat-tvoy-github.svg)
 
 Представь рекрутера или разработчика, которому прислали твоё резюме со ссылкой на GitHub. У него десятки кандидатов и пара минут на каждого. Что он делает:
 
@@ -32,6 +40,8 @@
 Если README пустой или там только «Учебный проект», дальше обычно не смотрят. Поэтому README — самый важный файл репозитория.
 
 ### 2. Что должно быть в хорошем README
+
+![Назначение — что может читатель. Скриншот — как выглядит каталог. Запуск — как повторить локально.](../illustrations/09-github/2-chto-dolzhno-byt-v-khoroshem-readme.svg)
 
 README пишут для человека, у которого две минуты. Проверенная структура:
 
@@ -55,6 +65,8 @@ README пишется в формате **Markdown** — простой разм
 
 ### 3. CI: сборка и тесты на каждый push
 
+![Push или PR — изменения на GitHub → Runner — сборка и тесты → Проверка — статус у коммита.](../illustrations/09-github/3-ci-sborka-i-testy-na-kazhdyy-push.svg)
+
 Тесты есть у тебя на компьютере, и это хорошо. Но:
 
 - можно забыть их запустить перед коммитом;
@@ -66,6 +78,8 @@ README пишется в формате **Markdown** — простой разм
 **CD** (Continuous Delivery / Deployment, непрерывная доставка / развёртывание) — следующий шаг: после успешной сборки приложение автоматически готовится к выпуску или сразу выкладывается на сервер. Вместе это называют **CI/CD**. В «Полке» мы делаем только CI.
 
 ### 4. GitHub Actions
+
+![Workflow — события и задачи → Job — машина выполнения → Steps — последовательные шаги.](../illustrations/09-github/4-github-actions.svg)
 
 **GitHub Actions** — встроенный в GitHub инструмент CI/CD. Всё, что нужно, — положить в репозиторий файл с описанием, что делать. Файл лежит в `.github/workflows/` и пишется на YAML:
 
@@ -113,9 +127,13 @@ jobs:
 
 ### 5. Секреты в CI
 
+![GitHub Secrets — хранит секрет → Workflow — ссылка по имени → Шаг CI — получает значение.](../illustrations/09-github/5-sekrety-v-ci.svg)
+
 Иногда сборке нужны пароли — например, чтобы выложить приложение на сервер. Их **никогда** не пишут в workflow-файл: он лежит в репозитории, и его видят все. Для этого в настройках репозитория есть **Secrets** (Settings → Secrets and variables → Actions): туда кладут секрет, а в workflow обращаются к нему как `${{ secrets.ИМЯ }}`. В логах GitHub его значение закрывает звёздочками. Нам секреты пока не нужны, но на собеседовании могут спросить.
 
 ### 6. Защита ветки main
+
+![Pull request — предложение изменений → Обязательная проверка — CI проходит → Merge — обновление main.](../illustrations/09-github/6-zashchita-vetki-main.svg)
 
 В командах обычно включают **защиту ветки** (branch protection): в `main` нельзя пушить напрямую, можно только через pull request, и только когда CI зелёный. Так сломанный код физически не может попасть в основную ветку. На GitHub это настраивается в Settings → Branches (для своего учебного проекта — по желанию).
 
@@ -123,14 +141,20 @@ jobs:
 
 ## Часть 2. Практика
 
+![Оформить проект — README и скриншоты → Добавить workflow — файл сборки → Проверить PR — открыть лог.](../illustrations/09-github/chast-2-praktika.svg)
+
 ### Шаг 0. Ветка под урок
 
+![main — перейти в основную ветку → git pull — забрать изменения → lesson-09-github — создать ветку урока.](../illustrations/09-github/shag-0-vetka-pod-urok.svg)
+
 ```bash
-git switch main && git pull
-git switch -c lesson-09-github
+git switch main && git pull  # перейти на main и при успехе забрать изменения с GitHub
+git switch -c lesson-09-github  # создать от main ветку этого урока и перейти в неё
 ```
 
 ### Шаг 1. Скриншоты
+
+![Каталог «Полки» со списком книг и действиями администратора](code/docs/screenshots/catalog.png)
 
 Запусти приложение и сделай три скриншота:
 
@@ -143,6 +167,8 @@ git switch -c lesson-09-github
 Создай папку `docs/screenshots` и сохрани файлы туда: `catalog.png`, `my-loans.png`, `swagger.png`. Для сравнения — мои скриншоты в [code/docs/screenshots](code/docs/screenshots).
 
 ### Шаг 2. README
+
+![Описание — назначение библиотеки → Демонстрация — снимок каталога → Инструкция — как запустить.](../illustrations/09-github/shag-2-readme.svg)
 
 Замени содержимое `README.md` в корне репозитория.
 
@@ -159,6 +185,8 @@ git switch -c lesson-09-github
 **Коллекция Postman — по желанию, 5 минут.** Положи в репозиторий коллекцию запросов: тогда любой, кто откроет проект, сможет сразу проверить API, а тебе будет что показать на вопрос «как вы тестировали API руками?». 📋 Скопируй файл [code/postman/polka.postman_collection.json](code/postman/polka.postman_collection.json) в папку `postman/` своего репозитория. Это коллекция урока 07, только с названием «Полка API». Если ты собирала в Postman свою коллекцию, можешь выгрузить её: правый клик по коллекции → **Export** → **Export** (если Postman спросит формат — *Collection v2.1*) и сохрани в ту же папку. Абзац про коллекцию в README образца уже есть — в разделе «REST API».
 
 ### Шаг 3. Workflow для CI
+
+![checkout — получить код → setup-java — установить Java 21 → Maven verify — собрать и проверить.](../illustrations/09-github/shag-3-workflow-dlya-ci.svg)
 
 Создай файл `.github/workflows/build.yml` — папка `.github` лежит в **корне** репозитория.
 
@@ -194,15 +222,33 @@ jobs:
 Про `chmod +x mvnw`: в Linux файл можно запустить, только если у него стоит флаг «исполняемый». Windows таких флагов не знает, и при коммите с Windows флаг может потеряться. Тогда на машине GitHub получится `./mvnw: Permission denied`. `chmod +x` ставит флаг перед запуском. Можно ещё один раз записать флаг прямо в Git:
 
 ```bash
-git update-index --chmod=+x mvnw
+git update-index --chmod=+x mvnw  # подготовить у mvnw признак исполняемого файла для Linux
 ```
+
+**Сверка рабочего дерева после шага 3** · ветка `lesson-09-github`
+
+```text
+polka/
+├── docs/screenshots/
+│   ├── catalog.png                                      шаг 1
+│   ├── my-loans.png                                     шаг 1
+│   └── swagger.png                                      шаг 1
+├── README.md                                            шаг 2 · обновлён
+├── postman/polka.postman_collection.json                шаг 2 · по желанию
+└── .github/workflows/build.yml                          шаг 3 · запуск CI
+```
+
+Проверь регистр имён PNG и путь `.github/workflows/` от корня `polka/`. После слияния в шаге 4 статус сборки, описание и правила ветки проверяй на GitHub.
 
 ### Шаг 4. Первый запуск CI
 
+![Push ветки — событие GitHub → Вкладка Actions — найти запуск → Лог шага — прочитать результат.](../illustrations/09-github/shag-4-pervyy-zapusk-ci.svg)
+
 ```bash
-git add .
+git add .  # подготовить изменения в корне проекта и его подпапках
+# Сохранить подготовленные правки в локальной истории с сообщением после -m.
 git commit -m "README с описанием проекта, скриншоты и CI на GitHub Actions"
-git push -u origin lesson-09-github
+git push -u origin lesson-09-github  # отправить ветку на GitHub и связать её с удалённой веткой
 ```
 
 Открой pull request. Внизу страницы PR появится блок проверок: сначала жёлтый кружок «build — In progress», через пару минут — зелёная галочка **All checks have passed**. Нажми **Details** — откроется лог сборки, как в терминале: видно каждый шаг и все тесты.
@@ -215,11 +261,15 @@ git push -u origin lesson-09-github
 
 ### Шаг 5. Значок сборки
 
+![Workflow build — результат CI → Значок в README — статус ветки → Переход по ссылке — история запусков.](../illustrations/09-github/shag-5-znachok-sborki.svg)
+
 Открой главную страницу репозитория. Значок в README теперь показывает **build: passing** — и будет обновляться при каждом push. Если CI сломается, значок станет красным.
 
 Если значок пишет «no status» — проверь в ссылке имя пользователя и имя файла (`build.yml`), а также что CI хотя бы раз запускался в ветке `main`.
 
 ### Шаг 6. Оформление страницы репозитория
+
+![About — описание проекта. Topics — технологии. Pinned — проект в профиле.](../illustrations/09-github/shag-6-oformlenie-stranitsy-repozitoriya.svg)
 
 На главной странице репозитория, справа от списка файлов, есть блок **About** с шестерёнкой. Нажми её и заполни:
 
@@ -230,11 +280,15 @@ git push -u origin lesson-09-github
 
 ### Шаг 7. Защита main (по желанию)
 
+![Правило для main — требовать проверку → Новый PR — CI выполняет тесты → Слияние — после успеха.](../illustrations/09-github/shag-7-zashchita-main-po-zhelaniyu.svg)
+
 **Settings → Branches → Add branch ruleset** (или *Add classic branch protection rule*) → для ветки `main` включи **Require a pull request before merging** и **Require status checks to pass** (выбери проверку `test`). Теперь даже ты сама не сможешь запушить в `main` в обход CI — ровно как в настоящей команде. Этим можно похвастаться на собеседовании.
 
 ---
 
 ## Проверь себя
+
+![README — понятен запуск. Скриншоты — видны на GitHub. CI — успешная сборка.](../illustrations/09-github/prover-sebya.svg)
 
 - [ ] В README есть описание, скриншот, технологии, команды запуска, тестовые пользователи, таблица API и архитектурные решения.
 - [ ] Команды из раздела «Как запустить» работают, если выполнить их по порядку.
@@ -244,9 +298,13 @@ git push -u origin lesson-09-github
 
 ## Сверься с готовым кодом
 
+![Симптом — найти шаг урока → Папка code — открыть файл из этого шага → Сравнение — проверить разницу в поведении.](../illustrations/shared/sver-sya-s-gotovym-kodom.svg)
+
 Образец README — [code/README.md](code/README.md), workflow — [code/.github/workflows/build.yml](code/.github/workflows/build.yml), коллекция Postman — [code/postman/](code/postman/polka.postman_collection.json). Код приложения в этом уроке не меняется.
 
 ## Частые ошибки
+
+![Нет запуска — проверь путь workflow. Упал шаг — открой его лог. Нет снимка — проверь путь к PNG.](../illustrations/09-github/chastye-oshibki.svg)
 
 | Симптом | Причина | Что делать |
 |---|---|---|
@@ -259,9 +317,13 @@ git push -u origin lesson-09-github
 
 ## Сохрани работу
 
+![Ветка урока — сохранить коммиты → Pull request — проверить и слить → Локальная main — забрать изменения.](../illustrations/shared/sokhrani-rabotu.svg)
+
 Всё уже сохранено в шаге 4. Проверь, что PR слит в `main`, и допиши в `NOTES.md` про CI и GitHub Actions.
 
 ## Как рассказать на собеседовании
+
+![Изменение — ветка в GitHub → Проверка — Maven в чистой среде → Результат — виден прямо в PR.](../illustrations/09-github/kak-rasskazat-na-sobesedovanii.svg)
 
 > «Проект лежит на GitHub. В README — описание, скриншоты, стек, команды запуска и архитектурные решения. Настроен CI на GitHub Actions: на каждый push и pull request поднимается чистая машина, собирается проект и прогоняются все тесты, включая интеграционные с PostgreSQL в Testcontainers. Работаю через pull request'ы, в main без зелёной сборки ничего не попадает.»
 
@@ -271,52 +333,74 @@ git push -u origin lesson-09-github
 
 ## Топ-10 вопросов с собеседований
 
+![Workflow — что запускать. Runner — где исполнять. Badge — где увидеть статус.](../illustrations/09-github/top-10-voprosov-s-sobesedovaniy.svg)
+
 <details><summary>1. Что такое CI и CD?</summary>
+
+![CI — сборка и тесты. CD — доставка или развёртывание.](../illustrations/09-github/otvet-1-chto-takoe-ci-i-cd.svg)
 
 CI (Continuous Integration) — на каждое изменение в репозитории автоматически запускаются сборка и тесты, и ошибки видны сразу, до слияния в основную ветку. CD (Continuous Delivery / Deployment) — после успешной сборки приложение автоматически готовится к выпуску (delivery) или сразу выкладывается на сервер (deployment).
 </details>
 
 <details><summary>2. Зачем CI, если тесты можно запустить у себя?</summary>
 
+![Изменение — ветка в GitHub → Проверка — Maven в чистой среде → Результат — виден прямо в PR.](../illustrations/09-github/kak-rasskazat-na-sobesedovanii.svg)
+
 Локально тесты можно забыть запустить, а сборка может зависеть от твоего компьютера (незакоммиченный файл, другая версия Java). CI собирает проект с нуля на чистой машине по каждому изменению, и всей команде видно результат прямо в pull request.
 </details>
 
 <details><summary>3. Из чего состоит workflow GitHub Actions?</summary>
+
+![Workflow — события и задачи → Job — машина выполнения → Steps — последовательные шаги.](../illustrations/09-github/4-github-actions.svg)
 
 YAML-файл в `.github/workflows/`. В нём: события запуска (`on: push, pull_request`), задачи (`jobs`), для каждой — машина (`runs-on`) и шаги (`steps`). Шаг — готовое действие (`uses: actions/checkout`) или своя команда (`run: ./mvnw verify`).
 </details>
 
 <details><summary>4. Как хранить пароли и ключи в CI?</summary>
 
+![GitHub Secrets — хранит секрет → Workflow — ссылка по имени → Шаг CI — получает значение.](../illustrations/09-github/5-sekrety-v-ci.svg)
+
 Не в коде и не в workflow-файле, а в секретах репозитория (GitHub Secrets). В workflow к ним обращаются как `${{ secrets.ИМЯ }}`, а в логах значения скрываются.
 </details>
 
 <details><summary>5. Что такое защита ветки (branch protection)?</summary>
+
+![Pull request — предложение изменений → Обязательная проверка — CI проходит → Merge — обновление main.](../illustrations/09-github/6-zashchita-vetki-main.svg)
 
 Правила для важной ветки, обычно `main`: запрещён прямой push, изменения только через pull request, обязательна зелёная CI-проверка и (в командах) одобрение ревьюера. Так в основную ветку не попадает сломанный или непроверенный код.
 </details>
 
 <details><summary>6. Как устроен процесс разработки в команде?</summary>
 
+![Ветка — изолированные правки → Pull request — обзор и тесты → main — проверенные изменения.](../illustrations/09-github/otvet-6-kak-ustroen-protsess-razrabotki-v-komande.svg)
+
 Задача → отдельная ветка → коммиты → push → pull request → автоматические проверки CI и code review коллег → исправления по замечаниям → слияние в main → (при CD) автоматическое развёртывание.
 </details>
 
 <details><summary>7. Что должно быть в README проекта?</summary>
+
+![Назначение — что может читатель. Скриншот — как выглядит каталог. Запуск — как повторить локально.](../illustrations/09-github/2-chto-dolzhno-byt-v-khoroshem-readme.svg)
 
 Что это за проект и зачем, как его запустить (конкретные команды), технологии, как запустить тесты. Для портфолио — ещё скриншоты, тестовые пользователи, описание API и архитектурные решения.
 </details>
 
 <details><summary>8. Чем mvn test отличается от mvn package и mvn verify?</summary>
 
+![test — прогнать тесты → package — упаковать JAR → verify — проверить сборку.](../illustrations/cheatsheet/maven.svg)
+
 Это фазы жизненного цикла Maven, каждая выполняет все предыдущие. `test` — компиляция и unit/интеграционные тесты; `package` — плюс упаковка в jar; `verify` — плюс дополнительные проверки после упаковки. В CI обычно запускают `verify`.
 </details>
 
 <details><summary>9. Что такое артефакт сборки?</summary>
 
+![Исходники — код и ресурсы → Maven — сборка → JAR — артефакт для запуска.](../illustrations/09-github/otvet-9-chto-takoe-artefakt-sborki.svg)
+
 Результат сборки, который можно запустить или выложить: у нас — jar-файл в папке `target/`. В CI/CD артефакты сохраняют, чтобы развёртывать ровно ту версию, которая прошла все проверки.
 </details>
 
 <details><summary>10. Что ты делаешь, если CI упал?</summary>
+
+![Упала проверка — открыть лог шага → Причина — повторить тест локально → Исправление — новый коммит.](../illustrations/09-github/otvet-10-chto-ty-delaesh-esli-ci-upal.svg)
 
 Открываю лог упавшего шага, нахожу первую ошибку (компиляция, тест, окружение), воспроизвожу её локально, исправляю в той же ветке и пушу — CI запускается снова. Пока проверка красная, ветку не сливают.
 </details>

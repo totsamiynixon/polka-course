@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="260" viewBox="0 0 840 260" role="img" aria-labelledby="title desc">
+  <title id="title">Как каталог превращается в страницу</title>
+  <desc id="desc">Как каталог превращается в страницу. Контроллер передаёт книги в шаблон Thymeleaf</desc>
+  <rect x="0.5" y="0.5" width="839" height="259" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <rect x="0.5" y="0.5" width="839" height="259" rx="12" fill="#193d37" stroke="none" />
+  <text x="32" y="48" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="650" text-anchor="start">Как каталог</text>
+  <text x="32" y="94" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="650" text-anchor="start">превращается в</text>
+  <text x="32" y="140" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="650" text-anchor="start">страницу</text>
+  <text x="32" y="195" fill="#ceeadc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Контроллер передаёт книги в шаблон</text>
+  <text x="32" y="225" fill="#ceeadc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Thymeleaf</text>
+  <path d="M474 152 Q610 26 747 142" stroke="#739c89" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="510" cy="136" r="45" fill="none" stroke="#52796c" stroke-width="1" />
+  <circle cx="510" cy="136" r="35" fill="#deeee5" stroke="none" stroke-width="1" />
+  <g transform="translate(489 115) scale(1.3125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="16" cy="7" rx="11" ry="4" />
+    <path d="M5 7v17c0 5 22 5 22 0V7M5 15c0 5 22 5 22 0" />
+  </g>
+  <text x="510" y="199" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Данные</text>
+  <circle cx="640" cy="96" r="45" fill="none" stroke="#52796c" stroke-width="1" />
+  <circle cx="640" cy="96" r="35" fill="#dcebf6" stroke="none" stroke-width="1" />
+  <g transform="translate(619 75) scale(1.3125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m16 3 14 7-14 7-14-7zm-14 14 14 7 14-7M2 24l14 7 14-7" />
+  </g>
+  <text x="640" y="159" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Шаблон</text>
+  <circle cx="764" cy="136" r="45" fill="none" stroke="#52796c" stroke-width="1" />
+  <circle cx="764" cy="136" r="35" fill="#ffe6bb" stroke="none" stroke-width="1" />
+  <g transform="translate(743 115) scale(1.3125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="4" width="28" height="24" rx="3" />
+    <path d="M2 11h28M6 8h1m3 0h1m-4 9h15m-15 5h10" />
+  </g>
+  <text x="764" y="199" fill="#fffae9" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Страница</text>
+</svg>

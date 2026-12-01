@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="161" viewBox="0 0 840 161" role="img" aria-labelledby="title desc">
+  <title id="title">8. Проблема N+1</title>
+  <desc id="desc">В песочнице урока обход выдач с ленивыми связями выполняет 10 запросов. JOIN FETCH загружает те же данные одним запросом.</desc>
+  <rect x="0.5" y="0.5" width="839" height="160" rx="12" fill="#faf9f2" stroke="#d7ded1" />
+  <text x="22" y="51" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Ленивая загрузка</text>
+  <text x="22" y="123" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">JOIN FETCH</text>
+  <rect x="265" y="26" width="34" height="32" rx="4" fill="#ffe6bb" stroke="#aebfb4" />
+  <rect x="308" y="26" width="34" height="32" rx="4" fill="#dcebf6" stroke="#aebfb4" />
+  <rect x="351" y="26" width="34" height="32" rx="4" fill="#dcebf6" stroke="#aebfb4" />
+  <rect x="394" y="26" width="34" height="32" rx="4" fill="#dcebf6" stroke="#aebfb4" />
+  <rect x="437" y="26" width="34" height="32" rx="4" fill="#dcebf6" stroke="#aebfb4" />
+  <rect x="480" y="26" width="34" height="32" rx="4" fill="#dcebf6" stroke="#aebfb4" />
+  <rect x="523" y="26" width="34" height="32" rx="4" fill="#dcebf6" stroke="#aebfb4" />
+  <rect x="566" y="26" width="34" height="32" rx="4" fill="#dcebf6" stroke="#aebfb4" />
+  <rect x="609" y="26" width="34" height="32" rx="4" fill="#dcebf6" stroke="#aebfb4" />
+  <rect x="652" y="26" width="34" height="32" rx="4" fill="#dcebf6" stroke="#aebfb4" />
+  <rect x="265" y="98" width="34" height="32" rx="4" fill="#deeee5" stroke="#aebfb4" />
+  <text x="810" y="50" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="650" text-anchor="end">10 SQL</text>
+  <text x="810" y="122" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="650" text-anchor="end">1 SQL</text>
+  <path d="M20 78H819" stroke="#aebfb4" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
