@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="268" viewBox="0 0 740 268" role="img" aria-labelledby="title desc">
+<title id="title">На каком шаге потерялась таблица?</title>
+<desc id="desc">Если соединение не открывается, проверяем контейнер и адрес. Если соединение есть, но users не найдена, проверяем выбранную базу и существование таблицы. После схемы users пуста, после загрузки в ней пять строк.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="266" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">На каком шаге потерялась таблица?</text>
+<rect x="22" y="79" width="158" height="81" rx="6" fill="#fff" stroke="#1c3536"/>
+<rect x="24" y="81" width="154" height="23" rx="4" fill="#e7effa" stroke="none"/>
+<text x="32" y="99" font-size="15" font-weight="650" fill="#1c3536" text-anchor="start">DBeaver</text>
+<text x="32" y="126" font-size="16" font-weight="450" fill="#1c3536" text-anchor="start">Запрос к users</text>
+<path d="M101 161 v9 m-24 0 h48" stroke="#1c3536" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M193 117 L283 117" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275 121 L283 117 L275 113" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(300 85) scale(1)">
+<path d="M0 10 Q0 -3 47 -3 Q94 -3 94 10 V62 Q94 75 47 75 Q0 75 0 62 Z" stroke="#166953" stroke-width="2" fill="#e1f1e8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 10 Q4 27 47 26 Q88 26 94 10" stroke="#166953" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="47" y="54" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">polka</text>
+</g>
+<path d="M411 117 L506 117" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M498 121 L506 117 L498 113" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="529" y="78" width="180" height="69" rx="7" fill="#e9e9df" stroke="none"/>
+<rect x="526" y="75" width="180" height="69" rx="7" fill="#fff" stroke="#b7c8c0"/>
+<rect x="526" y="75" width="180" height="30" rx="7" fill="#e1f1e8" stroke="none"/>
+<text x="536" y="97" font-size="17" font-weight="650" fill="#1c3536" text-anchor="start">users</text>
+<text x="536" y="130" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">0 → 5 строк</text>
+<text x="26" y="201" font-size="18" font-weight="650" fill="#993b29" text-anchor="start">Нет соединения?</text>
+<text x="309" y="201" font-size="18" font-weight="650" fill="#1c3536" text-anchor="start">База polka?</text>
+<text x="517" y="201" font-size="18" font-weight="650" fill="#1c3536" text-anchor="start">Есть таблица?</text>
+<text x="24" y="243" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">Сначала проверь связь, затем имя базы. Схема создаёт таблицу, seed заполняет строки.</text>
+</g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="270" viewBox="0 0 740 270" role="img" aria-labelledby="title desc">
+<title id="title">Что происходит с карточкой «Изучаем SQL»?</title>
+<desc id="desc">INSERT создаёт строку 11 с двумя экземплярами, UPDATE меняет число на три, DELETE удаляет строку. Чтение SELECT само не меняет каталог.</desc>
+<defs>
+<g id="book">
+<path d="M4 5 L43 1 Q47 1 47 5 L47 53 L8 58 Q3 59 3 53 Z" stroke="#1c3536" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 55 L45 50 L45 54 L9 59 Q3 59 3 55 Q3 52 8 51 L46 46" stroke="#1c3536" fill="#fff5ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11 7 L11 48" stroke="#956c3b" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</defs>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="268" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">Что происходит с карточкой «Изучаем SQL»?</text>
+<text x="124" y="82" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">Добавили · INSERT</text>
+<text x="375" y="82" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">Изменили · UPDATE</text>
+<text x="622" y="82" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">Удалили · DELETE</text>
+<g transform="translate(79 106) scale(0.82)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">11</text>
+</g>
+<g transform="translate(126 106) scale(0.82)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">11</text>
+</g>
+<path d="M72 159 h108 m-7 0 v5 M79 159 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 134 L254 134" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M246 138 L254 134 L246 130" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(302 106) scale(0.82)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">11</text>
+</g>
+<g transform="translate(349 106) scale(0.82)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">11</text>
+</g>
+<g transform="translate(396 106) scale(0.82)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">11</text>
+</g>
+<path d="M297 159 h149 m-7 0 v5 M304 159 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 134 L541 134" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M533 138 L541 134 L533 130" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M561 159 h130 m-7 0 v5 M568 159 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="124" y="194" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">2 экземпляра</text>
+<text x="375" y="194" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">3 экземпляра</text>
+<text x="622" y="194" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">строки 11 нет</text>
+<text x="24" y="244" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">Смотри на один и тот же номер 11. SELECT только показывает, что лежит в каталоге.</text>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="241" viewBox="0 0 740 241" role="img" aria-labelledby="title desc">
+<title id="title">Что именно попадёт на GitHub?</title>
+<desc id="desc">После git add и commit в истории проекта сохраняются файлы sql, а после push коммит виден в удалённой ветке. Строки учебной базы остаются в PostgreSQL.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="239" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">Что именно попадёт на GitHub?</text>
+<rect x="28" y="73" width="200" height="98" rx="7" fill="#e9e9df" stroke="none"/>
+<rect x="25" y="70" width="200" height="98" rx="7" fill="#fff" stroke="#b7c8c0"/>
+<rect x="25" y="70" width="200" height="30" rx="7" fill="#e1f1e8" stroke="none"/>
+<text x="35" y="92" font-size="17" font-weight="650" fill="#1c3536" text-anchor="start">Папка sql/</text>
+<text x="35" y="125" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">01-schema.sql</text>
+<text x="35" y="154" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">02-seed.sql …</text>
+<path d="M236 120 L305 120" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M297 124 L305 120 L297 116" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="273" y="98" font-size="16" font-weight="600" fill="#1c3536" text-anchor="middle">commit</text>
+<rect x="323" y="102" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M329 108 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="346" y="129" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">Git</text>
+<path d="M385 120 L470 120" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462 124 L470 120 L462 116" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="426" y="98" font-size="16" font-weight="600" fill="#1c3536" text-anchor="middle">push</text>
+<rect x="491" y="74" width="225" height="69" rx="7" fill="#e9e9df" stroke="none"/>
+<rect x="488" y="71" width="225" height="69" rx="7" fill="#fff" stroke="#b7c8c0"/>
+<rect x="488" y="71" width="225" height="30" rx="7" fill="#e1f1e8" stroke="none"/>
+<text x="498" y="93" font-size="17" font-weight="650" fill="#1c3536" text-anchor="start">Ветка на GitHub</text>
+<text x="498" y="126" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">lesson-02-sql</text>
+<text x="24" y="210" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">Сохраняются скрипты. Чтобы увидеть Анну и книги в другой базе, выполни</text>
+<text x="24" y="231" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">скрипты схемы и данных в этой базе.</text>
+</g>
+</svg>

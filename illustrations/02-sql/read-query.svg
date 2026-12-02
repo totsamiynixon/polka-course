@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="359" viewBox="0 0 740 359" role="img" aria-labelledby="title desc">
+<title id="title">Как из восьми выдач выбрать одного читателя?</title>
+<desc id="desc">Сначала у Анны три выдачи, у Бориса три, у Веры две. Возвраты 3 и 5 убираем, в каждой группе остаётся по две выдачи. Читаем имена по алфавиту и берём первую строку — Анну.</desc>
+<defs>
+<g id="anna">
+<circle cx="32" cy="32" r="31" fill="#e1f1e8"/>
+      <path d="M14 37 Q10 3 33 4 Q54 4 52 41 L44 46 L17 43 Z" stroke="#4b3439" fill="#4b3439" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 61 Q7 44 26 42 L36 42 Q55 42 60 61 Z" stroke="#166953" fill="#166953" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="27" y="35" width="10" height="12" rx="3" fill="#efba91" stroke="none"/>
+      <path d="M18 20 Q18 6 33 7 Q48 8 47 24 Q47 39 34 42 Q20 42 18 26 Z" stroke="#4b3439" fill="#efba91" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17 25 Q14 7 28 6 Q46 0 49 23 Q34 24 28 13 Q24 22 17 25 Z" stroke="#4b3439" fill="#4b3439" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="26" r="1.2" fill="#1c3536"/>
+      <circle cx="39" cy="26" r="1.2" fill="#1c3536"/>
+      <path d="M30 33 Q33 35 36 32" stroke="#1c3536" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="boris">
+<circle cx="32" cy="32" r="31" fill="#e7effa"/>
+      <path d="M5 61 Q7 44 26 42 L36 42 Q55 42 60 61 Z" stroke="#285a91" fill="#285a91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="27" y="35" width="10" height="12" rx="3" fill="#d99b73" stroke="none"/>
+      <path d="M18 20 Q18 6 33 7 Q48 8 47 24 Q47 39 34 42 Q20 42 18 26 Z" stroke="#413b33" fill="#d99b73" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 23 Q14 13 19 9 L16 6 Q25 8 33 4 Q49 3 48 20 L41 16 L21 19 Z" stroke="#413b33" fill="#413b33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="26" r="1.2" fill="#1c3536"/>
+      <circle cx="39" cy="26" r="1.2" fill="#1c3536"/>
+      <path d="M30 33 Q33 35 36 32" stroke="#1c3536" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="vera">
+<circle cx="32" cy="32" r="31" fill="#f4e9f4"/>
+      <path d="M14 37 Q10 3 33 4 Q54 4 52 41 L44 46 L17 43 Z" stroke="#865530" fill="#865530" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 61 Q7 44 26 42 L36 42 Q55 42 60 61 Z" stroke="#795286" fill="#795286" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="27" y="35" width="10" height="12" rx="3" fill="#efba91" stroke="none"/>
+      <path d="M18 20 Q18 6 33 7 Q48 8 47 24 Q47 39 34 42 Q20 42 18 26 Z" stroke="#865530" fill="#efba91" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17 25 Q14 7 28 6 Q46 0 49 23 Q34 24 28 13 Q24 22 17 25 Z" stroke="#865530" fill="#865530" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="26" r="1.2" fill="#1c3536"/>
+      <circle cx="39" cy="26" r="1.2" fill="#1c3536"/>
+      <path d="M30 33 Q33 35 36 32" stroke="#1c3536" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</defs>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="357" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">Как из восьми выдач выбрать одного читателя?</text>
+<text x="24" y="78" font-size="18" font-weight="600" fill="#1c3536" text-anchor="start">Чьи это карточки? Перечёркнутые выдачи уже закрыты.</text>
+<g transform="translate(27 105) scale(0.65)">
+<use href="#anna" xlink:href="#anna"/>
+</g>
+<text x="78" y="132" font-size="18" font-weight="650" fill="#1c3536" text-anchor="start">Анна</text>
+<rect x="27" y="162" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M33 168 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="189" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">1</text>
+<rect x="79" y="162" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M85 168 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="102" y="189" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">2</text>
+<rect x="131" y="162" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M137 168 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="154" y="189" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">3</text>
+<path d="M132 195 l43 -30" stroke="#993b29" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="27" y="225" font-size="18" font-weight="650" fill="#166953" text-anchor="start">Осталось: 2</text>
+<g transform="translate(268 105) scale(0.65)">
+<use href="#boris" xlink:href="#boris"/>
+</g>
+<text x="319" y="132" font-size="18" font-weight="650" fill="#1c3536" text-anchor="start">Борис</text>
+<rect x="268" y="162" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M274 168 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="291" y="189" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">4</text>
+<rect x="320" y="162" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M326 168 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="343" y="189" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">5</text>
+<path d="M321 195 l43 -30" stroke="#993b29" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="372" y="162" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M378 168 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="395" y="189" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">6</text>
+<text x="268" y="225" font-size="18" font-weight="650" fill="#166953" text-anchor="start">Осталось: 2</text>
+<g transform="translate(509 105) scale(0.65)">
+<use href="#vera" xlink:href="#vera"/>
+</g>
+<text x="560" y="132" font-size="18" font-weight="650" fill="#1c3536" text-anchor="start">Вера</text>
+<rect x="509" y="162" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M515 168 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="532" y="189" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">7</text>
+<rect x="561" y="162" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M567 168 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="584" y="189" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">8</text>
+<text x="509" y="225" font-size="18" font-weight="650" fill="#166953" text-anchor="start">Осталось: 2</text>
+<path d="M24 248 H716" stroke="#b7c8c0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="278" font-size="18" font-weight="450" fill="#1c3536" text-anchor="start">Все три группы проходят условие «ровно 2». Сортируем имена.</text>
+<text x="26" y="317" font-size="21" font-weight="650" fill="#1c3536" text-anchor="start">Анна     Борис     Вера</text>
+<path d="M279 310 L405 310" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M397 314 L405 310 L397 306" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="429" y="294" width="190" height="30" rx="5" fill="#e1f1e8" stroke="none"/>
+<text x="524" y="315" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">Анна · 2 выдачи</text>
+<text x="24" y="344" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">LIMIT 1 берёт первую строку после сортировки.</text>
+</g>
+</svg>

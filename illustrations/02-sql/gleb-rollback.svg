@@ -1,34 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="409" viewBox="0 0 840 409" role="img" aria-labelledby="title desc">
-<title id="title">Какая выдача Глеба переживёт ROLLBACK?</title>
-<desc id="desc">Шаг 7, блоки 1 и 2. В таблице — число выдач Глеба сразу после указанного действия.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="299" viewBox="0 0 740 299" role="img" aria-labelledby="title desc">
+<title id="title">Какая книга останется записана на Глеба?</title>
+<desc id="desc">Глеб берёт книгу 9 и подтверждает операцию COMMIT. В следующей транзакции добавляет книгу 10, но отменяет её командой ROLLBACK. После этого в журнале только книга 9.</desc>
+<defs>
+<g id="gleb">
+<circle cx="32" cy="32" r="31" fill="#fff0dd"/>
+      <path d="M5 61 Q7 44 26 42 L36 42 Q55 42 60 61 Z" stroke="#90431d" fill="#90431d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="27" y="35" width="10" height="12" rx="3" fill="#ad7653" stroke="none"/>
+      <path d="M18 20 Q18 6 33 7 Q48 8 47 24 Q47 39 34 42 Q20 42 18 26 Z" stroke="#4e3026" fill="#ad7653" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17 21 Q15 9 22 8 Q27 0 32 6 Q41 -1 46 8 Q51 10 48 21 L43 16 L21 18 Z" stroke="#4e3026" fill="#4e3026" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="26" r="1.2" fill="#1c3536"/>
+      <circle cx="39" cy="26" r="1.2" fill="#1c3536"/>
+      <path d="M30 33 Q33 35 36 32" stroke="#1c3536" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 24 L28 24 M36 24 L44 24 M29 25 L35 25" stroke="#1c3536" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="book">
+<path d="M4 5 L43 1 Q47 1 47 5 L47 53 L8 58 Q3 59 3 53 Z" stroke="#1c3536" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 55 L45 50 L45 54 L9 59 Q3 59 3 55 Q3 52 8 51 L46 46" stroke="#1c3536" fill="#fff5ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11 7 L11 48" stroke="#956c3b" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</defs>
 <g font-family="Segoe UI, Arial, sans-serif">
-<rect x="0.5" y="0.5" width="839" height="408" rx="12" fill="#fbfaf5" stroke="#b8c8bc"/>
-<text x="26" y="39" font-size="27" fill="#193634" font-weight="700" text-anchor="start">Какая выдача Глеба переживёт ROLLBACK?</text>
-<text x="26" y="69" font-size="18" fill="#48635e" font-weight="400" text-anchor="start">Шаг 7, блоки 1 и 2. В таблице — число выдач Глеба сразу после указанного действия.</text>
-<text x="26" y="108" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Действие Глеба</text>
-<text x="415" y="108" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">В его сеансе</text>
-<text x="640" y="108" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">После фиксации¹</text>
-<rect x="26" y="124" width="788" height="35" rx="5" fill="#ffffff" stroke="none"/>
-<text x="40" y="148" font-size="18" fill="#193634" font-weight="400" text-anchor="start">До выдачи</text>
-<text x="463" y="149" font-size="21" fill="#193634" font-weight="650" text-anchor="middle">0</text>
-<text x="713" y="149" font-size="21" fill="#193634" font-weight="650" text-anchor="middle">0</text>
-<rect x="26" y="164" width="788" height="35" rx="5" fill="#ffffff" stroke="none"/>
-<text x="40" y="188" font-size="18" fill="#193634" font-weight="400" text-anchor="start">BEGIN · INSERT книги 9</text>
-<text x="463" y="189" font-size="21" fill="#193634" font-weight="650" text-anchor="middle">1</text>
-<text x="713" y="189" font-size="21" fill="#193634" font-weight="650" text-anchor="middle">0</text>
-<rect x="26" y="204" width="788" height="35" rx="5" fill="#dceee4" stroke="none"/>
-<text x="40" y="228" font-size="18" fill="#193634" font-weight="400" text-anchor="start">COMMIT</text>
-<text x="463" y="229" font-size="21" fill="#193634" font-weight="650" text-anchor="middle">1</text>
-<text x="713" y="229" font-size="21" fill="#193634" font-weight="650" text-anchor="middle">1</text>
-<rect x="26" y="244" width="788" height="35" rx="5" fill="#fae5d7" stroke="none"/>
-<text x="40" y="268" font-size="18" fill="#193634" font-weight="400" text-anchor="start">BEGIN · INSERT книги 10</text>
-<text x="463" y="269" font-size="21" fill="#193634" font-weight="650" text-anchor="middle">2</text>
-<text x="713" y="269" font-size="21" fill="#193634" font-weight="650" text-anchor="middle">1</text>
-<rect x="26" y="284" width="788" height="35" rx="5" fill="#dceee4" stroke="none"/>
-<text x="40" y="308" font-size="18" fill="#193634" font-weight="400" text-anchor="start">ROLLBACK</text>
-<text x="463" y="309" font-size="21" fill="#193634" font-weight="650" text-anchor="middle">1</text>
-<text x="713" y="309" font-size="21" fill="#193634" font-weight="650" text-anchor="middle">1</text>
-<text x="26" y="353" font-size="17" fill="#48635e" font-weight="400" text-anchor="start">¹ Что увидит другой сеанс при новом SELECT в режиме READ COMMITTED.</text>
-<text x="26" y="384" font-size="19" fill="#193634" font-weight="650" text-anchor="start">После отката у Глеба остаётся «Преступление и наказание» (книга 9).</text>
+<rect x="1" y="1" width="738" height="297" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">Какая книга останется записана на Глеба?</text>
+<text x="117" y="82" font-size="18" font-weight="600" fill="#1c3536" text-anchor="middle">После COMMIT</text>
+<g transform="translate(35 114) scale(0.64)">
+<use href="#gleb" xlink:href="#gleb"/>
+</g>
+<g transform="translate(90 114) scale(0.65)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">9</text>
+</g>
+<path d="M87 159 h90 m-7 0 v5 M94 159 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="122" y="193" font-size="16" font-weight="600" fill="#1c3536" text-anchor="middle">1 выдача</text>
+<text x="354" y="82" font-size="18" font-weight="600" fill="#1c3536" text-anchor="middle">До отката</text>
+<g transform="translate(272 114) scale(0.64)">
+<use href="#gleb" xlink:href="#gleb"/>
+</g>
+<g transform="translate(327 114) scale(0.65)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">9</text>
+</g>
+<g transform="translate(363 114) scale(0.65)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">10</text>
+</g>
+<path d="M324 159 h90 m-7 0 v5 M331 159 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="359" y="193" font-size="16" font-weight="600" fill="#1c3536" text-anchor="middle">2 в его сеансе</text>
+<text x="591" y="82" font-size="18" font-weight="600" fill="#1c3536" text-anchor="middle">После ROLLBACK</text>
+<g transform="translate(509 114) scale(0.64)">
+<use href="#gleb" xlink:href="#gleb"/>
+</g>
+<g transform="translate(564 114) scale(0.65)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">9</text>
+</g>
+<path d="M561 159 h90 m-7 0 v5 M568 159 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="596" y="193" font-size="16" font-weight="600" fill="#1c3536" text-anchor="middle">снова 1 выдача</text>
+<path d="M199 139 L250 139" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M242 143 L250 139 L242 135" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M441 139 L490 139" stroke="#993b29" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M482 143 L490 139 L482 135" stroke="#993b29" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 217 H716" stroke="#b7c8c0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="247" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">Книга 9 записана в первой транзакции. Откат стирает только новую запись о книге 10.</text>
+<text x="24" y="271" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">Второй читатель, открывший журнал до отката, видел только подтверждённую выдачу.</text>
 </g>
 </svg>

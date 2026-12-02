@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="279" viewBox="0 0 740 279" role="img" aria-labelledby="title desc">
+<title id="title">Убрать карточку, все карточки или сам ящик?</title>
+<desc id="desc">Три независимых примера начинаются с таблицы, где есть строки 1, 2 и 3. DELETE по id 2 оставляет 1 и 3, TRUNCATE оставляет пустую таблицу, DROP TABLE удаляет таблицу.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="277" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">Убрать карточку, все карточки или сам ящик?</text>
+<text x="124" y="81" font-size="18" font-weight="600" fill="#1c3536" text-anchor="middle">DELETE · id = 2</text>
+<text x="365" y="81" font-size="18" font-weight="600" fill="#1c3536" text-anchor="middle">TRUNCATE</text>
+<text x="606" y="81" font-size="18" font-weight="600" fill="#1c3536" text-anchor="middle">DROP TABLE</text>
+<rect x="28" y="108" width="193" height="78" rx="7" fill="white" stroke="#b7c8c0"/>
+<rect x="64" y="128" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M70 134 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="87" y="155" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">1</text>
+<rect x="122" y="128" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M128 134 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="145" y="155" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">3</text>
+<rect x="270" y="108" width="193" height="78" rx="7" fill="white" stroke="#b7c8c0"/>
+<text x="366" y="155" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">пустой ящик</text>
+<path d="M542 109 L609 173 M609 109 L542 173" stroke="#993b29" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="124" y="220" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">2 строки</text>
+<text x="366" y="220" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">0 строк</text>
+<text x="603" y="220" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">таблицы нет</text>
+<text x="24" y="255" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">До каждой команды в отдельном учебном ящике лежали карточки 1, 2 и 3.</text>
+</g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="275" viewBox="0 0 740 275" role="img" aria-labelledby="title desc">
+<title id="title">Как книга попадает в первую тройку?</title>
+<desc id="desc">У Чистого кода две выдачи, у шести других изданий по одной. Сначала сортируем по числу выдач, при равенстве по названию, и только потом берём три строки.</desc>
+<defs>
+<g id="book">
+<path d="M4 5 L43 1 Q47 1 47 5 L47 53 L8 58 Q3 59 3 53 Z" stroke="#1c3536" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 55 L45 50 L45 54 L9 59 Q3 59 3 55 Q3 52 8 51 L46 46" stroke="#1c3536" fill="#fff5ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11 7 L11 48" stroke="#956c3b" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</defs>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="273" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">Как книга попадает в первую тройку?</text>
+<text x="119" y="85" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">Первое</text>
+<g transform="translate(58 107) scale(0.8)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">1</text>
+</g>
+<rect x="108" y="116" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M114 122 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="131" y="143" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">1</text>
+<rect x="156" y="116" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M162 122 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="179" y="143" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">4</text>
+<text x="120" y="192" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">2 выдачи</text>
+<text x="343" y="85" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">Второе</text>
+<g transform="translate(282 107) scale(0.8)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">3</text>
+</g>
+<rect x="332" y="116" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M338 122 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="355" y="143" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">3</text>
+<text x="344" y="192" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">1 выдача</text>
+<text x="567" y="85" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">Третье</text>
+<g transform="translate(506 107) scale(0.8)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">7</text>
+</g>
+<rect x="556" y="116" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M562 122 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="579" y="143" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">6</text>
+<text x="568" y="192" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">1 выдача</text>
+<text x="24" y="228" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">Показан пример первых трёх строк из урока. При равном счёте место определяет</text>
+<text x="24" y="251" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">сортировка по названию. Номер на обложке — книга, номера на карточках — выдачи.</text>
+</g>
+</svg>

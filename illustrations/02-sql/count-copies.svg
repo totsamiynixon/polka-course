@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="278" viewBox="0 0 740 278" role="img" aria-labelledby="title desc">
+<title id="title">Почему три строки могут означать шесть книг?</title>
+<desc id="desc">Книги 1, 2 и 4 занимают три строки, но у них 2, 1 и 3 экземпляра. На этом фрагменте COUNT(*) даёт 3, SUM(total_copies) даёт 6. Во всём каталоге ответы 10 и 16.</desc>
+<defs>
+<g id="book">
+<path d="M4 5 L43 1 Q47 1 47 5 L47 53 L8 58 Q3 59 3 53 Z" stroke="#1c3536" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 55 L45 50 L45 54 L9 59 Q3 59 3 55 Q3 52 8 51 L46 46" stroke="#1c3536" fill="#fff5ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11 7 L11 48" stroke="#956c3b" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</defs>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="276" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">Почему три строки могут означать шесть книг?</text>
+<g transform="translate(40 84) scale(0.68)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">1</text>
+</g>
+<g transform="translate(76 84) scale(0.68)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">1</text>
+</g>
+<path d="M35 128 h136 m-7 0 v5 M42 128 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="160" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">Книга 1 · 2 экз.</text>
+<g transform="translate(275 84) scale(0.68)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">2</text>
+</g>
+<path d="M270 128 h136 m-7 0 v5 M277 128 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="275" y="160" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">Книга 2 · 1 экз.</text>
+<g transform="translate(510 84) scale(0.68)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">4</text>
+</g>
+<g transform="translate(546 84) scale(0.68)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">4</text>
+</g>
+<g transform="translate(582 84) scale(0.68)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">4</text>
+</g>
+<path d="M505 128 h136 m-7 0 v5 M512 128 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="510" y="160" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">Книга 4 · 3 экз.</text>
+<path d="M24 182 H716" stroke="#b7c8c0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25" y="216" font-size="21" font-weight="650" fill="#1c3536" text-anchor="start">COUNT(*) = 3 строки</text>
+<text x="340" y="216" font-size="19" font-weight="650" fill="#166953" text-anchor="start">SUM = 2 + 1 + 3 = 6 экземпляров</text>
+<text x="24" y="252" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">Это часть полки. Если взять все издания урока, получится 10 строк и 16 экземпляров.</text>
+</g>
+</svg>

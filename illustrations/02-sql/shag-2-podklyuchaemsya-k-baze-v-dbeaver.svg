@@ -1,32 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="161" viewBox="0 0 840 161" role="img" aria-labelledby="title desc">
-  <title id="title">Шаг 2. Подключаемся к базе в DBeaver</title>
-  <desc id="desc">Подключение — PostgreSQL в DBeaver → localhost:5432 — адрес сервера → Test Connection — проверка связи.</desc>
-  <rect x="0.5" y="0.5" width="839" height="160" rx="12" fill="#faf9f2" stroke="#d7ded1" />
-  <rect x="14" y="12" width="248" height="137" rx="8" fill="#ffffff" stroke="#aebfb4" />
-  <g transform="translate(27 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
-    <ellipse cx="16" cy="7" rx="11" ry="4" />
-    <path d="M5 7v17c0 5 22 5 22 0V7M5 15c0 5 22 5 22 0" />
-  </g>
-  <text x="27" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Подключение</text>
-  <text x="27" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">PostgreSQL в</text>
-  <text x="27" y="134" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">DBeaver</text>
-  <path d="M267 80.5 L291 80.5" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M285 76.5 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="296" y="12" width="248" height="137" rx="8" fill="#ffffff" stroke="#aebfb4" />
-  <g transform="translate(309 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
-    <rect x="3" y="4" width="26" height="10" rx="2" />
-    <rect x="3" y="18" width="26" height="10" rx="2" />
-    <path d="M7 9h1m5 0h10M7 23h1m5 0h10" />
-  </g>
-  <text x="309" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">localhost:5432</text>
-  <text x="309" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">адрес сервера</text>
-  <path d="M549 80.5 L573 80.5" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M567 76.5 l6 4 -6 4" stroke="#17685c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="578" y="12" width="248" height="137" rx="8" fill="#deeee5" stroke="#aebfb4" />
-  <g transform="translate(591 23) scale(0.8125)" fill="none" stroke="#17685c" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
-    <rect x="4" y="5" width="24" height="24" rx="4" />
-    <path d="m9 17 5 5 9-12" />
-  </g>
-  <text x="591" y="75" fill="#193634" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Test Connection</text>
-  <text x="591" y="107" fill="#38544e" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">проверка связи</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="239" viewBox="0 0 740 239" role="img" aria-labelledby="title desc">
+<title id="title">Куда приходит запрос из DBeaver?</title>
+<desc id="desc">DBeaver обращается к localhost на порт 5432, который ведёт к PostgreSQL в контейнере. При успешном Test Connection DBeaver получает подтверждение подключения к polka.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="237" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">Куда приходит запрос из DBeaver?</text>
+<rect x="24" y="73" width="202" height="94" rx="6" fill="#fff" stroke="#1c3536"/>
+<rect x="26" y="75" width="198" height="23" rx="4" fill="#e7effa" stroke="none"/>
+<text x="34" y="93" font-size="15" font-weight="650" fill="#1c3536" text-anchor="start">DBeaver</text>
+<text x="34" y="120" font-size="16" font-weight="450" fill="#1c3536" text-anchor="start">Host: localhost</text>
+<text x="34" y="141" font-size="16" font-weight="450" fill="#1c3536" text-anchor="start">Port: 5432</text>
+<path d="M125 168 v9 m-24 0 h48" stroke="#1c3536" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M244 106 L431 106" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M423 110 L431 106 L423 102" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="338" y="91" font-size="15" font-weight="600" fill="#1c3536" text-anchor="middle">на этом компьютере</text>
+<g transform="translate(456 83) scale(1)">
+<path d="M0 10 Q0 -3 47 -3 Q94 -3 94 10 V62 Q94 75 47 75 Q0 75 0 62 Z" stroke="#166953" stroke-width="2" fill="#e1f1e8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 10 Q4 27 47 26 Q88 26 94 10" stroke="#166953" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="47" y="54" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">polka</text>
+</g>
+<path d="M437 151 L247 151" stroke="#285a91" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M255 147 L247 151 L255 155" stroke="#285a91" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="338" y="178" font-size="16" font-weight="600" fill="#285a91" text-anchor="middle">соединение есть</text>
+<text x="569" y="119" font-size="19" font-weight="650" fill="#1c3536" text-anchor="start">PostgreSQL</text>
+<text x="24" y="219" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">В поле Database введи polka. После Test Connection ищи сообщение Connected.</text>
+</g>
 </svg>

@@ -1,35 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="394" viewBox="0 0 840 394" role="img" aria-labelledby="title desc">
-<title id="title">Два читателя берут последний экземпляр</title>
-<desc id="desc">Продолжение примера с файлами. Каждая строка ниже — следующий момент времени.</desc>
-<g font-family="Segoe UI, Arial, sans-serif">
-<rect x="0.5" y="0.5" width="839" height="393" rx="12" fill="#fbfaf5" stroke="#b8c8bc"/>
-<text x="26" y="39" font-size="27" fill="#193634" font-weight="700" text-anchor="start">Два читателя берут последний экземпляр</text>
-<text x="26" y="69" font-size="18" fill="#48635e" font-weight="400" text-anchor="start">Продолжение примера с файлами. Каждая строка ниже — следующий момент времени.</text>
-<text x="28" y="110" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Момент</text>
-<text x="150" y="110" font-size="20" fill="#21634e" font-weight="650" text-anchor="start">Анна</text>
-<text x="390" y="110" font-size="20" fill="#365d78" font-weight="650" text-anchor="start">Борис</text>
-<text x="618" y="110" font-size="19" fill="#48635e" font-weight="650" text-anchor="start">В loans.txt</text>
-<rect x="26" y="126" width="788" height="40" rx="6" fill="#ffffff" stroke="none"/>
-<text x="48" y="153" font-size="19" fill="#48635e" font-weight="400" text-anchor="start">1</text>
-<text x="150" y="153" font-size="18" fill="#21634e" font-weight="400" text-anchor="start">читает: свободен 1</text>
-<text x="390" y="153" font-size="18" fill="#365d78" font-weight="400" text-anchor="start">—</text>
-<text x="618" y="153" font-size="18" fill="#193634" font-weight="650" text-anchor="start">пусто</text>
-<rect x="26" y="171" width="788" height="40" rx="6" fill="#eef1eb" stroke="none"/>
-<text x="48" y="198" font-size="19" fill="#48635e" font-weight="400" text-anchor="start">2</text>
-<text x="150" y="198" font-size="18" fill="#21634e" font-weight="400" text-anchor="start">—</text>
-<text x="390" y="198" font-size="18" fill="#365d78" font-weight="400" text-anchor="start">читает: свободен 1</text>
-<text x="618" y="198" font-size="18" fill="#193634" font-weight="650" text-anchor="start">пусто</text>
-<rect x="26" y="216" width="788" height="40" rx="6" fill="#ffffff" stroke="none"/>
-<text x="48" y="243" font-size="19" fill="#48635e" font-weight="400" text-anchor="start">3</text>
-<text x="150" y="243" font-size="18" fill="#21634e" font-weight="400" text-anchor="start">пишет выдачу</text>
-<text x="390" y="243" font-size="18" fill="#365d78" font-weight="400" text-anchor="start">—</text>
-<text x="618" y="243" font-size="18" fill="#193634" font-weight="650" text-anchor="start">2 | 10</text>
-<rect x="26" y="261" width="788" height="40" rx="6" fill="#fae5d7" stroke="none"/>
-<text x="48" y="288" font-size="19" fill="#48635e" font-weight="400" text-anchor="start">4</text>
-<text x="150" y="288" font-size="18" fill="#21634e" font-weight="400" text-anchor="start">—</text>
-<text x="390" y="288" font-size="18" fill="#365d78" font-weight="400" text-anchor="start">пишет выдачу</text>
-<text x="618" y="288" font-size="18" fill="#193634" font-weight="650" text-anchor="start">2 | 10 и 3 | 10</text>
-<text x="27" y="343" font-size="21" fill="#93452d" font-weight="650" text-anchor="start">Итог: один экземпляр книги 10 и две активные выдачи.</text>
-<text x="27" y="372" font-size="17" fill="#193634" font-weight="400" text-anchor="start">Между проверкой остатка и записью второй читатель успел увидеть старые данные.</text>
-</g>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="740" height="857" viewBox="0 0 740 857" role="img" aria-labelledby="title desc">
+  <title id="title">Как одну книгу записали на двоих</title>
+  <desc id="desc">Анна и Борис читают один пустой журнал. Анна записывает выдачу и уносит единственный экземпляр. Борис действует по прежнему ответу. В журнале появляются две строки для одной книги.</desc>
+  <defs>
+    <g id="book-10">
+      <path d="M4 5 L43 1 Q47 1 47 5 L47 53 L8 58 Q3 59 3 53 Z" stroke="#1c3536" fill="#ffd276" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 55 L45 50 L45 54 L9 59 Q3 59 3 55 Q3 52 8 51 L46 46" stroke="#1c3536" fill="#fff5ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11 7 L11 48" stroke="#956c3b" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="29" y="35" font-size="18" font-weight="700" fill="#1c3536" text-anchor="middle">10</text>
+    </g>
+    <g id="anna">
+      <circle cx="32" cy="32" r="31" fill="#e1f1e8"/>
+      <path d="M14 37 Q10 3 33 4 Q54 4 52 41 L44 46 L17 43 Z" stroke="#4b3439" fill="#4b3439" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 61 Q7 44 26 42 L36 42 Q55 42 60 61 Z" stroke="#166953" fill="#166953" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="27" y="35" width="10" height="12" rx="3" fill="#efba91" stroke="none"/>
+      <path d="M18 20 Q18 6 33 7 Q48 8 47 24 Q47 39 34 42 Q20 42 18 26 Z" stroke="#4b3439" fill="#efba91" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17 25 Q14 7 28 6 Q46 0 49 23 Q34 24 28 13 Q24 22 17 25 Z" stroke="#4b3439" fill="#4b3439" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="26" r="1.2" fill="#1c3536"/>
+      <circle cx="39" cy="26" r="1.2" fill="#1c3536"/>
+      <path d="M30 33 Q33 35 36 32" stroke="#1c3536" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="boris">
+      <circle cx="32" cy="32" r="31" fill="#e7effa"/>
+      <path d="M5 61 Q7 44 26 42 L36 42 Q55 42 60 61 Z" stroke="#285a91" fill="#285a91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="27" y="35" width="10" height="12" rx="3" fill="#d99b73" stroke="none"/>
+      <path d="M18 20 Q18 6 33 7 Q48 8 47 24 Q47 39 34 42 Q20 42 18 26 Z" stroke="#413b33" fill="#d99b73" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 23 Q14 13 19 9 L16 6 Q25 8 33 4 Q49 3 48 20 L41 16 L21 19 Z" stroke="#413b33" fill="#413b33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="26" r="1.2" fill="#1c3536"/>
+      <circle cx="39" cy="26" r="1.2" fill="#1c3536"/>
+      <path d="M30 33 Q33 35 36 32" stroke="#1c3536" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="1" y="1" width="738" height="855" rx="15" fill="#fbfaf6" stroke="#b7c8c0"/>
+    <text x="24" y="43" font-size="32" font-weight="700" fill="#1c3536" text-anchor="start">Как одну книгу записали на двоих</text>
+    <use href="#book-10" xlink:href="#book-10" transform="translate(29 63) scale(0.88)"/>
+    <path d="M21 119 H86 M29 120 V127 M77 120 V127" stroke="#1c3536" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="102" y="88" font-size="23" font-weight="650" fill="#1c3536" text-anchor="start">«Spring в действии»</text>
+    <text x="102" y="117" font-size="19" font-weight="450" fill="#1c3536" text-anchor="start">В библиотеке один экземпляр. Его хотят взять Анна и Борис.</text>
+    <path d="M24 144 H716" stroke="#b7c8c0" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="39" cy="178" r="16" fill="#1c3536"/>
+    <text x="39" y="185" font-size="19" font-weight="700" fill="white" text-anchor="middle">1</text>
+    <text x="69" y="185" font-size="23" font-weight="700" fill="#1c3536" text-anchor="start">Оба проверяют журнал до первой записи</text>
+    <use href="#anna" xlink:href="#anna" transform="translate(50 212) scale(1)"/>
+    <text x="82" y="298" font-size="20" font-weight="650" fill="#166953" text-anchor="middle">Анна</text>
+    <use href="#boris" xlink:href="#boris" transform="translate(625 212) scale(1)"/>
+    <text x="657" y="298" font-size="20" font-weight="650" fill="#285a91" text-anchor="middle">Борис</text>
+    <rect x="262" y="211" width="222" height="82" rx="10" fill="#e1e6de" stroke="none"/>
+<rect x="259" y="208" width="222" height="82" rx="10" fill="white" stroke="#b7c8c0"/>
+<rect x="259" y="208" width="222" height="30" rx="8" fill="#dfe8df" stroke="none"/>
+<text x="274" y="230" font-size="18" font-weight="650" fill="#1c3536" text-anchor="start">Журнал выдач</text>
+<text x="274" y="269" font-size="20" font-weight="550" fill="#465e60" text-anchor="start">Пока пусто</text>
+    <path d="M123 252 L242 252" stroke="#166953" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M234.23473636536716 256.5498000708436 L242 252 L234.23473636536716 247.45019992915638" stroke="#166953" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M611 252 L496 252" stroke="#285a91" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M503.76526363463284 247.45019992915638 L496 252 L503.76526363463284 256.5498000708436" stroke="#285a91" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="181" y="240" font-size="18" font-weight="550" fill="#166953" text-anchor="middle">читает</text>
+    <text x="551" y="240" font-size="18" font-weight="550" fill="#285a91" text-anchor="middle">читает</text>
+    <text x="370" y="327" font-size="20" font-weight="500" fill="#1c3536" text-anchor="middle">Каждый видит пустой журнал и решает, что книга свободна.</text>
+    <path d="M24 349 H716" stroke="#b7c8c0" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="39" cy="383" r="16" fill="#1c3536"/>
+    <text x="39" y="390" font-size="19" font-weight="700" fill="white" text-anchor="middle">2</text>
+    <text x="69" y="390" font-size="23" font-weight="700" fill="#1c3536" text-anchor="start">Анна записывает выдачу и забирает книгу</text>
+    <use href="#anna" xlink:href="#anna" transform="translate(50 420) scale(1)"/>
+    <text x="82" y="506" font-size="20" font-weight="650" fill="#166953" text-anchor="middle">Анна</text>
+    <use href="#book-10" xlink:href="#book-10" transform="translate(103 445) scale(0.65)"/>
+    <path d="M152 458 L243 458" stroke="#166953" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M235.23473636536716 462.5498000708436 L243 458 L235.23473636536716 453.4501999291564" stroke="#166953" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="262" y="421" width="222" height="82" rx="10" fill="#e1e6de" stroke="none"/>
+<rect x="259" y="418" width="222" height="82" rx="10" fill="white" stroke="#b7c8c0"/>
+<rect x="259" y="418" width="222" height="30" rx="8" fill="#dfe8df" stroke="none"/>
+<text x="274" y="440" font-size="18" font-weight="650" fill="#1c3536" text-anchor="start">Журнал выдач</text>
+<text x="274" y="478" font-size="20" font-weight="650" fill="#166953" text-anchor="start">Анна  →  книга 10</text>
+    <use href="#boris" xlink:href="#boris" transform="translate(625 420) scale(1)"/>
+    <text x="657" y="506" font-size="20" font-weight="650" fill="#285a91" text-anchor="middle">Борис</text>
+    <text x="550" y="444" font-size="17" font-weight="450" fill="#285a91" text-anchor="middle">Помнит:</text>
+    <text x="550" y="470" font-size="18" font-weight="650" fill="#285a91" text-anchor="middle">«Свободна»</text>
+    <text x="370" y="539" font-size="20" font-weight="500" fill="#1c3536" text-anchor="middle">Борис ещё не видел запись Анны.</text>
+    <path d="M24 560 H716" stroke="#b7c8c0" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="39" cy="595" r="16" fill="#1c3536"/>
+    <text x="39" y="602" font-size="19" font-weight="700" fill="white" text-anchor="middle">3</text>
+    <text x="69" y="602" font-size="23" font-weight="700" fill="#1c3536" text-anchor="start">Борис записывает выдачу без новой проверки</text>
+    <use href="#anna" xlink:href="#anna" transform="translate(50 632) scale(1)"/>
+    <text x="82" y="718" font-size="20" font-weight="650" fill="#166953" text-anchor="middle">Анна</text>
+    <use href="#book-10" xlink:href="#book-10" transform="translate(103 657) scale(0.65)"/>
+    <rect x="262" y="628" width="222" height="108" rx="10" fill="#e1e6de" stroke="none"/>
+<rect x="259" y="625" width="222" height="108" rx="10" fill="white" stroke="#b7c8c0"/>
+<rect x="259" y="625" width="222" height="30" rx="8" fill="#dfe8df" stroke="none"/>
+<text x="274" y="647" font-size="18" font-weight="650" fill="#1c3536" text-anchor="start">Журнал выдач</text>
+<text x="274" y="685" font-size="20" font-weight="650" fill="#166953" text-anchor="start">Анна  →  книга 10</text>
+<text x="274" y="716" font-size="20" font-weight="650" fill="#285a91" text-anchor="start">Борис  →  книга 10</text>
+    <use href="#boris" xlink:href="#boris" transform="translate(625 632) scale(1)"/>
+    <text x="657" y="718" font-size="20" font-weight="650" fill="#285a91" text-anchor="middle">Борис</text>
+    <path d="M612 695 L496 695" stroke="#285a91" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M503.76526363463284 690.4501999291564 L496 695 L503.76526363463284 699.5498000708436" stroke="#285a91" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="552" y="680" font-size="18" font-weight="550" fill="#285a91" text-anchor="middle">пишет</text>
+    <rect x="23" y="759" width="694" height="76" rx="9" fill="#ffebe4" stroke="#d99d8e"/>
+    <text x="43" y="790" font-size="22" font-weight="700" fill="#9b3b2b" text-anchor="start">На руках: одна книга, у Анны. В журнале: две выдачи.</text>
+    <text x="43" y="818" font-size="20" font-weight="500" fill="#1c3536" text-anchor="start">Борису уже записали книгу, которую ему нечем выдать.</text>
+  </g>
 </svg>

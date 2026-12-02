@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="272" viewBox="0 0 740 272" role="img" aria-labelledby="title desc">
+<title id="title">Сколько дней книгу держали до возврата?</title>
+<desc id="desc">Выдача 3 длилась от дня минус 60 до минус 50, выдача 5 от минус 40 до минус 30. Оба отрезка по 10 дней. Среднее равно 10 дням.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="270" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">Сколько дней книгу держали до возврата?</text>
+<text x="26" y="79" font-size="17" font-weight="650" fill="#1c3536" text-anchor="start">Карточка</text>
+<text x="221" y="79" font-size="17" font-weight="650" fill="#1c3536" text-anchor="start">Взяли</text>
+<text x="473" y="79" font-size="17" font-weight="650" fill="#1c3536" text-anchor="start">Вернули</text>
+<rect x="50" y="96" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M56 102 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="73" y="123" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">3</text>
+<text x="210" y="120" font-size="18" font-weight="450" fill="#1c3536" text-anchor="start">день −60</text>
+<path d="M295 113 L461 113" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M453 117 L461 113 L453 109" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="473" y="120" font-size="18" font-weight="450" fill="#1c3536" text-anchor="start">день −50</text>
+<text x="593" y="120" font-size="18" font-weight="650" fill="#166953" text-anchor="start">10 дней</text>
+<rect x="50" y="156" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M56 162 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="73" y="183" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">5</text>
+<text x="210" y="180" font-size="18" font-weight="450" fill="#1c3536" text-anchor="start">день −40</text>
+<path d="M295 173 L461 173" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M453 177 L461 173 L453 169" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="473" y="180" font-size="18" font-weight="450" fill="#1c3536" text-anchor="start">день −30</text>
+<text x="593" y="180" font-size="18" font-weight="650" fill="#166953" text-anchor="start">10 дней</text>
+<path d="M24 206 H716" stroke="#b7c8c0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="241" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">Два отрезка по 10 дней: (10 + 10) ÷ 2 = 10. Незавершённые выдачи сюда не попали.</text>
+</g>
+</svg>

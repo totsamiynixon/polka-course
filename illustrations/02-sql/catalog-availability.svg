@@ -1,75 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="534" viewBox="0 0 840 534" role="img" aria-labelledby="title desc">
-<title id="title">Сколько экземпляров осталось на полке?</title>
-<desc id="desc">Запрос 8 на исходных данных. Каждая ячейка справа соответствует одному экземпляру.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="534" viewBox="0 0 740 534" role="img" aria-labelledby="title desc">
+<title id="title">Какие экземпляры можно снять с полки?</title>
+<desc id="desc">Для каждой из десяти книг слева показаны экземпляры на руках, справа те, что остались на полке. У книги 1 оба выданы, у книги 4 один выдан, два свободны. Всего свободны 10 из 16.</desc>
+<defs>
+<g id="book">
+<path d="M4 5 L43 1 Q47 1 47 5 L47 53 L8 58 Q3 59 3 53 Z" stroke="#1c3536" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 55 L45 50 L45 54 L9 59 Q3 59 3 55 Q3 52 8 51 L46 46" stroke="#1c3536" fill="#fff5ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11 7 L11 48" stroke="#956c3b" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</defs>
 <g font-family="Segoe UI, Arial, sans-serif">
-<rect x="0.5" y="0.5" width="839" height="533" rx="12" fill="#fbfaf5" stroke="#b8c8bc"/>
-<text x="26" y="39" font-size="27" fill="#193634" font-weight="700" text-anchor="start">Сколько экземпляров осталось на полке?</text>
-<text x="26" y="69" font-size="18" fill="#48635e" font-weight="400" text-anchor="start">Запрос 8 на исходных данных. Каждая ячейка справа соответствует одному экземпляру.</text>
-<text x="26" y="109" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Книга по порядку id</text>
-<text x="500" y="109" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Экземпляры</text>
-<text x="800" y="109" font-size="17" fill="#48635e" font-weight="650" text-anchor="end">Свободно</text>
-<rect x="26" y="125" width="788" height="32" rx="3" fill="#ffffff" stroke="none"/>
-<text x="37" y="147" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Чистый код</text>
-<rect x="500" y="129" width="41" height="24" rx="4" fill="#e1edf6" stroke="none"/>
-<text x="520.5" y="147" font-size="15" fill="#365d78" font-weight="700" text-anchor="middle">В</text>
-<rect x="549" y="129" width="41" height="24" rx="4" fill="#e1edf6" stroke="none"/>
-<text x="569.5" y="147" font-size="15" fill="#365d78" font-weight="700" text-anchor="middle">В</text>
-<text x="797" y="148" font-size="18" fill="#193634" font-weight="650" text-anchor="end">0 из 2</text>
-<rect x="26" y="160" width="788" height="32" rx="3" fill="#eef1eb" stroke="none"/>
-<text x="37" y="182" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Совершенный код</text>
-<rect x="500" y="164" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
-<text x="520.5" y="182" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
-<text x="797" y="183" font-size="18" fill="#193634" font-weight="650" text-anchor="end">1 из 1</text>
-<rect x="26" y="195" width="788" height="32" rx="3" fill="#ffffff" stroke="none"/>
-<text x="37" y="217" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Java. Эффективное программирование</text>
-<rect x="500" y="199" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
-<text x="520.5" y="217" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
-<rect x="549" y="199" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
-<text x="569.5" y="217" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
-<text x="797" y="218" font-size="18" fill="#193634" font-weight="650" text-anchor="end">2 из 2</text>
-<rect x="26" y="230" width="788" height="32" rx="3" fill="#eef1eb" stroke="none"/>
-<text x="37" y="252" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Грокаем алгоритмы</text>
-<rect x="500" y="234" width="41" height="24" rx="4" fill="#e1edf6" stroke="none"/>
-<text x="520.5" y="252" font-size="15" fill="#365d78" font-weight="700" text-anchor="middle">В</text>
-<rect x="549" y="234" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
-<text x="569.5" y="252" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
-<rect x="598" y="234" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
-<text x="618.5" y="252" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
-<text x="797" y="253" font-size="18" fill="#193634" font-weight="650" text-anchor="end">2 из 3</text>
-<rect x="26" y="265" width="788" height="32" rx="3" fill="#ffffff" stroke="none"/>
-<text x="37" y="287" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Паттерны объектно-ориентированного проектирования</text>
-<rect x="500" y="269" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
-<text x="520.5" y="287" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
-<text x="797" y="288" font-size="18" fill="#193634" font-weight="650" text-anchor="end">1 из 1</text>
-<rect x="26" y="300" width="788" height="32" rx="3" fill="#eef1eb" stroke="none"/>
-<text x="37" y="322" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Рефакторинг</text>
-<rect x="500" y="304" width="41" height="24" rx="4" fill="#e1edf6" stroke="none"/>
-<text x="520.5" y="322" font-size="15" fill="#365d78" font-weight="700" text-anchor="middle">В</text>
-<text x="797" y="323" font-size="18" fill="#193634" font-weight="650" text-anchor="end">0 из 1</text>
-<rect x="26" y="335" width="788" height="32" rx="3" fill="#ffffff" stroke="none"/>
-<text x="37" y="357" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Высоконагруженные приложения</text>
-<rect x="500" y="339" width="41" height="24" rx="4" fill="#e1edf6" stroke="none"/>
-<text x="520.5" y="357" font-size="15" fill="#365d78" font-weight="700" text-anchor="middle">В</text>
-<rect x="549" y="339" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
-<text x="569.5" y="357" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
-<text x="797" y="358" font-size="18" fill="#193634" font-weight="650" text-anchor="end">1 из 2</text>
-<rect x="26" y="370" width="788" height="32" rx="3" fill="#eef1eb" stroke="none"/>
-<text x="37" y="392" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Мастер и Маргарита</text>
-<rect x="500" y="374" width="41" height="24" rx="4" fill="#e1edf6" stroke="none"/>
-<text x="520.5" y="392" font-size="15" fill="#365d78" font-weight="700" text-anchor="middle">В</text>
-<rect x="549" y="374" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
-<text x="569.5" y="392" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
-<text x="797" y="393" font-size="18" fill="#193634" font-weight="650" text-anchor="end">1 из 2</text>
-<rect x="26" y="405" width="788" height="32" rx="3" fill="#ffffff" stroke="none"/>
-<text x="37" y="427" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Преступление и наказание</text>
-<rect x="500" y="409" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
-<text x="520.5" y="427" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
-<text x="797" y="428" font-size="18" fill="#193634" font-weight="650" text-anchor="end">1 из 1</text>
-<rect x="26" y="440" width="788" height="32" rx="3" fill="#eef1eb" stroke="none"/>
-<text x="37" y="462" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Spring в действии</text>
-<rect x="500" y="444" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
-<text x="520.5" y="462" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
-<text x="797" y="463" font-size="18" fill="#193634" font-weight="650" text-anchor="end">1 из 1</text>
-<text x="26" y="507" font-size="19" fill="#193634" font-weight="650" text-anchor="start">В — выдан, С — свободен. Из 16 экземпляров 6 на руках и 10 на полке.</text>
+<rect x="1" y="1" width="738" height="532" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">Какие экземпляры можно снять с полки?</text>
+<text x="27" y="78" font-size="18" font-weight="650" fill="#1c3536" text-anchor="start">Издание</text>
+<text x="323" y="78" font-size="18" font-weight="650" fill="#1c3536" text-anchor="start">У читателей</text>
+<text x="520" y="78" font-size="18" font-weight="650" fill="#1c3536" text-anchor="start">На полке</text>
+<text x="28" y="114" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">Чистый код</text>
+<g transform="translate(325 89) scale(0.5)">
+<g color="#bcd9ee">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">1</text>
+</g>
+<g transform="translate(356 89) scale(0.5)">
+<g color="#bcd9ee">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">1</text>
+</g>
+<text x="532" y="113" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">—</text>
+<path d="M520 120 h102 m-7 0 v5 M527 120 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="153" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">Совершенный код</text>
+<text x="333" y="152" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">—</text>
+<g transform="translate(523 128) scale(0.5)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">2</text>
+</g>
+<path d="M520 159 h102 m-7 0 v5 M527 159 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="192" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">Java. Эффективное…</text>
+<text x="333" y="191" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">—</text>
+<g transform="translate(523 167) scale(0.5)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">3</text>
+</g>
+<g transform="translate(554 167) scale(0.5)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">3</text>
+</g>
+<path d="M520 198 h102 m-7 0 v5 M527 198 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="231" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">Грокаем алгоритмы</text>
+<g transform="translate(325 206) scale(0.5)">
+<g color="#bcd9ee">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">4</text>
+</g>
+<g transform="translate(523 206) scale(0.5)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">4</text>
+</g>
+<g transform="translate(554 206) scale(0.5)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">4</text>
+</g>
+<path d="M520 237 h102 m-7 0 v5 M527 237 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="270" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">Паттерны…</text>
+<text x="333" y="269" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">—</text>
+<g transform="translate(523 245) scale(0.5)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">5</text>
+</g>
+<path d="M520 276 h102 m-7 0 v5 M527 276 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="309" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">Рефакторинг</text>
+<g transform="translate(325 284) scale(0.5)">
+<g color="#bcd9ee">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">6</text>
+</g>
+<text x="532" y="308" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">—</text>
+<path d="M520 315 h102 m-7 0 v5 M527 315 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="348" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">Высоконагруженные…</text>
+<g transform="translate(325 323) scale(0.5)">
+<g color="#bcd9ee">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">7</text>
+</g>
+<g transform="translate(523 323) scale(0.5)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">7</text>
+</g>
+<path d="M520 354 h102 m-7 0 v5 M527 354 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="387" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">Мастер и Маргарита</text>
+<g transform="translate(325 362) scale(0.5)">
+<g color="#bcd9ee">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">8</text>
+</g>
+<g transform="translate(523 362) scale(0.5)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">8</text>
+</g>
+<path d="M520 393 h102 m-7 0 v5 M527 393 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="426" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">Преступление и наказание</text>
+<text x="333" y="425" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">—</text>
+<g transform="translate(523 401) scale(0.5)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">9</text>
+</g>
+<path d="M520 432 h102 m-7 0 v5 M527 432 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="465" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">Spring в действии</text>
+<text x="333" y="464" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">—</text>
+<g transform="translate(523 440) scale(0.5)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">10</text>
+</g>
+<path d="M520 471 h102 m-7 0 v5 M527 471 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="507" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">После загрузки данных 6 экземпляров на руках и 10 на полке.</text>
 </g>
 </svg>

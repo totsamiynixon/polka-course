@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="254" viewBox="0 0 740 254" role="img" aria-labelledby="title desc">
+<title id="title">У кого две книги, а у кого ни одной?</title>
+<desc id="desc">На шаге 6 у Анны открыты выдачи 1 и 2, у Глеба нет открытых выдач. LEFT JOIN сохраняет обоих. COUNT(l.id) получает 2 для Анны и 0 для Глеба.</desc>
+<defs>
+<g id="anna">
+<circle cx="32" cy="32" r="31" fill="#e1f1e8"/>
+      <path d="M14 37 Q10 3 33 4 Q54 4 52 41 L44 46 L17 43 Z" stroke="#4b3439" fill="#4b3439" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 61 Q7 44 26 42 L36 42 Q55 42 60 61 Z" stroke="#166953" fill="#166953" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="27" y="35" width="10" height="12" rx="3" fill="#efba91" stroke="none"/>
+      <path d="M18 20 Q18 6 33 7 Q48 8 47 24 Q47 39 34 42 Q20 42 18 26 Z" stroke="#4b3439" fill="#efba91" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17 25 Q14 7 28 6 Q46 0 49 23 Q34 24 28 13 Q24 22 17 25 Z" stroke="#4b3439" fill="#4b3439" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="26" r="1.2" fill="#1c3536"/>
+      <circle cx="39" cy="26" r="1.2" fill="#1c3536"/>
+      <path d="M30 33 Q33 35 36 32" stroke="#1c3536" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="gleb">
+<circle cx="32" cy="32" r="31" fill="#fff0dd"/>
+      <path d="M5 61 Q7 44 26 42 L36 42 Q55 42 60 61 Z" stroke="#90431d" fill="#90431d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="27" y="35" width="10" height="12" rx="3" fill="#ad7653" stroke="none"/>
+      <path d="M18 20 Q18 6 33 7 Q48 8 47 24 Q47 39 34 42 Q20 42 18 26 Z" stroke="#4e3026" fill="#ad7653" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17 21 Q15 9 22 8 Q27 0 32 6 Q41 -1 46 8 Q51 10 48 21 L43 16 L21 18 Z" stroke="#4e3026" fill="#4e3026" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="26" r="1.2" fill="#1c3536"/>
+      <circle cx="39" cy="26" r="1.2" fill="#1c3536"/>
+      <path d="M30 33 Q33 35 36 32" stroke="#1c3536" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 24 L28 24 M36 24 L44 24 M29 25 L35 25" stroke="#1c3536" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="book">
+<path d="M4 5 L43 1 Q47 1 47 5 L47 53 L8 58 Q3 59 3 53 Z" stroke="#1c3536" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 55 L45 50 L45 54 L9 59 Q3 59 3 55 Q3 52 8 51 L46 46" stroke="#1c3536" fill="#fff5ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11 7 L11 48" stroke="#956c3b" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</defs>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="252" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">У кого две книги, а у кого ни одной?</text>
+<g transform="translate(28 76) scale(0.68)">
+<use href="#anna" xlink:href="#anna"/>
+</g>
+<text x="89" y="104" font-size="18" font-weight="650" fill="#1c3536" text-anchor="start">Анна</text>
+<g transform="translate(182 71) scale(0.6)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">1</text>
+</g>
+<g transform="translate(223 71) scale(0.6)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">4</text>
+</g>
+<rect x="299" y="73" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M305 79 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="322" y="100" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">1</text>
+<rect x="349" y="73" width="46" height="37" rx="4" fill="#fff" stroke="#b7c8c0"/>
+<path d="M355 79 h12" stroke="#b7c8c0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="372" y="100" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">2</text>
+<path d="M421 95 L497 95" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 99 L497 95 L489 91" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="522" y="102" font-size="20" font-weight="650" fill="#1c3536" text-anchor="start">2 выдачи</text>
+<g transform="translate(28 157) scale(0.68)">
+<use href="#gleb" xlink:href="#gleb"/>
+</g>
+<text x="89" y="184" font-size="18" font-weight="650" fill="#1c3536" text-anchor="start">Глеб</text>
+<path d="M177 192 h90 m-7 0 v5 M184 192 v5" stroke="#465e60" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="297" y="158" width="103" height="30" rx="5" fill="#e9e9df" stroke="none"/>
+<text x="348.5" y="179" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">NULL</text>
+<path d="M421 177 L497 177" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 181 L497 177 L489 173" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="522" y="184" font-size="20" font-weight="650" fill="#1c3536" text-anchor="start">0 выдач</text>
+<text x="24" y="231" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">У Глеба нет ни одной карточки, но сам читатель есть. Поэтому он тоже в результате.</text>
+</g>
+</svg>

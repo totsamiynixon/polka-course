@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="249" viewBox="0 0 740 249" role="img" aria-labelledby="title desc">
+<title id="title">Кого пропустит условие «год позже 2010»?</title>
+<desc id="desc">Книга 1 вышла в 2008 году и отсеивается. Книга 4 вышла в 2016, а книга 10 в 2022. Обе проходят, в ответе новая книга идёт раньше.</desc>
+<defs>
+<g id="book">
+<path d="M4 5 L43 1 Q47 1 47 5 L47 53 L8 58 Q3 59 3 53 Z" stroke="#1c3536" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 55 L45 50 L45 54 L9 59 Q3 59 3 55 Q3 52 8 51 L46 46" stroke="#1c3536" fill="#fff5ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11 7 L11 48" stroke="#956c3b" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</defs>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="247" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">Кого пропустит условие «год позже 2010»?</text>
+<g transform="translate(31 82) scale(0.65)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">1</text>
+</g>
+<text x="48" y="149" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">2008</text>
+<g transform="translate(112 82) scale(0.65)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">4</text>
+</g>
+<text x="129" y="149" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">2016</text>
+<g transform="translate(193 82) scale(0.65)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">10</text>
+</g>
+<text x="210" y="149" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">2022</text>
+<path d="M275 111 L366 111" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M358 115 L366 111 L358 107" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="273" y="85" font-size="17" font-weight="650" fill="#1c3536" text-anchor="start">&gt; 2010</text>
+<g transform="translate(408 84) scale(0.73)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">10</text>
+</g>
+<g transform="translate(502 84) scale(0.73)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">4</text>
+</g>
+<text x="430" y="153" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">2022</text>
+<text x="525" y="153" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">2016</text>
+<text x="26" y="193" font-size="19" font-weight="650" fill="#993b29" text-anchor="start">2008 год остаётся за пределами ответа.</text>
+<text x="24" y="225" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">Из трёх показанных книг проходят две. Во всём каталоге условию соответствуют пять.</text>
+</g>
+</svg>

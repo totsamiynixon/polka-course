@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="246" viewBox="0 0 740 246" role="img" aria-labelledby="title desc">
+<title id="title">Три пустых ящика — куда положить первую выдачу?</title>
+<desc id="desc">CREATE TABLE создаёт заголовки колонок, но ещё не добавляет читателей и книги. В пустом loans два места для ссылок: user_id укажет на users, book_id на books.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="244" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">Три пустых ящика — куда положить первую выдачу?</text>
+<rect x="28" y="80" width="164" height="69" rx="7" fill="#e9e9df" stroke="none"/>
+<rect x="25" y="77" width="164" height="69" rx="7" fill="#fff" stroke="#b7c8c0"/>
+<rect x="25" y="77" width="164" height="30" rx="7" fill="#e1f1e8" stroke="none"/>
+<text x="35" y="99" font-size="17" font-weight="650" fill="#1c3536" text-anchor="start">users</text>
+<text x="35" y="132" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">id · name</text>
+<rect x="255" y="80" width="230" height="69" rx="7" fill="#e9e9df" stroke="none"/>
+<rect x="252" y="77" width="230" height="69" rx="7" fill="#fff" stroke="#b7c8c0"/>
+<rect x="252" y="77" width="230" height="30" rx="7" fill="#e1f1e8" stroke="none"/>
+<text x="262" y="99" font-size="17" font-weight="650" fill="#1c3536" text-anchor="start">loans</text>
+<text x="262" y="132" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">user_id · book_id</text>
+<rect x="557" y="80" width="162" height="69" rx="7" fill="#e9e9df" stroke="none"/>
+<rect x="554" y="77" width="162" height="69" rx="7" fill="#fff" stroke="#b7c8c0"/>
+<rect x="554" y="77" width="162" height="30" rx="7" fill="#e1f1e8" stroke="none"/>
+<text x="564" y="99" font-size="17" font-weight="650" fill="#1c3536" text-anchor="start">books</text>
+<text x="564" y="132" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">id · title</text>
+<path d="M245 125 L198 125" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206 121 L198 125 L206 129" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 125 L545 125" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M537 129 L545 125 L537 121" stroke="#166953" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="108" y="186" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">0 читателей</text>
+<text x="366" y="186" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">0 выдач</text>
+<text x="636" y="186" font-size="17" font-weight="600" fill="#1c3536" text-anchor="middle">0 книг</text>
+<text x="24" y="223" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">В ящиках видны названия полей. Первые строки появятся на шаге 5.</text>
+</g>
+</svg>

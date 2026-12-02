@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="244" viewBox="0 0 740 244" role="img" aria-labelledby="title desc">
+<title id="title">Почему два похожих файла дают разные ответы?</title>
+<desc id="desc">В двух вариантах запроса 8 одна строка фильтра стоит в разных местах. Результат с ON содержит книгу 2, а результат с WHERE её теряет. Сравнение файлов помогает найти это различие.</desc>
+<defs>
+<g id="book">
+<path d="M4 5 L43 1 Q47 1 47 5 L47 53 L8 58 Q3 59 3 53 Z" stroke="#1c3536" fill="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 55 L45 50 L45 54 L9 59 Q3 59 3 55 Q3 52 8 51 L46 46" stroke="#1c3536" fill="#fff5ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11 7 L11 48" stroke="#956c3b" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</defs>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="242" rx="12" fill="#fbfaf6" stroke="#b7c8c0"/>
+<text x="24" y="41" font-size="27" font-weight="700" fill="#1c3536" text-anchor="start">Почему два похожих файла дают разные ответы?</text>
+<rect x="30" y="75" width="296" height="69" rx="7" fill="#e9e9df" stroke="none"/>
+<rect x="27" y="72" width="296" height="69" rx="7" fill="#fff" stroke="#b7c8c0"/>
+<rect x="27" y="72" width="296" height="30" rx="7" fill="#e1f1e8" stroke="none"/>
+<text x="37" y="94" font-size="17" font-weight="650" fill="#1c3536" text-anchor="start">Вариант с ON</text>
+<text x="37" y="127" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">ON … AND returned_at IS NULL</text>
+<rect x="417" y="75" width="294" height="69" rx="7" fill="#e9e9df" stroke="none"/>
+<rect x="414" y="72" width="294" height="69" rx="7" fill="#fff" stroke="#b7c8c0"/>
+<rect x="414" y="72" width="294" height="30" rx="7" fill="#e1f1e8" stroke="none"/>
+<text x="424" y="94" font-size="17" font-weight="650" fill="#1c3536" text-anchor="start">Вариант с WHERE</text>
+<text x="424" y="127" font-size="17" font-weight="450" fill="#1c3536" text-anchor="start">WHERE returned_at IS NULL</text>
+<g transform="translate(41 160) scale(0.56)">
+<g color="#ffd276">
+<use href="#book" xlink:href="#book"/>
+</g>
+<text x="29" y="35" font-size="19" font-weight="600" fill="#1c3536" text-anchor="middle">2</text>
+</g>
+<text x="91" y="184" font-size="18" font-weight="650" fill="#166953" text-anchor="start">Книга 2 осталась</text>
+<path d="M436 164 l18 18 m0 -18 l-18 18" stroke="#993b29" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="473" y="184" font-size="18" font-weight="650" fill="#993b29" text-anchor="start">Книга 2 пропала</text>
+<text x="24" y="221" font-size="17" font-weight="500" fill="#465e60" text-anchor="start">В Compare Files ищи положение условия. Сверяй результат на одних и тех же данных.</text>
+</g>
+</svg>
