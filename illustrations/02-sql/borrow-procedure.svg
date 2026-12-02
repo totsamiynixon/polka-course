@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="401" viewBox="0 0 840 401" role="img" aria-labelledby="title desc">
+<title id="title">Почему одна выдача проходит, а другая отклоняется?</title>
+<desc id="desc">Четыре CALL из шага 9 после выполнения шага 7. Читай строки сверху вниз.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="839" height="400" rx="12" fill="#fbfaf5" stroke="#b8c8bc"/>
+<text x="26" y="39" font-size="27" fill="#193634" font-weight="700" text-anchor="start">Почему одна выдача проходит, а другая отклоняется?</text>
+<text x="26" y="69" font-size="18" fill="#48635e" font-weight="400" text-anchor="start">Четыре CALL из шага 9 после выполнения шага 7. Читай строки сверху вниз.</text>
+<text x="26" y="113" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Вызов по порядку</text>
+<text x="290" y="113" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">На руках до</text>
+<text x="449" y="113" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Книга до выдачи</text>
+<text x="643" y="113" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Результат</text>
+<rect x="26" y="130" width="788" height="42" rx="5" fill="#dceee4" stroke="none"/>
+<text x="40" y="158" font-size="19" fill="#193634" font-weight="600" text-anchor="start">Глеб · книга 10</text>
+<text x="335" y="158" font-size="20" fill="#193634" font-weight="650" text-anchor="middle">1</text>
+<text x="449" y="158" font-size="18" fill="#193634" font-weight="400" text-anchor="start">1 свободна</text>
+<text x="643" y="158" font-size="18" fill="#21634e" font-weight="650" text-anchor="start">выдана → 2</text>
+<rect x="26" y="178" width="788" height="42" rx="5" fill="#fae5d7" stroke="none"/>
+<text x="40" y="206" font-size="19" fill="#193634" font-weight="600" text-anchor="start">Глеб · книга 10</text>
+<text x="335" y="206" font-size="20" fill="#193634" font-weight="650" text-anchor="middle">2</text>
+<text x="449" y="206" font-size="18" fill="#193634" font-weight="400" text-anchor="start">0 свободно</text>
+<text x="643" y="206" font-size="18" fill="#93452d" font-weight="650" text-anchor="start">отказ → 2</text>
+<rect x="26" y="226" width="788" height="42" rx="5" fill="#dceee4" stroke="none"/>
+<text x="40" y="254" font-size="19" fill="#193634" font-weight="600" text-anchor="start">Анна · книга 7</text>
+<text x="335" y="254" font-size="20" fill="#193634" font-weight="650" text-anchor="middle">2</text>
+<text x="449" y="254" font-size="18" fill="#193634" font-weight="400" text-anchor="start">1 свободна</text>
+<text x="643" y="254" font-size="18" fill="#21634e" font-weight="650" text-anchor="start">выдана → 3</text>
+<rect x="26" y="274" width="788" height="42" rx="5" fill="#fae5d7" stroke="none"/>
+<text x="40" y="302" font-size="19" fill="#193634" font-weight="600" text-anchor="start">Анна · книга 8</text>
+<text x="335" y="302" font-size="20" fill="#193634" font-weight="650" text-anchor="middle">3</text>
+<text x="449" y="302" font-size="18" fill="#193634" font-weight="400" text-anchor="start">не проверяется</text>
+<text x="643" y="302" font-size="18" fill="#93452d" font-weight="650" text-anchor="start">отказ → 3</text>
+<text x="26" y="352" font-size="17" fill="#193634" font-weight="400" text-anchor="start">Во второй строке закончились экземпляры. В четвёртой сработал лимит читателя:</text>
+<text x="26" y="377" font-size="17" fill="#193634" font-weight="400" text-anchor="start">процедура останавливается ещё до поиска книги. Число после стрелки — итог на руках.</text>
+</g>
+</svg>

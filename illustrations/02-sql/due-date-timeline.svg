@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="406" viewBox="0 0 840 406" role="img" aria-labelledby="title desc">
+<title id="title">У кого уже прошёл срок возврата?</title>
+<desc id="desc">Шесть открытых выдач сразу после загрузки 02-seed.sql. Сегодня — день загрузки данных.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="839" height="405" rx="12" fill="#fbfaf5" stroke="#b8c8bc"/>
+<text x="26" y="39" font-size="27" fill="#193634" font-weight="700" text-anchor="start">У кого уже прошёл срок возврата?</text>
+<text x="26" y="69" font-size="18" fill="#48635e" font-weight="400" text-anchor="start">Шесть открытых выдач сразу после загрузки 02-seed.sql. Сегодня — день загрузки данных.</text>
+<text x="26" y="110" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Читатель · книга</text>
+<text x="549" y="108" font-size="17" fill="#21634e" font-weight="650" text-anchor="middle">сегодня</text>
+<line x1="549" y1="119" x2="549" y2="345" stroke="#21634e" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="26" y="143" font-size="17" fill="#193634" font-weight="400" text-anchor="start">Вера · Рефакторинг</text>
+<line x1="325" y1="137" x2="729" y2="137" stroke="#b8c8bc" stroke-width="1"/>
+<line x1="360.2" y1="137" x2="549" y2="137" stroke="#93452d" stroke-width="3"/>
+<circle cx="360.2" cy="137" r="5" fill="#93452d"/>
+<text x="798" y="143" font-size="17" fill="#93452d" font-weight="650" text-anchor="end">−16 дн.</text>
+<text x="26" y="177" font-size="17" fill="#193634" font-weight="400" text-anchor="start">Анна · Грокаем алгоритмы</text>
+<line x1="325" y1="171" x2="729" y2="171" stroke="#b8c8bc" stroke-width="1"/>
+<line x1="478.2" y1="171" x2="549" y2="171" stroke="#93452d" stroke-width="3"/>
+<circle cx="478.2" cy="171" r="5" fill="#93452d"/>
+<text x="798" y="177" font-size="17" fill="#93452d" font-weight="650" text-anchor="end">−6 дн.</text>
+<text x="26" y="211" font-size="17" fill="#193634" font-weight="400" text-anchor="start">Борис · Чистый код</text>
+<line x1="325" y1="205" x2="729" y2="205" stroke="#b8c8bc" stroke-width="1"/>
+<line x1="549" y1="205" x2="596.2" y2="205" stroke="#365d78" stroke-width="3"/>
+<circle cx="596.2" cy="205" r="5" fill="#365d78"/>
+<text x="798" y="211" font-size="17" fill="#365d78" font-weight="650" text-anchor="end">+4 дн.</text>
+<text x="26" y="245" font-size="17" fill="#193634" font-weight="400" text-anchor="start">Вера · Мастер и Маргарита</text>
+<line x1="325" y1="239" x2="729" y2="239" stroke="#b8c8bc" stroke-width="1"/>
+<line x1="549" y1="239" x2="655.2" y2="239" stroke="#365d78" stroke-width="3"/>
+<circle cx="655.2" cy="239" r="5" fill="#365d78"/>
+<text x="798" y="245" font-size="17" fill="#365d78" font-weight="650" text-anchor="end">+9 дн.</text>
+<text x="26" y="279" font-size="17" fill="#193634" font-weight="400" text-anchor="start">Анна · Чистый код</text>
+<line x1="325" y1="273" x2="729" y2="273" stroke="#b8c8bc" stroke-width="1"/>
+<line x1="549" y1="273" x2="678.8" y2="273" stroke="#365d78" stroke-width="3"/>
+<circle cx="678.8" cy="273" r="5" fill="#365d78"/>
+<text x="798" y="279" font-size="17" fill="#365d78" font-weight="650" text-anchor="end">+11 дн.</text>
+<text x="26" y="313" font-size="17" fill="#193634" font-weight="400" text-anchor="start">Борис · Высоконагруженные…</text>
+<line x1="325" y1="307" x2="729" y2="307" stroke="#b8c8bc" stroke-width="1"/>
+<line x1="549" y1="307" x2="690.6" y2="307" stroke="#365d78" stroke-width="3"/>
+<circle cx="690.6" cy="307" r="5" fill="#365d78"/>
+<text x="798" y="313" font-size="17" fill="#365d78" font-weight="650" text-anchor="end">+12 дн.</text>
+<text x="26" y="382" font-size="18" fill="#193634" font-weight="400" text-anchor="start">Точка — срок возврата. Слева от «сегодня» две просроченные выдачи.</text>
+</g>
+</svg>

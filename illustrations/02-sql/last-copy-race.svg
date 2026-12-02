@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="394" viewBox="0 0 840 394" role="img" aria-labelledby="title desc">
+<title id="title">Два читателя берут последний экземпляр</title>
+<desc id="desc">Продолжение примера с файлами. Каждая строка ниже — следующий момент времени.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="839" height="393" rx="12" fill="#fbfaf5" stroke="#b8c8bc"/>
+<text x="26" y="39" font-size="27" fill="#193634" font-weight="700" text-anchor="start">Два читателя берут последний экземпляр</text>
+<text x="26" y="69" font-size="18" fill="#48635e" font-weight="400" text-anchor="start">Продолжение примера с файлами. Каждая строка ниже — следующий момент времени.</text>
+<text x="28" y="110" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Момент</text>
+<text x="150" y="110" font-size="20" fill="#21634e" font-weight="650" text-anchor="start">Анна</text>
+<text x="390" y="110" font-size="20" fill="#365d78" font-weight="650" text-anchor="start">Борис</text>
+<text x="618" y="110" font-size="19" fill="#48635e" font-weight="650" text-anchor="start">В loans.txt</text>
+<rect x="26" y="126" width="788" height="40" rx="6" fill="#ffffff" stroke="none"/>
+<text x="48" y="153" font-size="19" fill="#48635e" font-weight="400" text-anchor="start">1</text>
+<text x="150" y="153" font-size="18" fill="#21634e" font-weight="400" text-anchor="start">читает: свободен 1</text>
+<text x="390" y="153" font-size="18" fill="#365d78" font-weight="400" text-anchor="start">—</text>
+<text x="618" y="153" font-size="18" fill="#193634" font-weight="650" text-anchor="start">пусто</text>
+<rect x="26" y="171" width="788" height="40" rx="6" fill="#eef1eb" stroke="none"/>
+<text x="48" y="198" font-size="19" fill="#48635e" font-weight="400" text-anchor="start">2</text>
+<text x="150" y="198" font-size="18" fill="#21634e" font-weight="400" text-anchor="start">—</text>
+<text x="390" y="198" font-size="18" fill="#365d78" font-weight="400" text-anchor="start">читает: свободен 1</text>
+<text x="618" y="198" font-size="18" fill="#193634" font-weight="650" text-anchor="start">пусто</text>
+<rect x="26" y="216" width="788" height="40" rx="6" fill="#ffffff" stroke="none"/>
+<text x="48" y="243" font-size="19" fill="#48635e" font-weight="400" text-anchor="start">3</text>
+<text x="150" y="243" font-size="18" fill="#21634e" font-weight="400" text-anchor="start">пишет выдачу</text>
+<text x="390" y="243" font-size="18" fill="#365d78" font-weight="400" text-anchor="start">—</text>
+<text x="618" y="243" font-size="18" fill="#193634" font-weight="650" text-anchor="start">2 | 10</text>
+<rect x="26" y="261" width="788" height="40" rx="6" fill="#fae5d7" stroke="none"/>
+<text x="48" y="288" font-size="19" fill="#48635e" font-weight="400" text-anchor="start">4</text>
+<text x="150" y="288" font-size="18" fill="#21634e" font-weight="400" text-anchor="start">—</text>
+<text x="390" y="288" font-size="18" fill="#365d78" font-weight="400" text-anchor="start">пишет выдачу</text>
+<text x="618" y="288" font-size="18" fill="#193634" font-weight="650" text-anchor="start">2 | 10 и 3 | 10</text>
+<text x="27" y="343" font-size="21" fill="#93452d" font-weight="650" text-anchor="start">Итог: один экземпляр книги 10 и две активные выдачи.</text>
+<text x="27" y="372" font-size="17" fill="#193634" font-weight="400" text-anchor="start">Между проверкой остатка и записью второй читатель успел увидеть старые данные.</text>
+</g>
+</svg>

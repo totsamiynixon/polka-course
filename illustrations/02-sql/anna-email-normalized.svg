@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="475" viewBox="0 0 840 475" role="img" aria-labelledby="title desc">
+<title id="title">Если email Анны хранится один раз в users</title>
+<desc id="desc">Слева и справа — те же две таблицы. Сравни верхнюю строку, затем все три нижние.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="839" height="474" rx="12" fill="#fbfaf5" stroke="#b8c8bc"/>
+<text x="26" y="39" font-size="27" fill="#193634" font-weight="700" text-anchor="start">Если email Анны хранится один раз в users</text>
+<text x="26" y="69" font-size="18" fill="#48635e" font-weight="400" text-anchor="start">Слева и справа — те же две таблицы. Сравни верхнюю строку, затем все три нижние.</text>
+<text x="26" y="111" font-size="20" fill="#193634" font-weight="650" text-anchor="start">До UPDATE</text>
+<text x="26" y="141" font-size="17" fill="#48635e" font-weight="400" text-anchor="start">users · одна строка Анны</text>
+<rect x="26" y="152" width="375" height="32" rx="4" fill="#e1edf6" stroke="none"/>
+<text x="36" y="175" font-size="16" fill="#193634" font-weight="650" text-anchor="start">id</text>
+<text x="84" y="175" font-size="16" fill="#193634" font-weight="650" text-anchor="start">name</text>
+<text x="164" y="175" font-size="16" fill="#193634" font-weight="650" text-anchor="start">email</text>
+<rect x="26" y="186" width="375" height="33" rx="2" fill="#ffffff" stroke="#b8c8bc"/>
+<text x="36" y="210" font-size="17" fill="#193634" font-weight="400" text-anchor="start">2</text>
+<text x="84" y="210" font-size="17" fill="#193634" font-weight="400" text-anchor="start">Анна</text>
+<text x="164" y="210" font-size="17" fill="#193634" font-weight="400" text-anchor="start">anna@polka.dev</text>
+<text x="26" y="260" font-size="17" fill="#48635e" font-weight="400" text-anchor="start">loans · три выдачи Анны</text>
+<rect x="26" y="270" width="375" height="32" rx="4" fill="#eef1eb" stroke="none"/>
+<text x="36" y="293" font-size="16" fill="#193634" font-weight="650" text-anchor="start">id</text>
+<text x="118" y="293" font-size="16" fill="#193634" font-weight="650" text-anchor="start">user_id</text>
+<text x="241" y="293" font-size="16" fill="#193634" font-weight="650" text-anchor="start">book_id</text>
+<rect x="26" y="304" width="375" height="33" rx="2" fill="#ffffff" stroke="#b8c8bc"/>
+<text x="36" y="328" font-size="17" fill="#193634" font-weight="400" text-anchor="start">1</text>
+<text x="118" y="328" font-size="17" fill="#193634" font-weight="400" text-anchor="start">2</text>
+<text x="241" y="328" font-size="17" fill="#193634" font-weight="400" text-anchor="start">1</text>
+<rect x="26" y="339" width="375" height="33" rx="2" fill="#ffffff" stroke="#b8c8bc"/>
+<text x="36" y="363" font-size="17" fill="#193634" font-weight="400" text-anchor="start">2</text>
+<text x="118" y="363" font-size="17" fill="#193634" font-weight="400" text-anchor="start">2</text>
+<text x="241" y="363" font-size="17" fill="#193634" font-weight="400" text-anchor="start">4</text>
+<rect x="26" y="374" width="375" height="33" rx="2" fill="#ffffff" stroke="#b8c8bc"/>
+<text x="36" y="398" font-size="17" fill="#193634" font-weight="400" text-anchor="start">3</text>
+<text x="118" y="398" font-size="17" fill="#193634" font-weight="400" text-anchor="start">2</text>
+<text x="241" y="398" font-size="17" fill="#193634" font-weight="400" text-anchor="start">3</text>
+<text x="439" y="111" font-size="20" fill="#193634" font-weight="650" text-anchor="start">После UPDATE</text>
+<text x="439" y="141" font-size="17" fill="#48635e" font-weight="400" text-anchor="start">users · одна строка Анны</text>
+<rect x="439" y="152" width="375" height="32" rx="4" fill="#e1edf6" stroke="none"/>
+<text x="449" y="175" font-size="16" fill="#193634" font-weight="650" text-anchor="start">id</text>
+<text x="497" y="175" font-size="16" fill="#193634" font-weight="650" text-anchor="start">name</text>
+<text x="577" y="175" font-size="16" fill="#193634" font-weight="650" text-anchor="start">email</text>
+<rect x="439" y="186" width="375" height="33" rx="2" fill="#ffffff" stroke="#b8c8bc"/>
+<text x="449" y="210" font-size="17" fill="#193634" font-weight="400" text-anchor="start">2</text>
+<text x="497" y="210" font-size="17" fill="#193634" font-weight="400" text-anchor="start">Анна</text>
+<rect x="572" y="188" width="238" height="29" rx="3" fill="#dceee4" stroke="none"/>
+<text x="577" y="210" font-size="17" fill="#21634e" font-weight="650" text-anchor="start">anna.new@polka.dev</text>
+<text x="439" y="260" font-size="17" fill="#48635e" font-weight="400" text-anchor="start">loans · три выдачи Анны</text>
+<rect x="439" y="270" width="375" height="32" rx="4" fill="#eef1eb" stroke="none"/>
+<text x="449" y="293" font-size="16" fill="#193634" font-weight="650" text-anchor="start">id</text>
+<text x="531" y="293" font-size="16" fill="#193634" font-weight="650" text-anchor="start">user_id</text>
+<text x="654" y="293" font-size="16" fill="#193634" font-weight="650" text-anchor="start">book_id</text>
+<rect x="439" y="304" width="375" height="33" rx="2" fill="#ffffff" stroke="#b8c8bc"/>
+<text x="449" y="328" font-size="17" fill="#193634" font-weight="400" text-anchor="start">1</text>
+<text x="531" y="328" font-size="17" fill="#193634" font-weight="400" text-anchor="start">2</text>
+<text x="654" y="328" font-size="17" fill="#193634" font-weight="400" text-anchor="start">1</text>
+<rect x="439" y="339" width="375" height="33" rx="2" fill="#ffffff" stroke="#b8c8bc"/>
+<text x="449" y="363" font-size="17" fill="#193634" font-weight="400" text-anchor="start">2</text>
+<text x="531" y="363" font-size="17" fill="#193634" font-weight="400" text-anchor="start">2</text>
+<text x="654" y="363" font-size="17" fill="#193634" font-weight="400" text-anchor="start">4</text>
+<rect x="439" y="374" width="375" height="33" rx="2" fill="#ffffff" stroke="#b8c8bc"/>
+<text x="449" y="398" font-size="17" fill="#193634" font-weight="400" text-anchor="start">3</text>
+<text x="531" y="398" font-size="17" fill="#193634" font-weight="400" text-anchor="start">2</text>
+<text x="654" y="398" font-size="17" fill="#193634" font-weight="400" text-anchor="start">3</text>
+<text x="26" y="451" font-size="17" fill="#193634" font-weight="400" text-anchor="start">Изменилась только ячейка users.email. В loans каждая строка по-прежнему указывает на 2.</text>
+</g>
+</svg>

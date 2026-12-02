@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="370" viewBox="0 0 840 370" role="img" aria-labelledby="title desc">
+<title id="title">Восемь выдач → три группы → два читателя</title>
+<desc id="desc">Запрос 10. Собери номера выдач по читателю и оставь группы, где больше двух строк.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="839" height="369" rx="12" fill="#fbfaf5" stroke="#b8c8bc"/>
+<text x="26" y="39" font-size="27" fill="#193634" font-weight="700" text-anchor="start">Восемь выдач → три группы → два читателя</text>
+<text x="26" y="69" font-size="18" fill="#48635e" font-weight="400" text-anchor="start">Запрос 10. Собери номера выдач по читателю и оставь группы, где больше двух строк.</text>
+<text x="26" y="111" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Читатель</text>
+<text x="191" y="111" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Номера выдач (loans.id)</text>
+<text x="505" y="111" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">COUNT(*)</text>
+<text x="651" y="111" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">HAVING &gt; 2</text>
+<text x="26" y="155" font-size="21" fill="#193634" font-weight="650" text-anchor="start">Анна</text>
+<rect x="192" y="133" width="44" height="28" rx="5" fill="#e1edf6" stroke="none"/><text x="214" y="153" font-size="16" fill="#365d78" font-weight="650" text-anchor="middle">1</text>
+<rect x="250" y="133" width="44" height="28" rx="5" fill="#e1edf6" stroke="none"/><text x="272" y="153" font-size="16" fill="#365d78" font-weight="650" text-anchor="middle">2</text>
+<rect x="308" y="133" width="44" height="28" rx="5" fill="#e1edf6" stroke="none"/><text x="330" y="153" font-size="16" fill="#365d78" font-weight="650" text-anchor="middle">3</text>
+<line x1="380" y1="147" x2="487" y2="147" stroke="#b8c8bc" stroke-width="1"/>
+<text x="544" y="156" font-size="22" fill="#193634" font-weight="700" text-anchor="middle">3</text>
+<rect x="635" y="133" width="151" height="28" rx="5" fill="#dceee4" stroke="none"/><text x="710.5" y="153" font-size="16" fill="#21634e" font-weight="650" text-anchor="middle">в результате</text>
+<text x="26" y="210" font-size="21" fill="#193634" font-weight="650" text-anchor="start">Борис</text>
+<rect x="192" y="188" width="44" height="28" rx="5" fill="#e1edf6" stroke="none"/><text x="214" y="208" font-size="16" fill="#365d78" font-weight="650" text-anchor="middle">4</text>
+<rect x="250" y="188" width="44" height="28" rx="5" fill="#e1edf6" stroke="none"/><text x="272" y="208" font-size="16" fill="#365d78" font-weight="650" text-anchor="middle">5</text>
+<rect x="308" y="188" width="44" height="28" rx="5" fill="#e1edf6" stroke="none"/><text x="330" y="208" font-size="16" fill="#365d78" font-weight="650" text-anchor="middle">6</text>
+<line x1="380" y1="202" x2="487" y2="202" stroke="#b8c8bc" stroke-width="1"/>
+<text x="544" y="211" font-size="22" fill="#193634" font-weight="700" text-anchor="middle">3</text>
+<rect x="635" y="188" width="151" height="28" rx="5" fill="#dceee4" stroke="none"/><text x="710.5" y="208" font-size="16" fill="#21634e" font-weight="650" text-anchor="middle">в результате</text>
+<text x="26" y="265" font-size="21" fill="#193634" font-weight="650" text-anchor="start">Вера</text>
+<rect x="192" y="243" width="44" height="28" rx="5" fill="#e1edf6" stroke="none"/><text x="214" y="263" font-size="16" fill="#365d78" font-weight="650" text-anchor="middle">7</text>
+<rect x="250" y="243" width="44" height="28" rx="5" fill="#e1edf6" stroke="none"/><text x="272" y="263" font-size="16" fill="#365d78" font-weight="650" text-anchor="middle">8</text>
+<line x1="380" y1="257" x2="487" y2="257" stroke="#b8c8bc" stroke-width="1"/>
+<text x="544" y="266" font-size="22" fill="#193634" font-weight="700" text-anchor="middle">2</text>
+<rect x="635" y="243" width="151" height="28" rx="5" fill="#eef1eb" stroke="none"/><text x="710.5" y="263" font-size="16" fill="#48635e" font-weight="650" text-anchor="middle">исключена</text>
+<text x="26" y="322" font-size="18" fill="#193634" font-weight="400" text-anchor="start">Считаются все 8 выдач, включая возвращённые. У Глеба и администратора</text>
+<text x="26" y="347" font-size="18" fill="#193634" font-weight="400" text-anchor="start">выдач не было, поэтому в исходном INNER JOIN их строк уже нет.</text>
+</g>
+</svg>

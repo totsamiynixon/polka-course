@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="534" viewBox="0 0 840 534" role="img" aria-labelledby="title desc">
+<title id="title">Сколько экземпляров осталось на полке?</title>
+<desc id="desc">Запрос 8 на исходных данных. Каждая ячейка справа соответствует одному экземпляру.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="839" height="533" rx="12" fill="#fbfaf5" stroke="#b8c8bc"/>
+<text x="26" y="39" font-size="27" fill="#193634" font-weight="700" text-anchor="start">Сколько экземпляров осталось на полке?</text>
+<text x="26" y="69" font-size="18" fill="#48635e" font-weight="400" text-anchor="start">Запрос 8 на исходных данных. Каждая ячейка справа соответствует одному экземпляру.</text>
+<text x="26" y="109" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Книга по порядку id</text>
+<text x="500" y="109" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Экземпляры</text>
+<text x="800" y="109" font-size="17" fill="#48635e" font-weight="650" text-anchor="end">Свободно</text>
+<rect x="26" y="125" width="788" height="32" rx="3" fill="#ffffff" stroke="none"/>
+<text x="37" y="147" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Чистый код</text>
+<rect x="500" y="129" width="41" height="24" rx="4" fill="#e1edf6" stroke="none"/>
+<text x="520.5" y="147" font-size="15" fill="#365d78" font-weight="700" text-anchor="middle">В</text>
+<rect x="549" y="129" width="41" height="24" rx="4" fill="#e1edf6" stroke="none"/>
+<text x="569.5" y="147" font-size="15" fill="#365d78" font-weight="700" text-anchor="middle">В</text>
+<text x="797" y="148" font-size="18" fill="#193634" font-weight="650" text-anchor="end">0 из 2</text>
+<rect x="26" y="160" width="788" height="32" rx="3" fill="#eef1eb" stroke="none"/>
+<text x="37" y="182" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Совершенный код</text>
+<rect x="500" y="164" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
+<text x="520.5" y="182" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
+<text x="797" y="183" font-size="18" fill="#193634" font-weight="650" text-anchor="end">1 из 1</text>
+<rect x="26" y="195" width="788" height="32" rx="3" fill="#ffffff" stroke="none"/>
+<text x="37" y="217" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Java. Эффективное программирование</text>
+<rect x="500" y="199" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
+<text x="520.5" y="217" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
+<rect x="549" y="199" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
+<text x="569.5" y="217" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
+<text x="797" y="218" font-size="18" fill="#193634" font-weight="650" text-anchor="end">2 из 2</text>
+<rect x="26" y="230" width="788" height="32" rx="3" fill="#eef1eb" stroke="none"/>
+<text x="37" y="252" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Грокаем алгоритмы</text>
+<rect x="500" y="234" width="41" height="24" rx="4" fill="#e1edf6" stroke="none"/>
+<text x="520.5" y="252" font-size="15" fill="#365d78" font-weight="700" text-anchor="middle">В</text>
+<rect x="549" y="234" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
+<text x="569.5" y="252" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
+<rect x="598" y="234" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
+<text x="618.5" y="252" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
+<text x="797" y="253" font-size="18" fill="#193634" font-weight="650" text-anchor="end">2 из 3</text>
+<rect x="26" y="265" width="788" height="32" rx="3" fill="#ffffff" stroke="none"/>
+<text x="37" y="287" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Паттерны объектно-ориентированного проектирования</text>
+<rect x="500" y="269" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
+<text x="520.5" y="287" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
+<text x="797" y="288" font-size="18" fill="#193634" font-weight="650" text-anchor="end">1 из 1</text>
+<rect x="26" y="300" width="788" height="32" rx="3" fill="#eef1eb" stroke="none"/>
+<text x="37" y="322" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Рефакторинг</text>
+<rect x="500" y="304" width="41" height="24" rx="4" fill="#e1edf6" stroke="none"/>
+<text x="520.5" y="322" font-size="15" fill="#365d78" font-weight="700" text-anchor="middle">В</text>
+<text x="797" y="323" font-size="18" fill="#193634" font-weight="650" text-anchor="end">0 из 1</text>
+<rect x="26" y="335" width="788" height="32" rx="3" fill="#ffffff" stroke="none"/>
+<text x="37" y="357" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Высоконагруженные приложения</text>
+<rect x="500" y="339" width="41" height="24" rx="4" fill="#e1edf6" stroke="none"/>
+<text x="520.5" y="357" font-size="15" fill="#365d78" font-weight="700" text-anchor="middle">В</text>
+<rect x="549" y="339" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
+<text x="569.5" y="357" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
+<text x="797" y="358" font-size="18" fill="#193634" font-weight="650" text-anchor="end">1 из 2</text>
+<rect x="26" y="370" width="788" height="32" rx="3" fill="#eef1eb" stroke="none"/>
+<text x="37" y="392" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Мастер и Маргарита</text>
+<rect x="500" y="374" width="41" height="24" rx="4" fill="#e1edf6" stroke="none"/>
+<text x="520.5" y="392" font-size="15" fill="#365d78" font-weight="700" text-anchor="middle">В</text>
+<rect x="549" y="374" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
+<text x="569.5" y="392" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
+<text x="797" y="393" font-size="18" fill="#193634" font-weight="650" text-anchor="end">1 из 2</text>
+<rect x="26" y="405" width="788" height="32" rx="3" fill="#ffffff" stroke="none"/>
+<text x="37" y="427" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Преступление и наказание</text>
+<rect x="500" y="409" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
+<text x="520.5" y="427" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
+<text x="797" y="428" font-size="18" fill="#193634" font-weight="650" text-anchor="end">1 из 1</text>
+<rect x="26" y="440" width="788" height="32" rx="3" fill="#eef1eb" stroke="none"/>
+<text x="37" y="462" font-size="16" fill="#193634" font-weight="400" text-anchor="start">Spring в действии</text>
+<rect x="500" y="444" width="41" height="24" rx="4" fill="#dceee4" stroke="none"/>
+<text x="520.5" y="462" font-size="15" fill="#21634e" font-weight="700" text-anchor="middle">С</text>
+<text x="797" y="463" font-size="18" fill="#193634" font-weight="650" text-anchor="end">1 из 1</text>
+<text x="26" y="507" font-size="19" fill="#193634" font-weight="650" text-anchor="start">В — выдан, С — свободен. Из 16 экземпляров 6 на руках и 10 на полке.</text>
+</g>
+</svg>

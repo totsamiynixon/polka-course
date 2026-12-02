@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="394" viewBox="0 0 840 394" role="img" aria-labelledby="title desc">
+<title id="title">Какие книги теряются при переносе фильтра?</title>
+<desc id="desc">Три книги из начальных данных. Сравни запросы 8 и 9 с условием returned_at IS NULL.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="839" height="393" rx="12" fill="#fbfaf5" stroke="#b8c8bc"/>
+<text x="26" y="39" font-size="27" fill="#193634" font-weight="700" text-anchor="start">Какие книги теряются при переносе фильтра?</text>
+<text x="26" y="69" font-size="18" fill="#48635e" font-weight="400" text-anchor="start">Три книги из начальных данных. Сравни запросы 8 и 9 с условием returned_at IS NULL.</text>
+<text x="26" y="110" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Книга и её история</text>
+<text x="410" y="110" font-size="18" fill="#21634e" font-weight="650" text-anchor="start">Фильтр в ON</text>
+<text x="618" y="110" font-size="18" fill="#93452d" font-weight="650" text-anchor="start">Фильтр в WHERE</text>
+<rect x="26" y="126" width="788" height="64" rx="5" fill="#ffffff" stroke="#b8c8bc"/>
+<text x="40" y="152" font-size="19" fill="#193634" font-weight="650" text-anchor="start">Чистый код</text>
+<text x="40" y="176" font-size="16" fill="#48635e" font-weight="400" text-anchor="start">две активные выдачи</text>
+<text x="410" y="165" font-size="20" fill="#21634e" font-weight="650" text-anchor="start">0 свободно</text>
+<text x="618" y="165" font-size="20" fill="#193634" font-weight="650" text-anchor="start">0 свободно</text>
+<rect x="26" y="197" width="788" height="64" rx="5" fill="#fae5d7" stroke="#b8c8bc"/>
+<text x="40" y="223" font-size="19" fill="#193634" font-weight="650" text-anchor="start">Совершенный код</text>
+<text x="40" y="247" font-size="16" fill="#48635e" font-weight="400" text-anchor="start">одна завершённая выдача</text>
+<text x="410" y="236" font-size="20" fill="#21634e" font-weight="650" text-anchor="start">1 свободен</text>
+<text x="618" y="236" font-size="20" fill="#93452d" font-weight="650" text-anchor="start">строки нет</text>
+<rect x="26" y="268" width="788" height="64" rx="5" fill="#ffffff" stroke="#b8c8bc"/>
+<text x="40" y="294" font-size="19" fill="#193634" font-weight="650" text-anchor="start">Spring в действии</text>
+<text x="40" y="318" font-size="16" fill="#48635e" font-weight="400" text-anchor="start">выдач ещё не было</text>
+<text x="410" y="307" font-size="20" fill="#21634e" font-weight="650" text-anchor="start">1 свободен</text>
+<text x="618" y="307" font-size="20" fill="#193634" font-weight="650" text-anchor="start">1 свободен</text>
+<text x="26" y="369" font-size="19" fill="#193634" font-weight="400" text-anchor="start">Когда выдач ещё не было, LEFT JOIN сам создаёт строку с NULL справа.</text>
+</g>
+</svg>

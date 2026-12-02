@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="394" viewBox="0 0 840 394" role="img" aria-labelledby="title desc">
+<title id="title">Как PostgreSQL нашёл одну книгу среди 100 010</title>
+<desc id="desc">Шаг 8. Сравнение для точного условия title = 'Книга номер 77777' на данных скрипта.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="839" height="393" rx="12" fill="#fbfaf5" stroke="#b8c8bc"/>
+<text x="26" y="39" font-size="27" fill="#193634" font-weight="700" text-anchor="start">Как PostgreSQL нашёл одну книгу среди 100 010</text>
+<text x="26" y="69" font-size="18" fill="#48635e" font-weight="400" text-anchor="start">Шаг 8. Сравнение для точного условия title = 'Книга номер 77777' на данных скрипта.</text>
+<text x="26" y="113" font-size="21" fill="#193634" font-weight="650" text-anchor="start">Без индекса · Seq Scan</text>
+<rect x="26" y="130" width="788" height="48" rx="6" fill="#eef1eb" stroke="none"/>
+<text x="46" y="161" font-size="19" fill="#193634" font-weight="400" text-anchor="start">10 исходных книг + 100 000 добавленных = 100 010 проверенных строк</text>
+<text x="27" y="210" font-size="19" fill="#93452d" font-weight="650" text-anchor="start">1 строка подошла, 100 009 отброшены фильтром.</text>
+<line x1="26" y1="231" x2="813" y2="231" stroke="#b8c8bc" stroke-width="1"/>
+<text x="26" y="267" font-size="21" fill="#193634" font-weight="650" text-anchor="start">С индексом · Index Scan using idx_books_title</text>
+<rect x="26" y="284" width="226" height="46" rx="6" fill="#e1edf6" stroke="none"/>
+<text x="139" y="314" font-size="18" fill="#193634" font-weight="650" text-anchor="middle">Название в запросе</text>
+<rect x="309" y="284" width="208" height="46" rx="6" fill="#e1edf6" stroke="none"/>
+<text x="413" y="314" font-size="18" fill="#193634" font-weight="650" text-anchor="middle">Ключ в B-tree</text>
+<rect x="576" y="284" width="237" height="46" rx="6" fill="#dceee4" stroke="none"/>
+<text x="694.5" y="314" font-size="18" fill="#193634" font-weight="650" text-anchor="middle">Строка в books</text>
+<path d="M261 307 H295 M287 300 L295 307 L287 314" stroke="#365d78" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M526 307 H563 M555 300 L563 307 L555 314" stroke="#365d78" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26" y="370" font-size="17" fill="#193634" font-weight="400" text-anchor="start">Оба плана вернули «Книга номер 77777». Сверь тип узла в своём EXPLAIN ANALYZE.</text>
+</g>
+</svg>

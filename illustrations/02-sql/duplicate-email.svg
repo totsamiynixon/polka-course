@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="382" viewBox="0 0 840 382" role="img" aria-labelledby="title desc">
+<title id="title">Можно ли записать двух читателей с одним email?</title>
+<desc id="desc">В шаге 7 новая запись нарушает ограничение users.email. Проследи, что останется в таблице.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="839" height="381" rx="12" fill="#fbfaf5" stroke="#b8c8bc"/>
+<text x="26" y="39" font-size="27" fill="#193634" font-weight="700" text-anchor="start">Можно ли записать двух читателей с одним email?</text>
+<text x="26" y="69" font-size="18" fill="#48635e" font-weight="400" text-anchor="start">В шаге 7 новая запись нарушает ограничение users.email. Проследи, что останется в таблице.</text>
+<rect x="26" y="91" width="788" height="87" rx="7" fill="#ffffff" stroke="#b8c8bc"/>
+<text x="43" y="119" font-size="17" fill="#48635e" font-weight="400" text-anchor="start">users · сохранённая строка</text>
+<text x="43" y="154" font-size="22" fill="#193634" font-weight="650" text-anchor="start">id   2</text>
+<text x="158" y="154" font-size="22" fill="#193634" font-weight="400" text-anchor="start">Анна</text>
+<text x="325" y="154" font-size="23" fill="#21634e" font-weight="650" text-anchor="start">anna@polka.dev</text>
+<line x1="420" y1="180" x2="420" y2="201" stroke="#b8c8bc" stroke-width="1"/>
+<rect x="26" y="202" width="788" height="89" rx="8" fill="#fae5d7" stroke="none"/>
+<text x="44" y="231" font-size="18" fill="#93452d" font-weight="650" text-anchor="start">Попытка INSERT</text>
+<text x="44" y="264" font-size="21" fill="#193634" font-weight="400" text-anchor="start">Другая Анна</text>
+<text x="325" y="264" font-size="23" fill="#93452d" font-weight="650" text-anchor="start">anna@polka.dev</text>
+<text x="595" y="263" font-size="18" fill="#93452d" font-weight="400" text-anchor="start">тот же email</text>
+<text x="27" y="328" font-size="21" fill="#93452d" font-weight="650" text-anchor="start">PostgreSQL: 23505  ·  нарушение UNIQUE</text>
+<text x="27" y="358" font-size="18" fill="#193634" font-weight="400" text-anchor="start">После ошибки запрос по этому email по-прежнему возвращает только Анну (id 2).</text>
+</g>
+</svg>

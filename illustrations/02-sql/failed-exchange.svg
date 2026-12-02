@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="402" viewBox="0 0 840 402" role="img" aria-labelledby="title desc">
+<title id="title">Почему после ошибки книга всё ещё у Анны?</title>
+<desc id="desc">Один блок транзакции охватывает возврат и новую выдачу. Книги 999 в каталоге нет.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="839" height="401" rx="12" fill="#fbfaf5" stroke="#b8c8bc"/>
+<text x="26" y="39" font-size="27" fill="#193634" font-weight="700" text-anchor="start">Почему после ошибки книга всё ещё у Анны?</text>
+<text x="26" y="69" font-size="18" fill="#48635e" font-weight="400" text-anchor="start">Один блок транзакции охватывает возврат и новую выдачу. Книги 999 в каталоге нет.</text>
+<text x="26" y="113" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Действие в блоке 4</text>
+<text x="489" y="113" font-size="17" fill="#48635e" font-weight="650" text-anchor="start">Что происходит с выдачей № 1</text>
+<rect x="26" y="129" width="788" height="37" rx="4" fill="#eef1eb" stroke="none"/>
+<text x="40" y="154" font-size="18" fill="#193634" font-weight="400" text-anchor="start">До BEGIN</text>
+<text x="489" y="154" font-size="18" fill="#193634" font-weight="650" text-anchor="start">returned_at = NULL</text>
+<rect x="26" y="171" width="788" height="37" rx="4" fill="#e1edf6" stroke="none"/>
+<text x="40" y="196" font-size="18" fill="#193634" font-weight="400" text-anchor="start">UPDATE · Анна возвращает «Чистый код»</text>
+<text x="489" y="196" font-size="18" fill="#193634" font-weight="650" text-anchor="start">Появилось время возврата</text>
+<rect x="26" y="213" width="788" height="37" rx="4" fill="#fae5d7" stroke="none"/>
+<text x="40" y="238" font-size="18" fill="#193634" font-weight="400" text-anchor="start">INSERT · следующая книга имеет id 999</text>
+<text x="489" y="238" font-size="18" fill="#193634" font-weight="650" text-anchor="start">Ошибка внешнего ключа</text>
+<rect x="26" y="255" width="788" height="37" rx="4" fill="#fae5d7" stroke="none"/>
+<text x="40" y="280" font-size="18" fill="#193634" font-weight="400" text-anchor="start">COMMIT после ошибки</text>
+<text x="489" y="280" font-size="18" fill="#193634" font-weight="650" text-anchor="start">Откат всего блока</text>
+<rect x="26" y="297" width="788" height="37" rx="4" fill="#dceee4" stroke="none"/>
+<text x="40" y="322" font-size="18" fill="#193634" font-weight="400" text-anchor="start">SELECT после транзакции</text>
+<text x="489" y="322" font-size="18" fill="#193634" font-weight="650" text-anchor="start">returned_at = NULL</text>
+<text x="26" y="378" font-size="18" fill="#193634" font-weight="400" text-anchor="start">Книгу 999 никто не получил. Предыдущий возврат Анны тоже отменился.</text>
+</g>
+</svg>
